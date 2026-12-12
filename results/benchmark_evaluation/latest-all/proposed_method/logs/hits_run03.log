@@ -73,40 +73,41 @@ estimated reduction: 50.4613 %
 [GC setup] selected SM allocation: 18 / 16 / 80
 
 ===== Runtime Resource State: initial =====
-stream[0] [normal] SM=18, stream=0x55dcbccc0ea0, green_ctx=0
-stream[1] [GC] SM=16, stream=0x55dcbcca5480, green_ctx=0x55dcbcca5990
-stream[2] [GC] SM=80, stream=0x55dcbccbde70, green_ctx=0x55dcbccb3470
+stream[0] [normal] SM=18, stream=0x562fd9c66bf0, green_ctx=0
+stream[1] [GC] SM=16, stream=0x562fd9c4b0a0, green_ctx=0x562fd9c4b6e0
+stream[2] [GC] SM=80, stream=0x562fd9c63bc0, green_ctx=0x562fd9c591c0
 =============================================
 [GC released] stream[2], returned SM=80, current normal SM=98
 [GC released] stream[1], returned SM=16, current normal SM=114
 
 ===== Runtime Resource State: after dynamic GC release =====
-stream[0] [normal] SM=114, stream=0x55dcbccc0ea0, green_ctx=0
+stream[0] [normal] SM=114, stream=0x562fd9c66bf0, green_ctx=0
 stream[1] [GC] SM=0, stream=0, green_ctx=0
 stream[2] [GC] SM=0, stream=0, green_ctx=0
 =============================================
 [CHECK] all GC streams released
 [CHECK] final normal SM=114
 validation_status: PASS
-validation_checks: 20
-validation_max_abs_error: 8.46386e-06
+validation_checks: 22
+validation_max_abs_error: 4.58956e-06
 validation_detail: deterministic reference samples and pipeline invariants
+validation_failure_count: 0
 stream comparison CSV: stream_plots/hits_stream_makespan.csv
 mode: proposed
 ===== Proposed Method Stage Times [seconds] =====
-stage_1_stg_analysis_seconds: 0.000202970 s
-stage_2_task_importance_seconds: 0.000030660 s
-stage_3_stream_placement_seconds: 0.000171970 s
-stage_4_sm_allocation_seconds: 0.002541810 s
-stage_5_green_context_execution_seconds: 0.182352594 s
+stage_1_stg_analysis_seconds: 0.000102030 s
+stage_2_task_importance_seconds: 0.000013400 s
+stage_3_stream_placement_seconds: 0.000073231 s
+stage_4_sm_allocation_seconds: 0.002289491 s
+stage_5_green_context_execution_seconds: 0.178390420 s
 =================================================
 ========== Bench Result ==========
-total_ms:                  438.132 ms
-stage 1 STG analysis:      0.20297 ms
-stage 2 task importance:   0.03066 ms
-stage 3 stream placement:  0.17197 ms
-stage 4 SM allocation:     2.54181 ms
-stage 5 GC execution:      182.353 ms
-gpu_submit_wait_ms:        165.748 ms
-gpu_kernel_ms:             165.623 ms
+total_ms:                  438.023 ms
+stage 1 STG analysis:      0.10203 ms
+stage 2 task importance:   0.0134 ms
+stage 3 stream placement:  0.073231 ms
+stage 4 SM allocation:     2.28949 ms
+stage 5 GC execution:      178.39 ms
+gpu_submit_wait_ms:        160.858 ms
+gpu_kernel_ms:             160.705 ms
 ==================================

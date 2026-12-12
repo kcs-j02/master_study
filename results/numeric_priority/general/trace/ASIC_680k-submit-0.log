@@ -1,0 +1,15 @@
+[GC setup] selected SM allocation: 66 / 48
+verified_ms,0,3.658143997,3.656160116,3.654432058,3.653791904,3.655136108,3.654112101,3.655519962,3.653183937,3.655424118,3.654527903,3.655936003,3.656447887,3.656064034,3.655168056,3.654848099,3.654495955,3.656575918,3.655872107,3.655807972,3.655103922,3.657151937,3.659840107,3.658816099,3.658751965,3.661056042,3.659008026,3.657664061,3.657216072,3.657376051,3.65724802
+Collecting data...
+Generating '/tmp/nsys-report-635f.qdstrm'
+
+[1/1] [0%                          ] ASIC_680k-submit-0.nsys-rep
+[1/1] [0%                          ] ASIC_680k-submit-0.nsys-rep
+[1/1] [=====32%                    ] ASIC_680k-submit-0.nsys-rep
+[1/1] [==============61%           ] ASIC_680k-submit-0.nsys-rep
+[1/1] [=====================89%    ] ASIC_680k-submit-0.nsys-rep
+[1/1] [======================90%   ] ASIC_680k-submit-0.nsys-rep
+[1/1] [========================100%] ASIC_680k-submit-0.nsys-rep
+[1/1] [========================100%] ASIC_680k-submit-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/numeric_priority/general/trace/ASIC_680k-submit-0.nsys-rep

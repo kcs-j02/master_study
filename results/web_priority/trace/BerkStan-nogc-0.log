@@ -1,0 +1,15 @@
+[normal stream mode] no Green Context
+verified_ms,0,3.389695883,3.38915205,3.387680054,3.388799906,3.388223886,3.389791965,3.388479948,3.389600039,3.387360096,3.387871981,3.389631987,3.389055967,3.386847973,3.389728069,3.387680054,3.389951944,3.390431881,3.387775898,3.388511896,3.387840033,3.385920048,3.389631987,3.391200066,3.388767958,3.38944006,3.386111975,3.388128042,3.389024019,3.388191938,3.387808084
+Collecting data...
+Generating '/tmp/nsys-report-45ec.qdstrm'
+
+[1/1] [0%                          ] BerkStan-nogc-0.nsys-rep
+[1/1] [0%                          ] BerkStan-nogc-0.nsys-rep
+[1/1] [=====32%                    ] BerkStan-nogc-0.nsys-rep
+[1/1] [=============60%            ] BerkStan-nogc-0.nsys-rep
+[1/1] [=====================89%    ] BerkStan-nogc-0.nsys-rep
+[1/1] [======================90%   ] BerkStan-nogc-0.nsys-rep
+[1/1] [========================100%] BerkStan-nogc-0.nsys-rep
+[1/1] [========================100%] BerkStan-nogc-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/web_priority/trace/BerkStan-nogc-0.nsys-rep

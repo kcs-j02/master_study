@@ -21,6 +21,7 @@ BENCHMARKS = [
     ("hits", "HITS"),
     ("image_processing", "Image\nProcessing"),
     ("deep_learning", "Deep\nLearning"),
+    ("transformer_decode", "Transformer\nDecode"),
     ("synthetic_fully_parallel", "Synthetic\nFully Parallel"),
     ("synthetic_mixed_chain_parallel", "Synthetic Mixed\nChain + Parallel"),
     ("synthetic_multiple_long_branches", "Synthetic Multiple\nLong Branches"),

@@ -14,6 +14,12 @@ cd /home/kobayashi/main/master_study/benchmarks/kesco_sm_scaling_benchmark
 ./run.sh
 ```
 
+Pass benchmark names to calibrate only selected workloads, for example:
+
+```bash
+./run.sh hits image_processing
+```
+
 短時間の確認:
 
 ```bash

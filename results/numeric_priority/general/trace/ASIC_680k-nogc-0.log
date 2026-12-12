@@ -1,0 +1,15 @@
+[normal stream mode] no Green Context
+verified_ms,0,3.606208086,3.607136011,3.605504036,3.608351946,3.605952024,3.602175951,3.609791994,3.601984024,3.613919973,3.604768038,3.607520103,3.607520103,3.608383894,3.614592075,3.612992048,3.613696098,3.607743979,3.611392021,3.606911898,3.612832069,3.615999937,3.61184001,3.613600016,3.612224102,3.610687971,3.614016056,3.608128071,3.60841608,3.607743979,3.606848001
+Collecting data...
+Generating '/tmp/nsys-report-4049.qdstrm'
+
+[1/1] [0%                          ] ASIC_680k-nogc-0.nsys-rep
+[1/1] [0%                          ] ASIC_680k-nogc-0.nsys-rep
+[1/1] [=====32%                    ] ASIC_680k-nogc-0.nsys-rep
+[1/1] [==============61%           ] ASIC_680k-nogc-0.nsys-rep
+[1/1] [=====================89%    ] ASIC_680k-nogc-0.nsys-rep
+[1/1] [======================90%   ] ASIC_680k-nogc-0.nsys-rep
+[1/1] [========================100%] ASIC_680k-nogc-0.nsys-rep
+[1/1] [========================100%] ASIC_680k-nogc-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/numeric_priority/general/trace/ASIC_680k-nogc-0.nsys-rep

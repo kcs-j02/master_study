@@ -1,0 +1,15 @@
+[GC setup] selected SM allocation: 66 / 48
+verified_ms,0,8.597408295,8.59619236,8.597472191,8.598431587,8.613280296,8.614432335,8.616031647,8.613408089,8.615839958,8.614848137,8.613535881,8.612959862,8.615103722,8.614624023,8.613535881,8.606240273,8.602175713,8.600095749,8.600640297,8.603743553,8.602016449,8.600735664,8.599583626,8.60233593,8.601344109,8.600959778,8.602527618,8.600319862,8.602144241,8.60262394
+Collecting data...
+Generating '/tmp/nsys-report-a20c.qdstrm'
+
+[1/1] [0%                          ] G3_circuit-rank-0.nsys-rep
+[1/1] [0%                          ] G3_circuit-rank-0.nsys-rep
+[1/1] [=====32%                    ] G3_circuit-rank-0.nsys-rep
+[1/1] [=============60%            ] G3_circuit-rank-0.nsys-rep
+[1/1] [=====================89%    ] G3_circuit-rank-0.nsys-rep
+[1/1] [======================90%   ] G3_circuit-rank-0.nsys-rep
+[1/1] [========================100%] G3_circuit-rank-0.nsys-rep
+[1/1] [========================100%] G3_circuit-rank-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/numeric_priority/trace/G3_circuit-rank-0.nsys-rep

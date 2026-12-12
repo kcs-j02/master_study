@@ -1,0 +1,7 @@
+[normal stream mode] no Green Context
+verified_ms,0,1.00582397,1.005920053,1.00582397,1.006464005,1.005632043,1.005184054,1.005280018,1.005887985,1.005216002,1.005184054,1.004863977,1.005887985,1.005471945,1.005120039,1.005471945,1.005696058,1.00553596,1.00582397,1.005023956,1.006207943,1.004959941,1.004799962,1.005280018,1.006175995,1.005439997,1.004927993,1.005568027,1.006080031,1.005311966,1.006016016
+Collecting data...
+Generating '/tmp/nsys-report-359b.qdstrm'
+[1/1] [0%                          ] NotreDame-nogc-0.nsys-rep[1/1] [0%                          ] NotreDame-nogc-0.nsys-rep[1/1] [=====32%                    ] NotreDame-nogc-0.nsys-rep[1/1] [==============61%           ] NotreDame-nogc-0.nsys-rep[1/1] [=====================89%    ] NotreDame-nogc-0.nsys-rep[1/1] [======================90%   ] NotreDame-nogc-0.nsys-rep[1/1] [========================100%] NotreDame-nogc-0.nsys-rep[1/1] [========================100%] NotreDame-nogc-0.nsys-rep
+Generated:
+	/tmp/ndtrace.fOU0x8/NotreDame-nogc-0.nsys-rep

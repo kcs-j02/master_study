@@ -1,0 +1,9 @@
+variant,benchmark,status,runs,warmup_runs,validation_status,validation_runs,validation_checks_per_run,max_validation_abs_error,mean_gpu_kernel_ms,min_gpu_kernel_ms,max_gpu_kernel_ms,median_gpu_kernel_ms,stddev_gpu_kernel_ms,ci95_gpu_kernel_ms,note
+full,hits,ok,33,3,PASS,33,22,9.41753e-06,335.308700,328.451000,371.494000,328.731500,14.644718,5.468428,KESCO application; fixed stream count 3
+no_importance,hits,ok,33,3,PASS,33,22,9.41753e-06,334.171900,328.456000,371.186000,328.624000,12.999970,4.854269,KESCO application; fixed stream count 3
+no_sm_allocation,hits,ok,33,3,PASS,33,22,9.41753e-06,336.044600,329.992000,372.759000,330.203000,12.957723,4.838493,KESCO application; fixed stream count 3
+no_stream_placement,hits,ok,33,3,PASS,33,22,9.41753e-06,644.441233,644.351000,644.637000,644.433500,0.059651,0.022274,KESCO application; fixed stream count 3
+full,image_processing,ok,33,3,PASS,33,24,1.19209e-07,412.397667,399.243000,451.973000,411.004000,11.810473,4.410103,KESCO application; fixed stream count 3
+no_importance,image_processing,ok,33,3,PASS,33,24,1.19209e-07,416.665633,372.103000,449.484000,425.113500,23.143473,8.641915,KESCO application; fixed stream count 3
+no_sm_allocation,image_processing,ok,33,3,PASS,33,24,1.19209e-07,413.677800,399.659000,459.675000,411.729000,11.767470,4.394045,KESCO application; fixed stream count 3
+no_stream_placement,image_processing,ok,33,3,PASS,33,24,1.19209e-07,494.417000,489.024000,499.554000,494.801500,2.895198,1.081085,KESCO application; fixed stream count 3

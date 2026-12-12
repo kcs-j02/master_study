@@ -1,0 +1,5 @@
+conv,serial,all pixels match upstream
+conv,height_shared,all pixels match upstream
+conv,edge_shared,all pixels match upstream
+conv,height_gc,all pixels match upstream
+conv,edge_gc,all pixels match upstream

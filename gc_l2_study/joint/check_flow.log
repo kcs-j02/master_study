@@ -1,0 +1,14 @@
+flow selected=114 best_multi=106/8 cpu_search_and_log_ms=110.364
+flow one verified
+flow shared2 verified
+flow joint2 verified
+flow shared3 verified
+flow joint3 verified
+flow shared4 verified
+flow joint4 verified
+flow shared5 verified
+flow joint5 verified
+flow same_equal verified
+flow height_equal verified
+flow edge_equal verified
+flow edge_two verified

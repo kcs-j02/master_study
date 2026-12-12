@@ -1,0 +1,15 @@
+[GC setup] selected SM allocation: 66 / 48
+verified_ms,110000003,1.644608021,1.650400043,1.642431974,1.645760059,1.637503982,1.646783948,1.651584029,1.642655969,1.646944046,1.645696044,1.631744027,1.648128033,1.650207996,1.639039993,1.634016037,1.644160032,1.649471998,1.64745605,1.648959994,1.647071958,1.655807972,1.641504049,1.642815948,1.638432026,1.644736052,1.643712044,1.643903971,1.642336011,1.641407967,1.656383991
+Collecting data...
+Generating '/tmp/nsys-report-3f69.qdstrm'
+
+[1/1] [0%                          ] search-rank-0.nsys-rep
+[1/1] [0%                          ] search-rank-0.nsys-rep
+[1/1] [======33%                   ] search-rank-0.nsys-rep
+[1/1] [==============61%           ] search-rank-0.nsys-rep
+[1/1] [=====================89%    ] search-rank-0.nsys-rep
+[1/1] [======================90%   ] search-rank-0.nsys-rep
+[1/1] [========================100%] search-rank-0.nsys-rep
+[1/1] [========================100%] search-rank-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/priority_l2/validation/trace/search-rank-0.nsys-rep

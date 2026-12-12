@@ -301,9 +301,23 @@ int main(int argc, char** argv) {
          sm += partition.unit_sm) sm_counts.push_back(sm);
     sm_counts.push_back(partition.available_sm);
 
-    const std::array<std::string, 6> names = {
+    const std::array<std::string, 6> all_names = {
         "vector_square", "black_scholes", "machine_learning", "hits",
         "image_processing", "deep_learning"};
+    std::vector<std::string> names;
+    if (argc > 4) {
+      for (int index = 4; index < argc; ++index) {
+        const std::string requested = argv[index];
+        if (std::find(all_names.begin(), all_names.end(), requested) ==
+            all_names.end()) {
+          throw std::invalid_argument(
+              "unknown benchmark filter: " + requested);
+        }
+        names.push_back(requested);
+      }
+    } else {
+      names.assign(all_names.begin(), all_names.end());
+    }
     std::vector<Series> all_series;
     for (const auto& expected_name : names) {
       const auto stg_path = study_dir / "benchmarks/KESCO" /

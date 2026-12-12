@@ -1,0 +1,15 @@
+[GC setup] selected SM allocation: 66 / 48
+verified_ms,0,4.011295795,4.012896061,4.008575916,4.008192062,4.008192062,4.007808208,4.010079861,4.00822401,4.008160114,4.008128166,4.008992195,4.007967949,4.008128166,4.009823799,4.008287907,4.010591984,4.00851202,4.008927822,4.008063793,4.008831978,4.008992195,4.008607864,4.008096218,4.007967949,4.00851202,4.009312153,4.006912231,4.007616043,4.008927822,4.008480072
+Collecting data...
+Generating '/tmp/nsys-report-1aba.qdstrm'
+
+[1/1] [0%                          ] Google-submit-0.nsys-rep
+[1/1] [0%                          ] Google-submit-0.nsys-rep
+[1/1] [=====32%                    ] Google-submit-0.nsys-rep
+[1/1] [==============61%           ] Google-submit-0.nsys-rep
+[1/1] [=====================89%    ] Google-submit-0.nsys-rep
+[1/1] [======================90%   ] Google-submit-0.nsys-rep
+[1/1] [========================100%] Google-submit-0.nsys-rep
+[1/1] [========================100%] Google-submit-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/web_priority/trace/Google-submit-0.nsys-rep

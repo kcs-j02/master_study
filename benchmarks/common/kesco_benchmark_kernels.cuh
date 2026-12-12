@@ -11,9 +11,16 @@
 #include <array>
 #include <cmath>
 #include <cstddef>
+#include <cstring>
 #include <cstdlib>
+#include <iomanip>
+#include <limits>
+#include <sstream>
 #include <stdexcept>
+#include <string>
 #include <vector>
+
+#include "transformer_decode_kernels.cuh"
 
 namespace stg::kesco {
 
@@ -23,13 +30,32 @@ inline constexpr int kBlackScholesThreads = 1024;
 inline constexpr int kImageThreads2d = 16;
 inline constexpr int kDlThreads2d = 8;
 
-// Smallest official V100 problem sizes. They are fixed for every method.
+// Most inputs use the smallest official V100 sizes. HITS and image processing
+// are enlarged; every method uses the same fixed input sizes.
 inline constexpr int kVectorElements = 160000000;
 inline constexpr int kBlackScholesElements = 10000000;
 inline constexpr int kMlRows = 1600000;
-inline constexpr int kHitsRows = 25000000;
-inline constexpr int kImageWidth = 6400;
+inline constexpr int kHitsRows = 50000000;
+inline constexpr int kHitsDegree = 12;
+inline constexpr int kImageWidth = 16000;
 inline constexpr int kDlWidth = 12000;
+
+inline bool environment_flag(const char* name) {
+  const char* value = std::getenv(name);
+  return value != nullptr && std::string(value) == "1";
+}
+
+inline int configured_hits_rows() {
+  const char* value = std::getenv("STG_HITS_ROWS");
+  if (value == nullptr || *value == '\0') return kHitsRows;
+  char* end = nullptr;
+  const long parsed = std::strtol(value, &end, 10);
+  if (end == value || *end != '\0' || parsed < 32 || parsed > kHitsRows) {
+    throw std::invalid_argument(
+        "STG_HITS_ROWS must be an integer in [32, 50000000]");
+  }
+  return static_cast<int>(parsed);
+}
 
 template <typename T>
 __global__ void initialize_array(T* values, std::size_t count, T scale) {
@@ -230,16 +256,65 @@ __global__ void hits_reset(float* a, float* h) {
   if (blockIdx.x == 0 && threadIdx.x == 0) { *a = 0.0f; *h = 0.0f; }
 }
 
+// Validate every HITS output element outside the timed region.  The compact
+// counters make rare scheduling/data errors observable without copying two
+// 50-million-element vectors back to the host.
+__global__ void hits_validate_arrays(const float* authority, const float* hub,
+                                     int n, unsigned int* invalid_count,
+                                     unsigned int* max_abs_diff_bits) {
+  for (int i = blockIdx.x * blockDim.x + threadIdx.x;
+       i < n; i += blockDim.x * gridDim.x) {
+    const float authority_value = authority[i];
+    const float hub_value = hub[i];
+    if (!isfinite(authority_value) || authority_value < 0.0f ||
+        !isfinite(hub_value) || hub_value < 0.0f) {
+      atomicAdd(invalid_count, 1u);
+      continue;
+    }
+    atomicMax(max_abs_diff_bits,
+              __float_as_uint(fabsf(authority_value - hub_value)));
+  }
+}
+
+#ifdef STG_TRACE_BLUR_BLOCKS
+struct BlurBlock {
+  unsigned sm;
+  unsigned long long start_ns;
+  unsigned long long end_ns;
+};
+__device__ BlurBlock blur_blocks[3][64];
+__device__ float* small_blur_output;
+#endif
+
 __global__ void image_blur(const float* image, float* output, int width,
                            const float* kernel, int diameter) {
   extern __shared__ float local_kernel[];
   const int local = threadIdx.y * blockDim.x + threadIdx.x;
+#ifdef STG_TRACE_BLUR_BLOCKS
+  // Only the diagnostic build records a timestamp pair per block.
+  const int index = blockIdx.y * gridDim.x + blockIdx.x;
+  if (local == 0) {
+    const int task = diameter == 5 ? 1 : (output == small_blur_output ? 0 : 2);
+    auto& block = blur_blocks[task][index];
+    asm volatile("mov.u32 %0, %%smid;" : "=r"(block.sm));
+    asm volatile("mov.u64 %0, %%globaltimer;" : "=l"(block.start_ns));
+  }
+#endif
   const int local_count = blockDim.x * blockDim.y;
   for (int i = local; i < diameter * diameter; i += local_count) local_kernel[i] = kernel[i];
   __syncthreads();
-  for (int row = blockIdx.x * blockDim.x + threadIdx.x;
+#ifdef STG_BLUR_CONTIGUOUS
+  // Diagnostic control: keep the 16x16 tile and pixel arithmetic identical,
+  // but let consecutive lanes access neighbouring columns in row-major storage.
+  const int row_offset = threadIdx.y;
+  const int col_offset = threadIdx.x;
+#else
+  const int row_offset = threadIdx.x;
+  const int col_offset = threadIdx.y;
+#endif
+  for (int row = blockIdx.x * blockDim.x + row_offset;
        row < width; row += blockDim.x * gridDim.x) {
-    for (int col = blockIdx.y * blockDim.y + threadIdx.y;
+    for (int col = blockIdx.y * blockDim.y + col_offset;
          col < width; col += blockDim.y * gridDim.y) {
       float sum = 0.0f;
       const int radius = diameter / 2;
@@ -255,6 +330,13 @@ __global__ void image_blur(const float* image, float* output, int width,
       output[row * width + col] = sum;
     }
   }
+#ifdef STG_TRACE_BLUR_BLOCKS
+  __syncthreads();
+  if (local == 0) {
+    const int task = diameter == 5 ? 1 : (output == small_blur_output ? 0 : 2);
+    asm volatile("mov.u64 %0, %%globaltimer;" : "=l"(blur_blocks[task][index].end_ns));
+  }
+#endif
 }
 
 __global__ void image_sobel(const float* image, float* output, int width) {
@@ -405,14 +487,25 @@ struct Workspace {
   std::array<int*, 8> i{};
   int n = 0;
   int aux = 0;
+  bool hits_capture_iterations = false;
+  transformer_decode::Workspace transformer;
 };
 
 struct ValidationResult {
+  struct Failure {
+    std::string label;
+    double actual = 0.0;
+    double expected = 0.0;
+    double tolerance = 0.0;
+  };
+
   bool applicable = false;
   bool passed = true;
   std::size_t checks = 0;
   double max_abs_error = 0.0;
   std::string detail = "synthetic workload has no application reference result";
+  std::vector<Failure> failures;
+  std::vector<std::string> diagnostics;
 };
 
 template <typename T>
@@ -474,8 +567,11 @@ inline Workspace create_workspace(BenchmarkKind kind) {
     CUDA_CHECK(cudaMemset(w.f[6], 0, static_cast<std::size_t>(w.n) * classes * sizeof(float)));
     CUDA_CHECK(cudaMemset(w.f[7], 0, static_cast<std::size_t>(w.n) * classes * sizeof(float)));
   } else if (kind == BenchmarkKind::HITS) {
-    constexpr int degree = 3;
-    w.n = kHitsRows; w.aux = degree;
+    constexpr int degree = kHitsDegree;
+    w.n = configured_hits_rows();
+    w.aux = degree;
+    w.hits_capture_iterations =
+        environment_flag("STG_HITS_CAPTURE_ITERATIONS");
     for (int j = 0; j < 2; ++j) {
       w.i[j * 3] = allocate<int>(w, static_cast<std::size_t>(w.n) + 1);
       w.i[j * 3 + 1] = allocate<int>(w, static_cast<std::size_t>(w.n) * degree);
@@ -484,11 +580,19 @@ inline Workspace create_workspace(BenchmarkKind kind) {
     }
     for (int j = 0; j < 4; ++j) w.f[j] = allocate<float>(w, w.n);
     w.f[4] = allocate<float>(w, 1); w.f[5] = allocate<float>(w, 1);
+    if (w.hits_capture_iterations) {
+      // Five iterations x two result vectors.  These snapshots are only for
+      // correctness experiments and are never allocated in performance runs.
+      for (int j = 6; j < 16; ++j) w.f[j] = allocate<float>(w, w.n);
+    }
     initialize(w.f[0], w.n, 1.0f); initialize(w.f[2], w.n, 1.0f);
     CUDA_CHECK(cudaMemset(w.f[4], 0, sizeof(float))); CUDA_CHECK(cudaMemset(w.f[5], 0, sizeof(float)));
   } else if (kind == BenchmarkKind::IMAGE_PROCESSING) {
     w.n = kImageWidth; const std::size_t pixels = static_cast<std::size_t>(w.n) * w.n;
     for (int j = 0; j < 10; ++j) w.f[j] = allocate<float>(w, pixels);
+#ifdef STG_TRACE_BLUR_BLOCKS
+    CUDA_CHECK(cudaMemcpyToSymbol(small_blur_output, &w.f[4], sizeof(float*)));
+#endif
     w.f[10] = allocate<float>(w, 9); w.f[11] = allocate<float>(w, 25); w.f[12] = allocate<float>(w, 9);
     w.f[13] = allocate<float>(w, 1); w.f[14] = allocate<float>(w, 1);
     initialize(w.f[0], pixels, 0.01f);
@@ -522,12 +626,17 @@ inline Workspace create_workspace(BenchmarkKind kind) {
     }
     CUDA_CHECK(cudaMemset(w.f[12], 0, layer2 * 2 * sizeof(float)));
     initialize(w.f[13], layer2 * 2, 0.0001f); CUDA_CHECK(cudaMemset(w.f[14], 0, sizeof(float)));
+  } else if (kind == BenchmarkKind::TRANSFORMER_DECODE) {
+    w.transformer = transformer_decode::create_workspace();
   }
   CUDA_CHECK(cudaDeviceSynchronize());
   return w;
 }
 
 inline void destroy_workspace(Workspace& workspace) {
+  if (workspace.kind == BenchmarkKind::TRANSFORMER_DECODE) {
+    transformer_decode::destroy_workspace(workspace.transformer);
+  }
   for (void* pointer : workspace.allocations) CUDA_CHECK(cudaFree(pointer));
   workspace.allocations.clear();
 }
@@ -559,12 +668,29 @@ inline void launch(const TaskSpec& task, Workspace& w, cudaStream_t stream) {
     }
     case BenchmarkKind::HITS: {
       const int phase=task.id%7;
+      const int iteration=task.id/7;
       if(phase==0) hits_spmv<<<kBlocks,kThreads,0,stream>>>(w.i[3],w.i[4],w.i[5],w.f[2],w.f[1],w.n);
       else if(phase==1) hits_spmv<<<kBlocks,kThreads,0,stream>>>(w.i[0],w.i[1],w.i[2],w.f[0],w.f[3],w.n);
       else if(phase==2) hits_sum<<<kBlocks,kThreads,0,stream>>>(w.f[1],w.f[4],w.n);
       else if(phase==3) hits_sum<<<kBlocks,kThreads,0,stream>>>(w.f[3],w.f[5],w.n);
-      else if(phase==4) hits_divide<<<kBlocks,kThreads,0,stream>>>(w.f[1],w.f[0],w.f[4],w.n);
-      else if(phase==5) hits_divide<<<kBlocks,kThreads,0,stream>>>(w.f[3],w.f[2],w.f[5],w.n);
+      else if(phase==4) {
+        hits_divide<<<kBlocks,kThreads,0,stream>>>(w.f[1],w.f[0],w.f[4],w.n);
+        if (w.hits_capture_iterations && iteration < 5) {
+          CUDA_CHECK(cudaMemcpyAsync(
+              w.f[6 + iteration * 2], w.f[0],
+              static_cast<std::size_t>(w.n) * sizeof(float),
+              cudaMemcpyDeviceToDevice, stream));
+        }
+      }
+      else if(phase==5) {
+        hits_divide<<<kBlocks,kThreads,0,stream>>>(w.f[3],w.f[2],w.f[5],w.n);
+        if (w.hits_capture_iterations && iteration < 5) {
+          CUDA_CHECK(cudaMemcpyAsync(
+              w.f[7 + iteration * 2], w.f[2],
+              static_cast<std::size_t>(w.n) * sizeof(float),
+              cudaMemcpyDeviceToDevice, stream));
+        }
+      }
       else hits_reset<<<1,1,0,stream>>>(w.f[4],w.f[5]);
       break;
     }
@@ -595,6 +721,9 @@ inline void launch(const TaskSpec& task, Workspace& w, cudaStream_t stream) {
       else dl_dot<<<kBlocks,kThreads,0,stream>>>(w.f[12],w.f[13],w.f[14],w.aux*2);
       break;
     }
+    case BenchmarkKind::TRANSFORMER_DECODE:
+      transformer_decode::launch(task.id, w.transformer, stream);
+      break;
     case BenchmarkKind::SYNTHETIC: throw std::logic_error("synthetic task sent to KESCO launcher");
   }
   CUDA_CHECK(cudaGetLastError());
@@ -611,17 +740,32 @@ inline void validation_close(ValidationResult& result,
                              double actual,
                              double expected,
                              double absolute_tolerance,
-                             double relative_tolerance) {
+                             double relative_tolerance,
+                             const std::string& label = "numeric check") {
   ++result.checks;
   const double error = std::fabs(actual - expected);
   result.max_abs_error = std::max(result.max_abs_error, error);
   const double limit = absolute_tolerance + relative_tolerance * std::fabs(expected);
-  if (!std::isfinite(actual) || error > limit) result.passed = false;
+  if (!std::isfinite(actual) || error > limit) {
+    result.passed = false;
+    result.failures.push_back({label, actual, expected, limit});
+  }
 }
 
-inline void validation_true(ValidationResult& result, bool condition) {
+inline void validation_true(ValidationResult& result,
+                            bool condition,
+                            const std::string& label = "invariant check") {
   ++result.checks;
-  if (!condition) result.passed = false;
+  if (!condition) {
+    result.passed = false;
+    result.failures.push_back({label, condition ? 1.0 : 0.0, 1.0, 0.0});
+  }
+}
+
+inline std::string validation_number(double value) {
+  std::ostringstream stream;
+  stream << std::scientific << std::setprecision(9) << value;
+  return stream.str();
 }
 
 inline double black_scholes_reference(double x) {
@@ -646,6 +790,82 @@ inline double black_scholes_reference(double x) {
       (v * sqrt_t);
   const double d2 = d1 - v * sqrt_t;
   return x * normal(d1) - strike * std::exp(-r * t) * normal(d2);
+}
+
+inline std::vector<std::vector<double>> hits_cpu_reference_iterations(
+    int rows, int degree, int iterations) {
+  std::vector<double> current(static_cast<std::size_t>(rows));
+  std::vector<double> next(static_cast<std::size_t>(rows));
+  for (int i = 0; i < rows; ++i) {
+    current[static_cast<std::size_t>(i)] =
+        static_cast<double>((i % 97) + 1);
+  }
+
+  std::vector<std::vector<double>> result;
+  result.reserve(static_cast<std::size_t>(iterations));
+  for (int iteration = 0; iteration < iterations; ++iteration) {
+    double norm = 0.0;
+    for (int row = 0; row < rows; ++row) {
+      double sum = 0.0;
+      for (int edge = 0; edge < degree; ++edge) {
+        const int column = (row * 17 + edge * 13 + 1) % rows;
+        sum += current[static_cast<std::size_t>(column)];
+      }
+      next[static_cast<std::size_t>(row)] = sum;
+      norm += sum;
+    }
+    if (!(norm > 0.0) || !std::isfinite(norm)) {
+      throw std::runtime_error("invalid norm in HITS CPU reference");
+    }
+    for (double& value : next) value /= norm;
+    result.push_back(next);
+    current.swap(next);
+  }
+  return result;
+}
+
+inline void validate_hits_against_cpu(
+    ValidationResult& result, const float* device,
+    const std::vector<double>& expected, const std::string& label) {
+  std::vector<float> actual(expected.size());
+  CUDA_CHECK(cudaMemcpy(actual.data(), device,
+                        actual.size() * sizeof(float),
+                        cudaMemcpyDeviceToHost));
+  double max_absolute_error = 0.0;
+  double max_relative_error = 0.0;
+  double sum = 0.0;
+  std::size_t invalid_count = 0;
+  for (std::size_t index = 0; index < actual.size(); ++index) {
+    const double value = static_cast<double>(actual[index]);
+    if (!std::isfinite(value) || value < 0.0) {
+      ++invalid_count;
+      continue;
+    }
+    sum += value;
+    const double error = std::fabs(value - expected[index]);
+    max_absolute_error = std::max(max_absolute_error, error);
+    max_relative_error = std::max(
+        max_relative_error,
+        error / std::max(std::fabs(expected[index]), 1.0e-15));
+  }
+  result.diagnostics.push_back(
+      label + "_invalid_count=" + std::to_string(invalid_count));
+  result.diagnostics.push_back(
+      label + "_sum=" + validation_number(sum));
+  result.diagnostics.push_back(
+      label + "_cpu_max_abs_error=" +
+      validation_number(max_absolute_error));
+  result.diagnostics.push_back(
+      label + "_cpu_max_rel_error=" +
+      validation_number(max_relative_error));
+  validation_true(result, invalid_count == 0,
+                  label + " CPU reference finite/nonnegative");
+  validation_close(result, sum, 1.0, 2e-3, 0.0,
+                   label + " CPU reference normalization");
+  validation_close(result, max_absolute_error, 0.0, 2e-7, 0.0,
+                   label + " CPU reference absolute error");
+  validation_close(result, max_relative_error, 0.0, 5e-4, 0.0,
+                   label + " CPU reference relative error");
 }
 
 // Validation is deliberately outside the measured execution window.  The
@@ -711,14 +931,94 @@ inline ValidationResult validate_workspace(Workspace& w) {
     hits_sum<<<kBlocks,kThreads>>>(w.f[2], w.f[5], w.n);
     CUDA_CHECK(cudaGetLastError());
     CUDA_CHECK(cudaDeviceSynchronize());
-    validation_close(result, copy_element(w.f[4], 0), 1.0, 2e-3, 0.0);
-    validation_close(result, copy_element(w.f[5], 0), 1.0, 2e-3, 0.0);
+    const float authority_sum = copy_element(w.f[4], 0);
+    const float hub_sum = copy_element(w.f[5], 0);
+
+    unsigned int* invalid_count_device = nullptr;
+    unsigned int* max_abs_diff_bits_device = nullptr;
+    CUDA_CHECK(cudaMalloc(&invalid_count_device, sizeof(unsigned int)));
+    CUDA_CHECK(cudaMalloc(&max_abs_diff_bits_device, sizeof(unsigned int)));
+    CUDA_CHECK(cudaMemset(invalid_count_device, 0, sizeof(unsigned int)));
+    CUDA_CHECK(cudaMemset(max_abs_diff_bits_device, 0, sizeof(unsigned int)));
+    hits_validate_arrays<<<kBlocks, 256>>>(
+        w.f[0], w.f[2], w.n, invalid_count_device,
+        max_abs_diff_bits_device);
+    CUDA_CHECK(cudaGetLastError());
+    unsigned int invalid_count = 0;
+    unsigned int max_abs_diff_bits = 0;
+    CUDA_CHECK(cudaMemcpy(&invalid_count, invalid_count_device,
+                          sizeof(unsigned int), cudaMemcpyDeviceToHost));
+    CUDA_CHECK(cudaMemcpy(&max_abs_diff_bits, max_abs_diff_bits_device,
+                          sizeof(unsigned int), cudaMemcpyDeviceToHost));
+    CUDA_CHECK(cudaFree(invalid_count_device));
+    CUDA_CHECK(cudaFree(max_abs_diff_bits_device));
+    float max_abs_diff = 0.0f;
+    static_assert(sizeof(max_abs_diff) == sizeof(max_abs_diff_bits));
+    std::memcpy(&max_abs_diff, &max_abs_diff_bits, sizeof(max_abs_diff));
+
+    result.diagnostics.push_back(
+        "hits_authority_sum=" + validation_number(authority_sum));
+    result.diagnostics.push_back(
+        "hits_hub_sum=" + validation_number(hub_sum));
+    result.diagnostics.push_back(
+        "hits_invalid_element_count=" + std::to_string(invalid_count));
+    result.diagnostics.push_back(
+        "hits_max_authority_hub_abs_diff=" +
+        validation_number(max_abs_diff));
+    validation_close(result, authority_sum, 1.0, 2e-3, 0.0,
+                     "hits authority L1 normalization");
+    validation_close(result, hub_sum, 1.0, 2e-3, 0.0,
+                     "hits hub L1 normalization");
+    validation_true(result, invalid_count == 0,
+                    "hits all output elements finite/nonnegative");
+    validation_close(result, max_abs_diff, 0.0, 1e-10, 0.0,
+                     "hits global authority/hub symmetry");
     for (const std::size_t index : sample) {
       const float authority = copy_element(w.f[0], index);
       const float hub = copy_element(w.f[2], index);
-      validation_true(result, std::isfinite(authority) && authority >= 0.0f);
-      validation_true(result, std::isfinite(hub) && hub >= 0.0f);
-      validation_close(result, authority, hub, 1e-7, 1e-5);
+      result.diagnostics.push_back(
+          "hits_sample[" + std::to_string(index) + "] authority=" +
+          validation_number(authority) + " hub=" +
+          validation_number(hub));
+      validation_true(
+          result, std::isfinite(authority) && authority >= 0.0f,
+          "hits authority finite/nonnegative at index " +
+              std::to_string(index));
+      validation_true(
+          result, std::isfinite(hub) && hub >= 0.0f,
+          "hits hub finite/nonnegative at index " + std::to_string(index));
+      validation_close(
+          result, authority, hub, 1e-7, 1e-5,
+          "hits authority/hub symmetry at index " + std::to_string(index));
+    }
+
+    if (environment_flag("STG_HITS_CPU_REFERENCE")) {
+      if (w.n > 1000000) {
+        throw std::runtime_error(
+            "STG_HITS_CPU_REFERENCE requires STG_HITS_ROWS <= 1000000");
+      }
+      constexpr int iterations = 5;
+      const auto references =
+          hits_cpu_reference_iterations(w.n, w.aux, iterations);
+      if (w.hits_capture_iterations) {
+        for (int iteration = 0; iteration < iterations; ++iteration) {
+          const std::string prefix =
+              "hits_iteration_" + std::to_string(iteration + 1);
+          validate_hits_against_cpu(
+              result, w.f[6 + iteration * 2],
+              references[static_cast<std::size_t>(iteration)],
+              prefix + "_authority");
+          validate_hits_against_cpu(
+              result, w.f[7 + iteration * 2],
+              references[static_cast<std::size_t>(iteration)],
+              prefix + "_hub");
+        }
+      } else {
+        validate_hits_against_cpu(
+            result, w.f[0], references.back(), "hits_final_authority");
+        validate_hits_against_cpu(
+            result, w.f[2], references.back(), "hits_final_hub");
+      }
     }
   } else if (w.kind == BenchmarkKind::IMAGE_PROCESSING) {
     const std::size_t pixels = static_cast<std::size_t>(w.n) * w.n;
@@ -753,6 +1053,45 @@ inline ValidationResult validate_workspace(Workspace& w) {
                        copy_element(w.f[7], index), 0.0, 0.0);
     }
     validation_true(result, std::isfinite(copy_element(w.f[14], 0)));
+  } else if (w.kind == BenchmarkKind::TRANSFORMER_DECODE) {
+    auto& transformer = w.transformer;
+    const int vocabulary = transformer.config.vocabulary;
+    std::vector<float> scheduled_logits(static_cast<std::size_t>(vocabulary));
+    CUDA_CHECK(cudaMemcpy(scheduled_logits.data(), transformer.logits,
+                          scheduled_logits.size() * sizeof(float),
+                          cudaMemcpyDeviceToHost));
+    const int scheduled_token = copy_element(transformer.next_token, 0);
+
+    cudaStream_t reference_stream = nullptr;
+    CUDA_CHECK(cudaStreamCreateWithFlags(
+        &reference_stream, cudaStreamNonBlocking));
+    transformer_decode::run_sequential_reference(
+        transformer, reference_stream);
+    CUDA_CHECK(cudaStreamSynchronize(reference_stream));
+
+    std::vector<float> reference_logits(static_cast<std::size_t>(vocabulary));
+    CUDA_CHECK(cudaMemcpy(reference_logits.data(), transformer.logits,
+                          reference_logits.size() * sizeof(float),
+                          cudaMemcpyDeviceToHost));
+    const int reference_token = copy_element(transformer.next_token, 0);
+    for (int index = 0; index < vocabulary; ++index) {
+      const float actual = scheduled_logits[static_cast<std::size_t>(index)];
+      const float expected = reference_logits[static_cast<std::size_t>(index)];
+      validation_true(result, std::isfinite(actual),
+                      "Transformer scheduled logit is finite");
+      validation_true(result, std::isfinite(expected),
+                      "Transformer reference logit is finite");
+      validation_close(result, actual, expected, 1e-5, 1e-5,
+                       "Transformer sequential-reference logit");
+    }
+    validation_true(result,
+                    scheduled_token >= 0 && scheduled_token < vocabulary,
+                    "Transformer token id is in range");
+    validation_true(result, scheduled_token == reference_token,
+                    "Transformer token matches sequential reference");
+    CUDA_CHECK(cudaStreamDestroy(reference_stream));
+    result.detail =
+        "all logits and next-token id match sequential graph execution";
   }
   return result;
 }
@@ -762,7 +1101,20 @@ inline void print_validation(const ValidationResult& result) {
             << (!result.applicable ? "NOT_APPLICABLE" : (result.passed ? "PASS" : "FAIL"))
             << "\nvalidation_checks: " << result.checks
             << "\nvalidation_max_abs_error: " << result.max_abs_error
-            << "\nvalidation_detail: " << result.detail << "\n";
+            << "\nvalidation_detail: " << result.detail
+            << "\nvalidation_failure_count: " << result.failures.size() << "\n";
+  for (const auto& failure : result.failures) {
+    std::cout << "validation_failure: " << failure.label
+              << "; actual=" << failure.actual
+              << "; expected=" << failure.expected
+              << "; tolerance=" << failure.tolerance << "\n";
+  }
+  if (!result.failures.empty() ||
+      std::getenv("STG_VALIDATION_VERBOSE") != nullptr) {
+    for (const auto& diagnostic : result.diagnostics) {
+      std::cout << "validation_diagnostic: " << diagnostic << "\n";
+    }
+  }
 }
 
 }  // namespace stg::kesco

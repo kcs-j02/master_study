@@ -1,0 +1,15 @@
+[normal stream mode] no Green Context
+verified_ms,0,2.842015982,2.841599941,2.841311932,2.842432022,2.84032011,2.84019208,2.840703964,2.841279984,2.839231968,2.840095997,2.84147191,2.839648008,2.839328051,2.839679956,2.840287924,2.840447903,2.839263916,2.845887899,2.840991974,2.841599941,2.839711905,2.840640068,2.84032011,2.839296103,2.840064049,2.84175992,2.841056108,2.840064049,2.840064049,2.841279984
+Collecting data...
+Generating '/tmp/nsys-report-53fb.qdstrm'
+
+[1/1] [0%                          ] parabolic_fem-nogc-0.nsys-rep
+[1/1] [0%                          ] parabolic_fem-nogc-0.nsys-rep
+[1/1] [=====29%                    ] parabolic_fem-nogc-0.nsys-rep
+[1/1] [=============60%            ] parabolic_fem-nogc-0.nsys-rep
+[1/1] [======================90%   ] parabolic_fem-nogc-0.nsys-rep
+[1/1] [======================91%   ] parabolic_fem-nogc-0.nsys-rep
+[1/1] [========================100%] parabolic_fem-nogc-0.nsys-rep
+[1/1] [========================100%] parabolic_fem-nogc-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/numeric_priority/trace/parabolic_fem-nogc-0.nsys-rep

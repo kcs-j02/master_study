@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="420" viewBox="0 0 1400 420">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#466273"/>
+    </marker>
+    <marker id="dashed-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c65d21"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans CJK JP", "Yu Gothic", sans-serif; fill: #183044; }
+      .node { fill: #eaf5f6; stroke: #087f8c; stroke-width: 3; rx: 16; }
+      .norm { fill: #fff1e8; stroke: #c65d21; stroke-width: 3; rx: 16; }
+      .barrier { fill: #eef0fb; stroke: #6669a7; stroke-width: 3; rx: 16; }
+      .main { fill: none; stroke: #466273; stroke-width: 4; marker-end: url(#arrow); }
+      .cross { fill: none; stroke: #c65d21; stroke-width: 3; stroke-dasharray: 9 7; marker-end: url(#dashed-arrow); }
+      .label { font-size: 23px; font-weight: 600; text-anchor: middle; }
+      .small { font-size: 18px; text-anchor: middle; }
+      .edge-label { font-size: 17px; fill: #a64b18; }
+    </style>
+  </defs>
+
+  <text x="700" y="28" class="small">1反復のタスクグラフ（実線：通常の依存 / 点線：読み取り完了待ち）</text>
+
+  <rect x="70" y="70" width="205" height="76" class="node"/>
+  <text x="172" y="101" class="label">0 SpMV</text>
+  <text x="172" y="128" class="small">Authority</text>
+  <rect x="350" y="70" width="205" height="76" class="node"/>
+  <text x="452" y="101" class="label">2 Sum</text>
+  <text x="452" y="128" class="small">Authority</text>
+
+  <rect x="70" y="250" width="205" height="76" class="node"/>
+  <text x="172" y="281" class="label">1 SpMV</text>
+  <text x="172" y="308" class="small">Hub</text>
+  <rect x="350" y="250" width="205" height="76" class="node"/>
+  <text x="452" y="281" class="label">3 Sum</text>
+  <text x="452" y="308" class="small">Hub</text>
+
+  <rect x="700" y="70" width="220" height="76" class="norm"/>
+  <text x="810" y="101" class="label">4 Normalize</text>
+  <text x="810" y="128" class="small">Authority</text>
+  <rect x="700" y="250" width="220" height="76" class="norm"/>
+  <text x="810" y="281" class="label">5 Normalize</text>
+  <text x="810" y="308" class="small">Hub</text>
+
+  <rect x="1080" y="160" width="205" height="76" class="barrier"/>
+  <text x="1182" y="191" class="label">6 Reset</text>
+  <text x="1182" y="218" class="small">barrier / next iteration</text>
+  <text x="1182" y="278" class="small">Repeat × 5</text>
+
+  <path d="M275 108 H350" class="main"/>
+  <path d="M555 108 H700" class="main"/>
+  <path d="M275 288 H350" class="main"/>
+  <path d="M555 288 H700" class="main"/>
+  <path d="M920 108 H990 V180 H1080" class="main"/>
+  <path d="M920 288 H990 V216 H1080" class="main"/>
+
+  <path d="M70 288 H35 V42 H810 V70" class="cross"/>
+  <path d="M70 108 H35 V365 H810 V326" class="cross"/>
+  <text x="450" y="62" class="edge-label">SpMV(Hub)も完了</text>
+  <text x="450" y="393" class="edge-label">SpMV(Authority)も完了</text>
+</svg>

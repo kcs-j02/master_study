@@ -1,0 +1,15 @@
+[normal stream mode] no Green Context
+verified_ms,0,1.139423966,1.137856007,1.137696028,1.137599945,1.138975978,1.138272047,1.138144016,1.136863947,1.137536049,1.137856007,1.138144016,1.139328003,1.137727976,1.13766396,1.137472034,1.13823998,1.137984037,1.139104009,1.137824059,1.139232039,1.137727976,1.137632012,1.139008045,1.138272047,1.138720036,1.139104009,1.137727976,1.139232039,1.137472034,1.139135957
+Collecting data...
+Generating '/tmp/nsys-report-503e.qdstrm'
+
+[1/1] [0%                          ] Stanford-nogc-0.nsys-rep
+[1/1] [0%                          ] Stanford-nogc-0.nsys-rep
+[1/1] [=====32%                    ] Stanford-nogc-0.nsys-rep
+[1/1] [==============61%           ] Stanford-nogc-0.nsys-rep
+[1/1] [=====================89%    ] Stanford-nogc-0.nsys-rep
+[1/1] [======================90%   ] Stanford-nogc-0.nsys-rep
+[1/1] [========================100%] Stanford-nogc-0.nsys-rep
+[1/1] [========================100%] Stanford-nogc-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/web_priority/trace/Stanford-nogc-0.nsys-rep

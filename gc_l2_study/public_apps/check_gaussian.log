@@ -1,0 +1,5 @@
+gaussian,serial,all pixels match upstream
+gaussian,height_shared,all pixels match upstream
+gaussian,edge_shared,all pixels match upstream
+gaussian,height_gc,all pixels match upstream
+gaussian,edge_gc,all pixels match upstream

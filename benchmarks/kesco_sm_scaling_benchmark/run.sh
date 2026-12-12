@@ -11,7 +11,7 @@ readonly runs="${RUNS:-21}"
 mkdir -p "$output_dir"
 nvcc -O2 -std=c++20 "$script_dir/benchmark_kesco_sm_scaling.cu" \
   -I/home/kobayashi/taskflow -o "$executable"
-"$executable" "$output_dir/kesco_sm_scaling.csv" "$warmups" "$runs"
+"$executable" "$output_dir/kesco_sm_scaling.csv" "$warmups" "$runs" "$@"
 python3 "$script_dir/plot_kesco_sm_scaling.py" \
   "$output_dir/kesco_sm_scaling.csv" "$output_dir"
 

@@ -1,0 +1,3 @@
+movie 4620288 max_abs_error 6.09084963798523e-07 max_relative_to_peak 3.376668021605266e-07
+graph 875713 max_abs_error 0.0 max_relative_to_peak 0.0
+image 8650752 max_abs_error 3.801182987261953e-07 max_relative_to_peak 2.2459977284247848e-07

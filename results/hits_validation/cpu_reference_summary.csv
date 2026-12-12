@@ -1,0 +1,5 @@
+method,validation_status,max_cpu_abs_error,max_cpu_rel_error,final_authority_hub_max_abs_diff
+sequential_method,PASS,3.605895815e-11,2.854045585e-07,1.455191523e-11
+existing_method,PASS,3.23946116e-11,2.633011236e-07,5.820766091e-11
+existing_method_green_context,PASS,3.05845088e-11,2.491926622e-07,2.910383046e-11
+proposed_method,PASS,5.163437446e-11,3.981234437e-07,2.910383046e-11

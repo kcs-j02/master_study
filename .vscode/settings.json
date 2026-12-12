@@ -6,6 +6,6 @@
   "markdown.marp.exportType": "pdf",
   "latex-workshop.latex.autoBuild.run": "onSave",
   "latex-workshop.latex.recipe.default": "latexmk (lualatex)",
-  "latex-workshop.latex.outDir": "%DIR%",
+  "latex-workshop.latex.outDir": "%DIR%/build",
   "latex-workshop.view.pdf.viewer": "tab"
 }

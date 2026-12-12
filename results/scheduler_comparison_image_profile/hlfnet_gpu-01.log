@@ -1,0 +1,41 @@
+[GC setup] selected SM allocation: 66 / 32 / 16
+
+===== Runtime Resource State: initial =====
+stream[0] [normal] SM=66, stream=0x562552fcd370, green_ctx=0
+stream[1] [GC] SM=32, stream=0x5625537735c0, green_ctx=0x562553773d20
+stream[2] [GC] SM=16, stream=0x562553773600, green_ctx=0x5625537818c0
+=============================================
+[GC released] stream[1], returned SM=32, current normal SM=98
+[GC released] stream[2], returned SM=16, current normal SM=114
+
+===== Runtime Resource State: after dynamic GC release =====
+stream[0] [normal] SM=114, stream=0x562552fcd370, green_ctx=0
+stream[1] [GC] SM=0, stream=0, green_ctx=0
+stream[2] [GC] SM=0, stream=0, green_ctx=0
+=============================================
+[CHECK] all GC streams released
+[CHECK] final normal SM=114
+validation_status: PASS
+validation_checks: 24
+validation_max_abs_error: 1.19209e-07
+validation_detail: deterministic reference samples and pipeline invariants
+validation_failure_count: 0
+scheduler_algorithm: hlfnet_gpu
+scheduler_adaptation: single_gpu_zero_communication
+scheduler_search_space: dag_width_unit_slot_assignment_structural_sm_allocation
+scheduler_evaluated_configurations: 1
+selected_stream_count: 3
+selected_sm_counts: [66,32,16]
+estimated_makespan: not_computed
+scheduler_search_ms: 0.01581
+gpu_submit_wait_ms: 433.78127
+gpu_kernel_ms: 433.541066587
+total_ms: 840.142669
+Collecting data...
+Generating '/tmp/nsys-report-d267.qdstrm'
+[1/2] [0%                          ] hlfnet_gpu-01.nsys-rep[1/2] [0%                          ] hlfnet_gpu-01.nsys-rep[1/2] [==19%                       ] hlfnet_gpu-01.nsys-rep[1/2] [============55%             ] hlfnet_gpu-01.nsys-rep[1/2] [======================92%   ] hlfnet_gpu-01.nsys-rep[1/2] [=======================93%  ] hlfnet_gpu-01.nsys-rep[1/2] [========================100%] hlfnet_gpu-01.nsys-rep[1/2] [========================100%] hlfnet_gpu-01.nsys-rep
+[2/2] [0%                          ] hlfnet_gpu-01.sqlite[2KProcessing 947 events: 
+[2/2] [1%                          ] hlfnet_gpu-01.sqlite[2/2] [2%                          ] hlfnet_gpu-01.sqlite[2/2] [3%                          ] hlfnet_gpu-01.sqlite[2/2] [4%                          ] hlfnet_gpu-01.sqlite[2/2] [5%                          ] hlfnet_gpu-01.sqlite[2/2] [6%                          ] hlfnet_gpu-01.sqlite[2/2] [7%                          ] hlfnet_gpu-01.sqlite[2/2] [8%                          ] hlfnet_gpu-01.sqlite[2/2] [9%                          ] hlfnet_gpu-01.sqlite[2/2] [10%                         ] hlfnet_gpu-01.sqlite[2/2] [11%                         ] hlfnet_gpu-01.sqlite[2/2] [12%                         ] hlfnet_gpu-01.sqlite[2/2] [13%                         ] hlfnet_gpu-01.sqlite[2/2] [14%                         ] hlfnet_gpu-01.sqlite[2/2] [=15%                        ] hlfnet_gpu-01.sqlite[2/2] [=16%                        ] hlfnet_gpu-01.sqlite[2/2] [=17%                        ] hlfnet_gpu-01.sqlite[2/2] [==18%                       ] hlfnet_gpu-01.sqlite[2/2] [==19%                       ] hlfnet_gpu-01.sqlite[2/2] [==20%                       ] hlfnet_gpu-01.sqlite[2/2] [==21%                       ] hlfnet_gpu-01.sqlite[2/2] [===22%                      ] hlfnet_gpu-01.sqlite[2/2] [===23%                      ] hlfnet_gpu-01.sqlite[2/2] [===24%                      ] hlfnet_gpu-01.sqlite[2/2] [====25%                     ] hlfnet_gpu-01.sqlite[2/2] [====26%                     ] hlfnet_gpu-01.sqlite[2/2] [====27%                     ] hlfnet_gpu-01.sqlite[2/2] [====28%                     ] hlfnet_gpu-01.sqlite[2/2] [=====29%                    ] hlfnet_gpu-01.sqlite[2/2] [=====30%                    ] hlfnet_gpu-01.sqlite[2/2] [=====31%                    ] hlfnet_gpu-01.sqlite[2/2] [=====32%                    ] hlfnet_gpu-01.sqlite[2/2] [======33%                   ] hlfnet_gpu-01.sqlite[2/2] [======34%                   ] hlfnet_gpu-01.sqlite[2/2] [======35%                   ] hlfnet_gpu-01.sqlite[2/2] [=======36%                  ] hlfnet_gpu-01.sqlite[2/2] [=======37%                  ] hlfnet_gpu-01.sqlite[2/2] [=======38%                  ] hlfnet_gpu-01.sqlite[2/2] [=======39%                  ] hlfnet_gpu-01.sqlite[2/2] [========40%                 ] hlfnet_gpu-01.sqlite[2/2] [========41%                 ] hlfnet_gpu-01.sqlite[2/2] [========42%                 ] hlfnet_gpu-01.sqlite[2/2] [=========43%                ] hlfnet_gpu-01.sqlite[2/2] [=========44%                ] hlfnet_gpu-01.sqlite[2/2] [=========45%                ] hlfnet_gpu-01.sqlite[2/2] [=========46%                ] hlfnet_gpu-01.sqlite[2/2] [==========47%               ] hlfnet_gpu-01.sqlite[2/2] [==========48%               ] hlfnet_gpu-01.sqlite[2/2] [==========49%               ] hlfnet_gpu-01.sqlite[2/2] [===========50%              ] hlfnet_gpu-01.sqlite[2/2] [===========51%              ] hlfnet_gpu-01.sqlite[2/2] [===========52%              ] hlfnet_gpu-01.sqlite[2/2] [===========53%              ] hlfnet_gpu-01.sqlite[2/2] [============54%             ] hlfnet_gpu-01.sqlite[2/2] [============55%             ] hlfnet_gpu-01.sqlite[2/2] [============56%             ] hlfnet_gpu-01.sqlite[2/2] [============57%             ] hlfnet_gpu-01.sqlite[2/2] [=============58%            ] hlfnet_gpu-01.sqlite[2/2] [=============59%            ] hlfnet_gpu-01.sqlite[2/2] [=============60%            ] hlfnet_gpu-01.sqlite[2/2] [==============61%           ] hlfnet_gpu-01.sqlite[2/2] [==============62%           ] hlfnet_gpu-01.sqlite[2/2] [==============63%           ] hlfnet_gpu-01.sqlite[2/2] [==============64%           ] hlfnet_gpu-01.sqlite[2/2] [===============65%          ] hlfnet_gpu-01.sqlite[2/2] [===============66%          ] hlfnet_gpu-01.sqlite[2/2] [===============67%          ] hlfnet_gpu-01.sqlite[2/2] [================68%         ] hlfnet_gpu-01.sqlite[2/2] [================69%         ] hlfnet_gpu-01.sqlite[2/2] [================70%         ] hlfnet_gpu-01.sqlite[2/2] [================71%         ] hlfnet_gpu-01.sqlite[2/2] [=================72%        ] hlfnet_gpu-01.sqlite[2/2] [=================73%        ] hlfnet_gpu-01.sqlite[2/2] [=================74%        ] hlfnet_gpu-01.sqlite[2/2] [==================75%       ] hlfnet_gpu-01.sqlite[2/2] [==================76%       ] hlfnet_gpu-01.sqlite[2/2] [==================77%       ] hlfnet_gpu-01.sqlite[2/2] [==================78%       ] hlfnet_gpu-01.sqlite[2/2] [===================79%      ] hlfnet_gpu-01.sqlite[2/2] [===================80%      ] hlfnet_gpu-01.sqlite[2/2] [===================81%      ] hlfnet_gpu-01.sqlite[2/2] [===================82%      ] hlfnet_gpu-01.sqlite[2/2] [====================83%     ] hlfnet_gpu-01.sqlite[2/2] [====================84%     ] hlfnet_gpu-01.sqlite[2/2] [====================85%     ] hlfnet_gpu-01.sqlite[2/2] [=====================86%    ] hlfnet_gpu-01.sqlite[2/2] [=====================87%    ] hlfnet_gpu-01.sqlite[2/2] [=====================88%    ] hlfnet_gpu-01.sqlite[2/2] [=====================89%    ] hlfnet_gpu-01.sqlite[2/2] [======================90%   ] hlfnet_gpu-01.sqlite[2/2] [======================91%   ] hlfnet_gpu-01.sqlite[2/2] [======================92%   ] hlfnet_gpu-01.sqlite[2/2] [=======================93%  ] hlfnet_gpu-01.sqlite[2/2] [=======================94%  ] hlfnet_gpu-01.sqlite[2/2] [=======================95%  ] hlfnet_gpu-01.sqlite[2/2] [=======================96%  ] hlfnet_gpu-01.sqlite[2/2] [========================97% ] hlfnet_gpu-01.sqlite[2/2] [========================98% ] hlfnet_gpu-01.sqlite[2/2] [========================99% ] hlfnet_gpu-01.sqlite[2/2] [========================100%] hlfnet_gpu-01.sqlite[2/2] [========================100%] hlfnet_gpu-01.sqlite
+Generated:
+	/home/kobayashi/main/master_study/results/scheduler_comparison_image_profile/hlfnet_gpu-01.nsys-rep
+	/home/kobayashi/main/master_study/results/scheduler_comparison_image_profile/hlfnet_gpu-01.sqlite

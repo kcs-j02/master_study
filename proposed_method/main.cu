@@ -51,9 +51,14 @@ void print_stg_summary(const std::vector<TaskSpec>& tasks) {
               << stg::benchmark_kind_name(tasks.front().benchmark_kind)
               << "\n";
   }
-  std::cout
-      << "task_grid     : " << kTaskParallelSmLimit << " blocks\n"
-      << "task_SM_limit : " << kTaskParallelSmLimit << " SM\n";
+  if (!tasks.empty() &&
+      tasks.front().benchmark_kind == stg::BenchmarkKind::TRANSFORMER_DECODE) {
+    std::cout << "task_grid     : operator-specific\n"
+              << "task_SM_limit : " << kSchedulingReferenceSmCount << " SM\n";
+  } else {
+    std::cout << "task_grid     : " << kTaskParallelSmLimit << " blocks\n"
+              << "task_SM_limit : " << kTaskParallelSmLimit << " SM\n";
+  }
 }
 
 void print_task_importance(

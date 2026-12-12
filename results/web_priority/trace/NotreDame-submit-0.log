@@ -1,0 +1,7 @@
+[GC setup] selected SM allocation: 66 / 48
+verified_ms,0,1.013759971,1.013471961,1.013504028,1.012416005,1.012511969,1.014400005,1.01404798,1.012575984,1.012928009,1.013152003,1.013695955,1.012480021,1.012256026,1.01305604,1.013183951,1.011968017,1.012544036,1.012192011,1.013695955,1.012639999,1.012928009,1.012287974,1.013471961,1.012416005,1.012799978,1.012447953,1.01305604,1.01206398,1.012480021,1.01235199
+Collecting data...
+Generating '/tmp/nsys-report-0cf1.qdstrm'
+[1/1] [0%                          ] NotreDame-submit-0.nsys-rep[1/1] [0%                          ] NotreDame-submit-0.nsys-rep[1/1] [=====32%                    ] NotreDame-submit-0.nsys-rep[1/1] [==============61%           ] NotreDame-submit-0.nsys-rep[1/1] [=====================89%    ] NotreDame-submit-0.nsys-rep[1/1] [======================90%   ] NotreDame-submit-0.nsys-rep[1/1] [========================100%] NotreDame-submit-0.nsys-rep[1/1] [========================100%] NotreDame-submit-0.nsys-rep
+Generated:
+	/tmp/ndtrace.fOU0x8/NotreDame-submit-0.nsys-rep

@@ -1,0 +1,25 @@
+\addvspace {10\jsc@mpt }
+\addvspace {10\jsc@mpt }
+\contentsline {table}{\numberline {2.1}{\ignorespaces STGのタスクからGPUハードウェアまでの対応}}{7}{table.2.1}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces 本研究で用いるハードウェア概念とソフトウェア概念の区別}}{10}{table.2.2}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces 一般的なマルチプロセッサスケジューリングと本研究の問題の相違}}{11}{table.2.3}%
+\contentsline {table}{\numberline {2.4}{\ignorespaces ストリーム配置を固定した場合のSM配分と後続カーネルの開始時刻の例（説明用の仮定値）}}{11}{table.2.4}%
+\contentsline {table}{\numberline {2.5}{\ignorespaces CPU、Webサービス、および本研究の単一GPUでのスケジューリングの比較}}{14}{table.2.5}%
+\contentsline {table}{\numberline {2.6}{\ignorespaces 提案手法を構成する要素の出自とGPU依存性}}{16}{table.2.6}%
+\contentsline {table}{\numberline {2.7}{\ignorespaces アルゴリズム層の比較}}{17}{table.2.7}%
+\contentsline {table}{\numberline {2.8}{\ignorespaces GPU共有・資源制御機構の比較}}{20}{table.2.8}%
+\contentsline {table}{\numberline {2.9}{\ignorespaces ソフトウェア／ランタイム層の比較}}{21}{table.2.9}%
+\addvspace {10\jsc@mpt }
+\addvspace {10\jsc@mpt }
+\contentsline {table}{\numberline {4.1}{\ignorespaces ストリーム数ごとの二段階SM探索量（総SM数114）}}{30}{table.4.1}%
+\addvspace {10\jsc@mpt }
+\contentsline {table}{\numberline {5.1}{\ignorespaces 比較手法が想定する計算機と単一H100上での実験方法}}{33}{table.5.1}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces ベンチマークの入力規模とカーネル起動構成}}{35}{table.5.2}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces 詳細分析対象のDAG構造指標}}{35}{table.5.3}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces HITSの全要素検証結果（各方式33回）}}{37}{table.5.4}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces HITSのCPU参照照合と本番サイズ・ストレス試験}}{38}{table.5.5}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces 合成STGの平均GPU makespan [ms]}}{38}{table.5.6}%
+\contentsline {table}{\numberline {5.7}{\ignorespaces 実アプリケーション由来STGのGPU makespan：平均（95\% CI）[ms]}}{39}{table.5.7}%
+\contentsline {table}{\numberline {5.8}{\ignorespaces GPU適応スケジューラのmakespan：平均（95\% CI）[ms]}}{40}{table.5.8}%
+\contentsline {table}{\numberline {5.9}{\ignorespaces CPR-GPUを含む追加比較。GPU実行時間は30試行の平均$\pm $95\%信頼区間の半幅、構成探索時間は33試行の平均。単位はms。}}{41}{table.5.9}%
+\addvspace {10\jsc@mpt }

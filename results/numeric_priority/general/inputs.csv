@@ -1,0 +1,3 @@
+name,rows_or_width,nnz_or_height,rhs_or_channels,entries_or_pixels_MB
+atmosmodd,1270432,8814880,provided,70.51904
+ASIC_680k,682862,2638997,ones,21.111976

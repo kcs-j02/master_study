@@ -1,0 +1,9 @@
+benchmark,method,runs,warmup_runs,mean_gpu_kernel_ms,speedup_vs_sequential
+hits,sequential,30,3,317.428200000,1.000000
+hits,heft_gpu,30,3,166.200424447,1.909912
+hits,cpop_gpu,30,3,164.457626968,1.930152
+hits,proposed,30,3,165.581033333,1.917057
+image_processing,sequential,30,3,77.848863333,1.000000
+image_processing,heft_gpu,30,3,63.342694499,1.229011
+image_processing,cpop_gpu,30,3,67.508251049,1.153176
+image_processing,proposed,30,3,63.554296667,1.224919

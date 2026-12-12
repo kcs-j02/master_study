@@ -15,10 +15,14 @@ ALL_BENCHMARKS=(
   synthetic_sequential_chain
 )
 
+OPTIONAL_BENCHMARKS=(
+  transformer_decode
+)
+
 is_known_benchmark() {
   local requested="$1"
   local catalog_entry
-  for catalog_entry in "${ALL_BENCHMARKS[@]}"; do
+  for catalog_entry in "${ALL_BENCHMARKS[@]}" "${OPTIONAL_BENCHMARKS[@]}"; do
     if [[ "$catalog_entry" == "$requested" ]]; then
       return 0
     fi

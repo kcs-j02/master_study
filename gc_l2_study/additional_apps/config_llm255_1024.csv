@@ -1,0 +1,7 @@
+policy,width,sm,rule,model_score,adjacent,cross,selected,best_multi,loads
+one,1,shared,reuse,4,2,0,0,0,4
+shared2,2,shared,earliest,2.85357,2,0,0,0,2/2
+joint2,2,58/56,earliest,2.85357,2,0,1,1,2/2
+height_equal,2,58/56,fixed,2.85357,2,0,0,0,2/2
+edge_equal,2,58/56,fixed,2.85357,2,0,0,0,2/2
+edge_two,2,58/56,fixed,2.85357,2,0,0,0,2/2

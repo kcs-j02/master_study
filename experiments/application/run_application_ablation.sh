@@ -24,7 +24,7 @@ fi
 mkdir -p "$output_dir/raw"
 "$root_dir/experiments/ablation/build_strict_ablation.sh" "$binary" >/dev/null
 
-declare -a benchmarks=(
+declare -a all_benchmarks=(
   vector_square
   black_scholes
   machine_learning
@@ -32,6 +32,25 @@ declare -a benchmarks=(
   image_processing
   deep_learning
 )
+if (( $# == 0 )); then
+  benchmarks=("${all_benchmarks[@]}")
+else
+  benchmarks=("$@")
+  for benchmark in "${benchmarks[@]}"; do
+    valid=false
+    for known_benchmark in "${all_benchmarks[@]}"; do
+      if [[ "$benchmark" == "$known_benchmark" ]]; then
+        valid=true
+        break
+      fi
+    done
+    if [[ "$valid" != true ]]; then
+      echo "unknown benchmark: $benchmark" >&2
+      echo "available: ${all_benchmarks[*]}" >&2
+      exit 2
+    fi
+  done
+fi
 declare -a modes=(full no_importance no_sm_allocation no_stream_placement)
 
 printf 'variant,benchmark,status,runs,warmup_runs,validation_status,validation_runs,validation_checks_per_run,max_validation_abs_error,mean_gpu_kernel_ms,min_gpu_kernel_ms,max_gpu_kernel_ms,median_gpu_kernel_ms,stddev_gpu_kernel_ms,ci95_gpu_kernel_ms,note\n' \

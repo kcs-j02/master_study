@@ -7,7 +7,7 @@
 - `existing_method_green_context`
 - `proposed_method`
 
-評価コードはこのフォルダに置きます。全ベンチマークの入口スクリプトは、評価開始前に4手法の`main.cu`を自動ビルドします。
+評価コードはこのフォルダに置きます。`run_all_benchmarks.sh`は評価開始前に4手法の`main.cu`を自動ビルドします。
 
 ## 全ベンチマークを一括評価
 
@@ -91,6 +91,7 @@ latest-all/
 ## 1つのベンチマークを4手法で評価
 
 各ベンチマークフォルダの`run_evaluation.sh`を実行します。
+個別評価スクリプトは既存の4実行ファイルを使うため、ソースを変更した場合は先に再ビルドしてください。
 
 ```bash
 cd /home/kobayashi/main/master_study/benchmarks/KESCO/BENCHMARK_vector_square
@@ -118,6 +119,7 @@ RUNS=5 WARMUP_RUNS=1 ./run_evaluation.sh
 ## 評価対象ベンチマーク
 
 KESCO由来の入力は`../KESCO/BENCHMARK_<ベンチマーク名>/`、合成STG入力は`../STG/BENCHMARK_<ベンチマーク名>/`にあります。
+大規模な`transformer_decode`は通常の一括評価から除外し、個別に実行します。
 
 | ベンチマーク名 | 入力ファイル |
 |---|---|
@@ -127,6 +129,7 @@ KESCO由来の入力は`../KESCO/BENCHMARK_<ベンチマーク名>/`、合成STG
 | `hits` | `../KESCO/BENCHMARK_hits/hits.stg` |
 | `image_processing` | `../KESCO/BENCHMARK_image_processing/image_processing.stg` |
 | `deep_learning` | `../KESCO/BENCHMARK_deep_learning/deep_learning.stg` |
+| `transformer_decode` | `../KESCO/BENCHMARK_transformer_decode/transformer_decode.stg` |
 | `synthetic_fully_parallel` | `../STG/BENCHMARK_synthetic_fully_parallel/synthetic_fully_parallel.stg` |
 | `synthetic_mixed_chain_parallel` | `../STG/BENCHMARK_synthetic_mixed_chain_parallel/synthetic_mixed_chain_parallel.stg` |
 | `synthetic_multiple_long_branches` | `../STG/BENCHMARK_synthetic_multiple_long_branches/synthetic_multiple_long_branches.stg` |
@@ -148,7 +151,39 @@ KESCO由来の6件は、KESCOが比較対象として採用した公式grCUDAベ
 | `image_processing` | Gaussian blur、Sobel、min/max、unsharpen、combine |
 | `deep_learning` | convolution、mean pooling、concat、dot product |
 
-入力サイズは元スイートのV100向け最小公式サイズに固定しています。全手法の「1タスク最大64 SM」という条件を維持するため、2D/3Dカーネルも合計64 blockで起動し、各カーネル内のgrid-stride loopで全入力を処理します。独自STGおよび`synthetic_*`入力は従来どおりLIGHT/HEAVY合成カーネルへ自動的にフォールバックします。
+入力サイズは全手法で共通です。標準のKESCO入力は元スイートのV100向け最小公式サイズを使いますが、HITSは5,000万行・次数12、Image Processingは16,000×16,000画素に拡大しています。HITSの各CSR行列は6億nonzero、画像は2億5,600万画素です。ワークスペースはそれぞれ約10.8 GB、約10.2 GBで、H100の80 GBメモリに余裕を持たせつつ、逐次・並列双方で十分な処理量を確保する設定です。全手法の「1タスク最大64 SM」という条件を維持するため、2D/3Dカーネルも合計64 blockで起動し、各カーネル内のgrid-stride loopで全入力を処理します。独自STGおよび`synthetic_*`入力は従来どおりLIGHT/HEAVY合成カーネルへ自動的にフォールバックします。
+
+### 自己完結型Transformer decodeベンチマーク
+
+`transformer_decode`は外部モデルを使わない、LLaMA 13B級の形状を参考にした
+デコーダー1トークン生成ベンチマークです。40層、hidden 5120、FFN 13824、
+40 attention heads、context 2048、vocabulary 32000を既定値とし、
+FP16の擬似ランダム重みを使います。線形層の重みは約12.9B parameters
+(約25.7 GB)、K/V cacheは約1.7 GBです。実際の学習済みモデルではないため、
+言語品質や実LLMの推論性能を評価するものではありません。
+
+各層はQ/K/V projection、RoPE、attention score/softmax/context、output projection、
+residual RMSNorm、SwiGLU MLPからなり、最後にvocabulary projectionとargmaxを行います。
+各タスクの`proc_time`は演算規模に基づく初期推定値で、Transformer向けの
+カーネル別SM時間曲線ではありません。したがって、実測性能は比較できますが、
+提案スケジューラのSM配分予測を評価するにはH100上での追加プロファイルが必要です。
+一括評価にも含める場合は`STG_INCLUDE_TRANSFORMER_DECODE=1`を設定します。
+
+```bash
+cd /home/kobayashi/main/master_study/benchmarks/KESCO/BENCHMARK_transformer_decode
+./run_evaluation.sh
+```
+
+形状を小さくして動作確認する場合は、hidden sizeを128の倍数にし、
+同じ環境変数を各手法へ渡します。
+
+```bash
+STG_TRANSFORMER_HIDDEN=256 \
+STG_TRANSFORMER_FFN=512 \
+STG_TRANSFORMER_CONTEXT=64 \
+STG_TRANSFORMER_VOCAB=512 \
+RUNS=1 WARMUP_RUNS=0 ./run_evaluation.sh
+```
 
 ## 1手法だけを全ベンチマークで評価
 

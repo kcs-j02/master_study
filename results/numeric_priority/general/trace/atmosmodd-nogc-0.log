@@ -1,0 +1,15 @@
+[normal stream mode] no Green Context
+verified_ms,0,7.284704208,7.283135891,7.284959793,7.285312176,7.284351826,7.286719799,7.284959793,7.283904076,7.281760216,7.284448147,7.289567947,7.288576126,7.285088062,7.283584118,7.284736156,7.282176018,7.287199974,7.285312176,7.285312176,7.284959793,7.285280228,7.282783985,7.282527924,7.285632133,7.28156805,7.281983852,7.284319878,7.283775806,7.285215855,7.283487797
+Collecting data...
+Generating '/tmp/nsys-report-42b4.qdstrm'
+
+[1/1] [0%                          ] atmosmodd-nogc-0.nsys-rep
+[1/1] [0%                          ] atmosmodd-nogc-0.nsys-rep
+[1/1] [=====32%                    ] atmosmodd-nogc-0.nsys-rep
+[1/1] [=============60%            ] atmosmodd-nogc-0.nsys-rep
+[1/1] [=====================89%    ] atmosmodd-nogc-0.nsys-rep
+[1/1] [======================90%   ] atmosmodd-nogc-0.nsys-rep
+[1/1] [========================100%] atmosmodd-nogc-0.nsys-rep
+[1/1] [========================100%] atmosmodd-nogc-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/numeric_priority/general/trace/atmosmodd-nogc-0.nsys-rep

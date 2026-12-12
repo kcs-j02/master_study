@@ -1,0 +1,12 @@
+mean=5.27001 file=5.27001 max_loss_error=1.15187e-06
+llm64_512 selected=32/32/26/24 best_multi=32/32/26/24 cpu_search_and_log_ms=0.806
+llm64_512 one verified
+llm64_512 shared2 verified
+llm64_512 joint2 verified
+llm64_512 shared3 verified
+llm64_512 joint3 verified
+llm64_512 shared4 verified
+llm64_512 joint4 verified
+llm64_512 height_equal verified
+llm64_512 edge_equal verified
+llm64_512 edge_two verified

@@ -1,0 +1,30 @@
+[normal stream mode] no Green Context
+
+===== Runtime Resource State: initial =====
+stream[0] [normal] SM=114, stream=0x55d8f5092130, green_ctx=0
+stream[1] [shared] SM=114, stream=0x55d8f5092290, green_ctx=0
+stream[2] [shared] SM=114, stream=0x55d8f509f590, green_ctx=0
+=============================================
+
+===== Runtime Resource State: after dynamic GC release =====
+stream[0] [normal] SM=114, stream=0x55d8f5092130, green_ctx=0
+stream[1] [shared] SM=114, stream=0x55d8f5092290, green_ctx=0
+stream[2] [shared] SM=114, stream=0x55d8f509f590, green_ctx=0
+=============================================
+validation_status: PASS
+validation_checks: 24
+validation_max_abs_error: 1.19209e-07
+validation_detail: deterministic reference samples and pipeline invariants
+validation_failure_count: 0
+scheduler_algorithm: dag_structure_gpu
+scheduler_adaptation: single_gpu_zero_communication
+partition_enabled: no
+scheduler_search_space: dag_width_task_assignment_structural_sm_allocation
+scheduler_evaluated_configurations: 1
+selected_stream_count: 3
+selected_sm_counts: [42,40,32]
+estimated_makespan: not_computed
+scheduler_search_ms: 0.01073
+gpu_submit_wait_ms: 408.341476
+gpu_kernel_ms: 408.223520279
+total_ms: 680.723267

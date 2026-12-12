@@ -1,0 +1,15 @@
+[normal stream mode] no Green Context
+verified_ms,0,27.20518494,27.1959362,27.20041656,27.20438385,27.20051193,27.20182419,27.20416069,27.19664001,27.19622421,27.20204735,27.20163155,27.20755196,27.19763184,27.19743919,27.19542313,27.20217514,27.19740868,27.19270325,27.21903992,27.25718307,27.22297668,27.22182465,27.23491287,27.22672081,27.22281647,27.22476768,27.22265625,27.22566414,27.22806358,27.22252846
+Collecting data...
+Generating '/tmp/nsys-report-4c37.qdstrm'
+
+[1/1] [0%                          ] DIV2K-nogc-0.nsys-rep
+[1/1] [0%                          ] DIV2K-nogc-0.nsys-rep
+[1/1] [=====31%                    ] DIV2K-nogc-0.nsys-rep
+[1/1] [=============60%            ] DIV2K-nogc-0.nsys-rep
+[1/1] [=====================89%    ] DIV2K-nogc-0.nsys-rep
+[1/1] [======================90%   ] DIV2K-nogc-0.nsys-rep
+[1/1] [========================100%] DIV2K-nogc-0.nsys-rep
+[1/1] [========================100%] DIV2K-nogc-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/numeric_priority/trace/DIV2K-nogc-0.nsys-rep

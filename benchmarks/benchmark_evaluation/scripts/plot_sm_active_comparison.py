@@ -10,10 +10,10 @@ import numpy as np
 
 
 METHODS = (
-    ("sequential_method", "Sequential", "#8c8c8c", ""),
-    ("existing_method", "Existing", "#4c78a8", "//"),
-    ("existing_method_green_context", "Existing + GC", "#f2cf5b", "xx"),
-    ("proposed_method", "Proposed", "#e45756", ".."),
+    ("sequential_method", "Sequential", "#9A9A9A", ""),
+    ("existing_method", "Existing", "#4477AA", "//"),
+    ("existing_method_green_context", "Existing + GC", "#EE7733", "xx"),
+    ("proposed_method", "Proposed", "#CC6677", ".."),
 )
 
 LABELS = {

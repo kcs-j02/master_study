@@ -1,0 +1,15 @@
+[GC setup] selected SM allocation: 66 / 48
+verified_ms,0,7.246175766,7.250495911,7.248767853,7.246431828,7.246272087,7.246240139,7.247712135,7.246975899,7.247200012,7.256512165,7.258240223,7.258624077,7.261568069,7.257503986,7.257952213,7.258624077,7.257023811,7.256512165,7.25846386,7.257215977,7.25788784,7.257919788,7.258687973,7.251808167,7.24751997,7.247104168,7.250271797,7.250271797,7.251455784,7.250559807
+Collecting data...
+Generating '/tmp/nsys-report-c95b.qdstrm'
+
+[1/1] [0%                          ] atmosmodd-submit-0.nsys-rep
+[1/1] [0%                          ] atmosmodd-submit-0.nsys-rep
+[1/1] [=====32%                    ] atmosmodd-submit-0.nsys-rep
+[1/1] [=============60%            ] atmosmodd-submit-0.nsys-rep
+[1/1] [=====================89%    ] atmosmodd-submit-0.nsys-rep
+[1/1] [======================90%   ] atmosmodd-submit-0.nsys-rep
+[1/1] [========================100%] atmosmodd-submit-0.nsys-rep
+[1/1] [========================100%] atmosmodd-submit-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/numeric_priority/general/trace/atmosmodd-submit-0.nsys-rep

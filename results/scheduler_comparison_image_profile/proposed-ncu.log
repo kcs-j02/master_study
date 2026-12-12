@@ -1,0 +1,92 @@
+===== STG summary =====
+num_tasks     : 11
+light_tasks   : 6
+heavy_tasks   : 5
+sum_proc_time : 481966
+workload       : KESCO B8 Image Processing
+task_grid     : 64 blocks
+task_SM_limit : 64 SM
+
+===== Task importance =====
+task 0 : importance=105917
+task 1 : importance=300958
+task 2 : importance=203797
+task 3 : importance=79264
+task 4 : importance=247462
+task 5 : importance=228255
+task 6 : importance=228250
+task 7 : importance=176765
+task 8 : importance=177097
+task 9 : importance=120136
+task 10 : importance=60055
+===========================
+
+===== All SM allocation candidates =====
+smaller estimated makespan is better
+Stream=1 SM=           [114] estimated_makespan=481.967  <-- BEST FOR 1 STREAM
+Stream=2 SM=         [82,32] estimated_makespan=312.673  <-- BEST FOR 2 STREAM
+Stream=3 SM=      [34,32,48] estimated_makespan=324.772  <-- BEST FOR 3 STREAM
+Stream=4 SM=   [66,16,16,16] estimated_makespan=300.958  <-- BEST FOR 4 STREAM
+Stream=5 SM=  [66,16,8,8,16] estimated_makespan=300.958  <-- BEST FOR 5 STREAM
+
+===== Best result for each Stream count =====
+Stream=1 SM=           [114] estimated_makespan=481.967
+Stream=2 SM=         [82,32] estimated_makespan=312.673
+Stream=3 SM=      [34,32,48] estimated_makespan=324.772
+Stream=4 SM=   [66,16,16,16] estimated_makespan=300.958  <-- SELECTED
+Stream=5 SM=  [66,16,8,8,16] estimated_makespan=300.958
+=============================================
+
+===== Proposed configuration =====
+max_stream_count   : 5
+stream_count       : 4
+selected SM        : [66,16,16,16]
+prediction unit    : ms (offline profile)
+estimated makespan : 300.958
+sequential estimate: 481.967
+estimated speedup  : 1.60144 x
+estimated reduction: 37.5562 %
+[GC setup] selected SM allocation: 66 / 16 / 16 / 16
+
+===== Runtime Resource State: initial =====
+stream[0] [normal] SM=66, stream=0x558e999707b0, green_ctx=0
+stream[1] [GC] SM=16, stream=0x558e99957140, green_ctx=0x558e999b6720
+stream[2] [GC] SM=16, stream=0x558e99949950, green_ctx=0x558e99958f00
+stream[3] [GC] SM=16, stream=0x558e98907d90, green_ctx=0x558e99965740
+=============================================
+[GC released] stream[1], returned SM=16, current normal SM=82
+[GC released] stream[2], returned SM=16, current normal SM=98
+[GC released] stream[3], returned SM=16, current normal SM=114
+
+===== Runtime Resource State: after dynamic GC release =====
+stream[0] [normal] SM=114, stream=0x558e999707b0, green_ctx=0
+stream[1] [GC] SM=0, stream=0, green_ctx=0
+stream[2] [GC] SM=0, stream=0, green_ctx=0
+stream[3] [GC] SM=0, stream=0, green_ctx=0
+=============================================
+[CHECK] all GC streams released
+[CHECK] final normal SM=114
+validation_status: PASS
+validation_checks: 24
+validation_max_abs_error: 1.19209e-07
+validation_detail: deterministic reference samples and pipeline invariants
+validation_failure_count: 0
+stream comparison CSV: stream_plots/image_processing_stream_makespan.csv
+mode: proposed
+===== Proposed Method Stage Times [seconds] =====
+stage_1_stg_analysis_seconds: 0.000075171 s
+stage_2_task_importance_seconds: 0.000005470 s
+stage_3_stream_placement_seconds: 0.000023710 s
+stage_4_sm_allocation_seconds: 0.000829816 s
+stage_5_green_context_execution_seconds: 4.573151599 s
+=================================================
+========== Bench Result ==========
+total_ms:                  5044.14 ms
+stage 1 STG analysis:      0.075171 ms
+stage 2 task importance:   0.00547 ms
+stage 3 stream placement:  0.02371 ms
+stage 4 SM allocation:     0.829816 ms
+stage 5 GC execution:      4573.15 ms
+gpu_submit_wait_ms:        4555.26 ms
+gpu_kernel_ms:             4554.72 ms
+==================================

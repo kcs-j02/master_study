@@ -1,0 +1,15 @@
+[normal stream mode] no Green Context
+verified_ms,0,3.948384047,3.948479891,3.949376106,3.948191881,3.947135925,3.949088097,3.949311972,3.949791908,3.948479891,3.948319912,3.947936058,3.948544025,3.948159933,3.948096037,3.948512077,3.949984074,3.947776079,3.94905591,3.947839975,3.948127985,3.948191881,3.948159933,3.948384047,3.948479891,3.948863983,3.949664116,3.948191881,3.949311972,3.948832035,3.947871923
+Collecting data...
+Generating '/tmp/nsys-report-39cb.qdstrm'
+
+[1/1] [0%                          ] graph-nogc-0.nsys-rep
+[1/1] [0%                          ] graph-nogc-0.nsys-rep
+[1/1] [====28%                     ] graph-nogc-0.nsys-rep
+[1/1] [============56%             ] graph-nogc-0.nsys-rep
+[1/1] [============57%             ] graph-nogc-0.nsys-rep
+[1/1] [======================90%   ] graph-nogc-0.nsys-rep
+[1/1] [========================100%] graph-nogc-0.nsys-rep
+[1/1] [========================100%] graph-nogc-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/public_priority/controls/trace/graph-nogc-0.nsys-rep

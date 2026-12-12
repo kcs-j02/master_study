@@ -1,0 +1,15 @@
+[GC setup] selected SM allocation: 66 / 48
+verified_ms,0,32.03795242,32.0355835,32.03561783,32.03430557,32.03814316,32.0368309,32.03910446,32.03964615,32.03689575,32.04156876,32.04572678,32.03657532,32.03574371,32.03551865,32.03772736,32.07139206,32.02755356,32.03852844,32.03855896,32.03945541,32.03903961,32.04051208,32.04044724,32.0369606,32.03084946,32.05667114,32.07798386,32.07129669,32.07990265,32.07360077
+Collecting data...
+Generating '/tmp/nsys-report-2bbf.qdstrm'
+
+[1/1] [0%                          ] DIV2K-submit-0.nsys-rep
+[1/1] [0%                          ] DIV2K-submit-0.nsys-rep
+[1/1] [=====31%                    ] DIV2K-submit-0.nsys-rep
+[1/1] [=============60%            ] DIV2K-submit-0.nsys-rep
+[1/1] [=====================89%    ] DIV2K-submit-0.nsys-rep
+[1/1] [======================90%   ] DIV2K-submit-0.nsys-rep
+[1/1] [========================100%] DIV2K-submit-0.nsys-rep
+[1/1] [========================100%] DIV2K-submit-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/numeric_priority/trace/DIV2K-submit-0.nsys-rep

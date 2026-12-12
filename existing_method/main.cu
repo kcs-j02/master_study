@@ -36,7 +36,9 @@ std::vector<TaskSpec> make_task_specs_from_stg(
          int threshold) {
 
         s.parallel_sm_limit =
-            kTaskParallelSmLimit;
+            s.benchmark_kind == stg::BenchmarkKind::TRANSFORMER_DECODE
+                ? stg::kH100SmCount
+                : kTaskParallelSmLimit;
 
         if (t.proc_time > threshold) {
           s.kind = KernelKind::HEAVY;
@@ -730,15 +732,14 @@ void print_stg_summary(
               << '\n';
   }
 
-  std::cout
-      << "task_grid     : "
-      << kTaskParallelSmLimit
-      << " blocks\n";
-
-  std::cout
-      << "task_SM_limit : "
-      << kTaskParallelSmLimit
-      << " SM\n";
+  if (!tasks.empty() &&
+      tasks.front().benchmark_kind == stg::BenchmarkKind::TRANSFORMER_DECODE) {
+    std::cout << "task_grid     : operator-specific\n"
+              << "task_SM_limit : " << stg::kH100SmCount << " SM\n";
+  } else {
+    std::cout << "task_grid     : " << kTaskParallelSmLimit << " blocks\n"
+              << "task_SM_limit : " << kTaskParallelSmLimit << " SM\n";
+  }
 }
 
 int main(

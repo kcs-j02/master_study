@@ -1,0 +1,2 @@
+benchmark,method,status,runs,warmup_runs,validation_status,validation_runs,validation_checks_per_run,max_validation_abs_error,mean_gpu_kernel_ms,min_gpu_kernel_ms,max_gpu_kernel_ms,median_gpu_kernel_ms,stddev_gpu_kernel_ms,ci95_gpu_kernel_ms,note
+hits,proposed_method,ok,33,3,PASS,33,22,8.64267e-06,163.716433,160.584000,181.971000,161.112500,6.364705,2.376617,shared task-graph benchmark input

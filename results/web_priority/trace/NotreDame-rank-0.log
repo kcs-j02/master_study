@@ -1,0 +1,15 @@
+[GC setup] selected SM allocation: 66 / 48
+verified_ms,0,1.115872025,1.115136027,1.114143968,1.114943981,1.114207983,1.113983989,1.114048004,1.114591956,1.115039945,1.114495993,1.114176035,1.113759995,1.11779201,1.114143968,1.116224051,1.113791943,1.113728046,1.114016056,1.113791943,1.113983989,1.114719987,1.114912033,1.114303946,1.114624023,1.114336014,1.114560008,1.113695979,1.113504052,1.11836803,1.114655972
+Collecting data...
+Generating '/tmp/nsys-report-e6ff.qdstrm'
+
+[1/1] [0%                          ] NotreDame-rank-0.nsys-rep
+[1/1] [0%                          ] NotreDame-rank-0.nsys-rep
+[1/1] [=====32%                    ] NotreDame-rank-0.nsys-rep
+[1/1] [==============61%           ] NotreDame-rank-0.nsys-rep
+[1/1] [=====================89%    ] NotreDame-rank-0.nsys-rep
+[1/1] [======================90%   ] NotreDame-rank-0.nsys-rep
+[1/1] [========================100%] NotreDame-rank-0.nsys-rep
+[1/1] [========================100%] NotreDame-rank-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/web_priority/trace/NotreDame-rank-0.nsys-rep

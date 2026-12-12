@@ -1,0 +1,15 @@
+[GC setup] selected SM allocation: 66 / 48
+verified_ms,0,1.644287944,1.645151973,1.644351959,1.641183972,1.642815948,1.642719984,1.64291203,1.641664028,1.644960046,1.641600013,1.642367959,1.641119957,1.641088009,1.641824007,1.643007994,1.64092803,1.641247988,1.640671968,1.641312003,1.641471982,1.642976046,1.642464042,1.641407967,1.641695976,1.645951986,1.639999986,1.641280055,1.643584013,1.644255996,1.644287944
+Collecting data...
+Generating '/tmp/nsys-report-048c.qdstrm'
+
+[1/1] [0%                          ] Stanford-id-0.nsys-rep
+[1/1] [0%                          ] Stanford-id-0.nsys-rep
+[1/1] [======34%                   ] Stanford-id-0.nsys-rep
+[1/1] [==============61%           ] Stanford-id-0.nsys-rep
+[1/1] [=====================88%    ] Stanford-id-0.nsys-rep
+[1/1] [=====================89%    ] Stanford-id-0.nsys-rep
+[1/1] [========================100%] Stanford-id-0.nsys-rep
+[1/1] [========================100%] Stanford-id-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/web_priority/trace/Stanford-id-0.nsys-rep

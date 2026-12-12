@@ -1,0 +1,14 @@
+[normal stream mode] no Green Context
+verified_ms,0,6.615039825,6.613567829,6.615039825,6.614783764,6.615392208,6.613471985,6.614367962,6.613311768,6.612160206,6.616064072,6.614336014,6.614943981,6.615168095,6.615104198,6.614560127,6.615231991,6.61552,6.616640091,6.614943981,6.615295887,6.614783764,6.615295887,6.613984108,6.61779213,6.614528179,6.617119789,6.615551949,6.615935802,6.614912033,6.614304066
+Collecting data...
+Generating '/tmp/nsys-report-f3d6.qdstrm'
+
+[1/1] [0%                          ] thermal2-nogc-0.nsys-rep
+[1/1] [0%                          ] thermal2-nogc-0.nsys-rep
+[1/1] [=====32%                    ] thermal2-nogc-0.nsys-rep
+[1/1] [==============61%           ] thermal2-nogc-0.nsys-rep
+[1/1] [======================90%   ] thermal2-nogc-0.nsys-rep
+[1/1] [========================100%] thermal2-nogc-0.nsys-rep
+[1/1] [========================100%] thermal2-nogc-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/numeric_priority/trace/thermal2-nogc-0.nsys-rep

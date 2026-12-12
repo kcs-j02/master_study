@@ -1,0 +1,28 @@
+\addvspace {10\jsc@mpt }
+\addvspace {10\jsc@mpt }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces CPUとGPUのハードウェア構造}}{5}{figure.2.1}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces SM内部の実行資源。warp schedulerが実行可能なwarpを選び、その命令を演算器へ発行する。レジスタとshared memoryはSM内の常駐に関わる資源である。}}{6}{figure.2.2}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces STGタスクからSMまでの対応。STGタスク一つが一回のカーネル起動に対応し、そのgridは複数のblockからなる。各blockが$n$個のthreadを持つ例で、threadの番号はblock 0に示した。GPUは各blockを一つのSMへ配置し、資源に余裕があれば同じSMに複数のblockが常駐できる。}}{7}{figure.2.3}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces 提案スケジュールの実行フロー}}{8}{figure.2.4}%
+\contentsline {figure}{\numberline {2.5}{\ignorespaces Stream・GC・SMの関係}}{9}{figure.2.5}%
+\contentsline {figure}{\numberline {2.6}{\ignorespaces CPU、Webサービス、および単一GPUにおける割当ての流れ}}{15}{figure.2.6}%
+\contentsline {figure}{\numberline {2.7}{\ignorespaces 待機件数と処理時間で異なるストリームの選択。待機件数はStream 0の方が少ないが、先行制約や実行時競合を省いたこの例では、末尾が早く空くのはStream 1である。時間は説明用の仮定値。}}{15}{figure.2.7}%
+\contentsline {figure}{\numberline {2.8}{\ignorespaces 提案手法におけるDAGの配置とGPU向けSM配分の関係。ストリーム数の候補ごとに上段で全タスクの配置を作り、下段でその配置を固定してSM配分を評価する。}}{18}{figure.2.8}%
+\addvspace {10\jsc@mpt }
+\addvspace {10\jsc@mpt }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces 提案手法の構成}}{26}{figure.4.1}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces 既存手法の構成}}{27}{figure.4.2}%
+\addvspace {10\jsc@mpt }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces 測定区間}}{36}{figure.5.1}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces 合成STGの実行時間}}{39}{figure.5.2}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces 実アプリケーションの実行時間}}{40}{figure.5.3}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces GPU適応スケジューラの比較}}{41}{figure.5.4}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces 評価対象DAG}}{42}{figure.5.5}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces ストリーム数の影響}}{43}{figure.5.6}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces SM数と実行時間の関係}}{43}{figure.5.7}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces SM時間モデルと測定値}}{44}{figure.5.8}%
+\contentsline {figure}{\numberline {5.9}{\ignorespaces アブレーション結果}}{45}{figure.5.9}%
+\contentsline {figure}{\numberline {5.10}{\ignorespaces アブレーションの相対変化}}{45}{figure.5.10}%
+\contentsline {figure}{\numberline {5.11}{\ignorespaces 実アプリケーションのSM使用率}}{46}{figure.5.11}%
+\contentsline {figure}{\numberline {5.12}{\ignorespaces 合成STGのSM使用率}}{47}{figure.5.12}%
+\addvspace {10\jsc@mpt }

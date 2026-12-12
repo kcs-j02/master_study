@@ -1,0 +1,41 @@
+[GC setup] selected SM allocation: 42 / 48 / 24
+
+===== Runtime Resource State: initial =====
+stream[0] [normal] SM=42, stream=0x55f22bb573c0, green_ctx=0
+stream[1] [GC] SM=48, stream=0x55f22c2fd610, green_ctx=0x55f22c2fdd70
+stream[2] [GC] SM=24, stream=0x55f22c2fd650, green_ctx=0x55f22c30b910
+=============================================
+[GC released] stream[1], returned SM=48, current normal SM=90
+[GC released] stream[2], returned SM=24, current normal SM=114
+
+===== Runtime Resource State: after dynamic GC release =====
+stream[0] [normal] SM=114, stream=0x55f22bb573c0, green_ctx=0
+stream[1] [GC] SM=0, stream=0, green_ctx=0
+stream[2] [GC] SM=0, stream=0, green_ctx=0
+=============================================
+[CHECK] all GC streams released
+[CHECK] final normal SM=114
+validation_status: PASS
+validation_checks: 24
+validation_max_abs_error: 1.19209e-07
+validation_detail: deterministic reference samples and pipeline invariants
+validation_failure_count: 0
+scheduler_algorithm: scfnet_gpu
+scheduler_adaptation: single_gpu_zero_communication
+scheduler_search_space: dag_width_unit_slot_assignment_structural_sm_allocation
+scheduler_evaluated_configurations: 1
+selected_stream_count: 3
+selected_sm_counts: [42,48,24]
+estimated_makespan: not_computed
+scheduler_search_ms: 0.02451
+gpu_submit_wait_ms: 410.889408
+gpu_kernel_ms: 410.545240462
+total_ms: 859.536021
+Collecting data...
+Generating '/tmp/nsys-report-4638.qdstrm'
+[1/2] [0%                          ] scfnet_gpu-02.nsys-rep[1/2] [0%                          ] scfnet_gpu-02.nsys-rep[1/2] [==19%                       ] scfnet_gpu-02.nsys-rep[1/2] [============55%             ] scfnet_gpu-02.nsys-rep[1/2] [======================91%   ] scfnet_gpu-02.nsys-rep[1/2] [======================92%   ] scfnet_gpu-02.nsys-rep[1/2] [=======================93%  ] scfnet_gpu-02.nsys-rep[1/2] [========================100%] scfnet_gpu-02.nsys-rep[1/2] [========================100%] scfnet_gpu-02.nsys-rep
+[2/2] [0%                          ] scfnet_gpu-02.sqlite[2KProcessing 948 events: 
+[2/2] [1%                          ] scfnet_gpu-02.sqlite[2/2] [2%                          ] scfnet_gpu-02.sqlite[2/2] [3%                          ] scfnet_gpu-02.sqlite[2/2] [4%                          ] scfnet_gpu-02.sqlite[2/2] [5%                          ] scfnet_gpu-02.sqlite[2/2] [6%                          ] scfnet_gpu-02.sqlite[2/2] [7%                          ] scfnet_gpu-02.sqlite[2/2] [8%                          ] scfnet_gpu-02.sqlite[2/2] [9%                          ] scfnet_gpu-02.sqlite[2/2] [10%                         ] scfnet_gpu-02.sqlite[2/2] [11%                         ] scfnet_gpu-02.sqlite[2/2] [12%                         ] scfnet_gpu-02.sqlite[2/2] [13%                         ] scfnet_gpu-02.sqlite[2/2] [14%                         ] scfnet_gpu-02.sqlite[2/2] [=15%                        ] scfnet_gpu-02.sqlite[2/2] [=16%                        ] scfnet_gpu-02.sqlite[2/2] [=17%                        ] scfnet_gpu-02.sqlite[2/2] [==18%                       ] scfnet_gpu-02.sqlite[2/2] [==19%                       ] scfnet_gpu-02.sqlite[2/2] [==20%                       ] scfnet_gpu-02.sqlite[2/2] [==21%                       ] scfnet_gpu-02.sqlite[2/2] [===22%                      ] scfnet_gpu-02.sqlite[2/2] [===23%                      ] scfnet_gpu-02.sqlite[2/2] [===24%                      ] scfnet_gpu-02.sqlite[2/2] [====25%                     ] scfnet_gpu-02.sqlite[2/2] [====26%                     ] scfnet_gpu-02.sqlite[2/2] [====27%                     ] scfnet_gpu-02.sqlite[2/2] [====28%                     ] scfnet_gpu-02.sqlite[2/2] [=====29%                    ] scfnet_gpu-02.sqlite[2/2] [=====30%                    ] scfnet_gpu-02.sqlite[2/2] [=====31%                    ] scfnet_gpu-02.sqlite[2/2] [=====32%                    ] scfnet_gpu-02.sqlite[2/2] [======33%                   ] scfnet_gpu-02.sqlite[2/2] [======34%                   ] scfnet_gpu-02.sqlite[2/2] [======35%                   ] scfnet_gpu-02.sqlite[2/2] [=======36%                  ] scfnet_gpu-02.sqlite[2/2] [=======37%                  ] scfnet_gpu-02.sqlite[2/2] [=======38%                  ] scfnet_gpu-02.sqlite[2/2] [=======39%                  ] scfnet_gpu-02.sqlite[2/2] [========40%                 ] scfnet_gpu-02.sqlite[2/2] [========41%                 ] scfnet_gpu-02.sqlite[2/2] [========42%                 ] scfnet_gpu-02.sqlite[2/2] [=========43%                ] scfnet_gpu-02.sqlite[2/2] [=========44%                ] scfnet_gpu-02.sqlite[2/2] [=========45%                ] scfnet_gpu-02.sqlite[2/2] [=========46%                ] scfnet_gpu-02.sqlite[2/2] [==========47%               ] scfnet_gpu-02.sqlite[2/2] [==========48%               ] scfnet_gpu-02.sqlite[2/2] [==========49%               ] scfnet_gpu-02.sqlite[2/2] [===========50%              ] scfnet_gpu-02.sqlite[2/2] [===========51%              ] scfnet_gpu-02.sqlite[2/2] [===========52%              ] scfnet_gpu-02.sqlite[2/2] [===========53%              ] scfnet_gpu-02.sqlite[2/2] [============54%             ] scfnet_gpu-02.sqlite[2/2] [============55%             ] scfnet_gpu-02.sqlite[2/2] [============56%             ] scfnet_gpu-02.sqlite[2/2] [============57%             ] scfnet_gpu-02.sqlite[2/2] [=============58%            ] scfnet_gpu-02.sqlite[2/2] [=============59%            ] scfnet_gpu-02.sqlite[2/2] [=============60%            ] scfnet_gpu-02.sqlite[2/2] [==============61%           ] scfnet_gpu-02.sqlite[2/2] [==============62%           ] scfnet_gpu-02.sqlite[2/2] [==============63%           ] scfnet_gpu-02.sqlite[2/2] [==============64%           ] scfnet_gpu-02.sqlite[2/2] [===============65%          ] scfnet_gpu-02.sqlite[2/2] [===============66%          ] scfnet_gpu-02.sqlite[2/2] [===============67%          ] scfnet_gpu-02.sqlite[2/2] [================68%         ] scfnet_gpu-02.sqlite[2/2] [================69%         ] scfnet_gpu-02.sqlite[2/2] [================70%         ] scfnet_gpu-02.sqlite[2/2] [================71%         ] scfnet_gpu-02.sqlite[2/2] [=================72%        ] scfnet_gpu-02.sqlite[2/2] [=================73%        ] scfnet_gpu-02.sqlite[2/2] [=================74%        ] scfnet_gpu-02.sqlite[2/2] [==================75%       ] scfnet_gpu-02.sqlite[2/2] [==================76%       ] scfnet_gpu-02.sqlite[2/2] [==================77%       ] scfnet_gpu-02.sqlite[2/2] [==================78%       ] scfnet_gpu-02.sqlite[2/2] [===================79%      ] scfnet_gpu-02.sqlite[2/2] [===================80%      ] scfnet_gpu-02.sqlite[2/2] [===================81%      ] scfnet_gpu-02.sqlite[2/2] [===================82%      ] scfnet_gpu-02.sqlite[2/2] [====================83%     ] scfnet_gpu-02.sqlite[2/2] [====================84%     ] scfnet_gpu-02.sqlite[2/2] [====================85%     ] scfnet_gpu-02.sqlite[2/2] [=====================86%    ] scfnet_gpu-02.sqlite[2/2] [=====================87%    ] scfnet_gpu-02.sqlite[2/2] [=====================88%    ] scfnet_gpu-02.sqlite[2/2] [=====================89%    ] scfnet_gpu-02.sqlite[2/2] [======================90%   ] scfnet_gpu-02.sqlite[2/2] [======================91%   ] scfnet_gpu-02.sqlite[2/2] [======================92%   ] scfnet_gpu-02.sqlite[2/2] [=======================93%  ] scfnet_gpu-02.sqlite[2/2] [=======================94%  ] scfnet_gpu-02.sqlite[2/2] [=======================95%  ] scfnet_gpu-02.sqlite[2/2] [=======================96%  ] scfnet_gpu-02.sqlite[2/2] [========================97% ] scfnet_gpu-02.sqlite[2/2] [========================98% ] scfnet_gpu-02.sqlite[2/2] [========================99% ] scfnet_gpu-02.sqlite[2/2] [========================100%] scfnet_gpu-02.sqlite[2/2] [========================100%] scfnet_gpu-02.sqlite
+Generated:
+	/home/kobayashi/main/master_study/results/scheduler_comparison_image_profile/scfnet_gpu-02.nsys-rep
+	/home/kobayashi/main/master_study/results/scheduler_comparison_image_profile/scfnet_gpu-02.sqlite

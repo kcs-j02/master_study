@@ -1,0 +1,15 @@
+[normal stream mode] no Green Context
+verified_ms,0,4.158432007,4.157631874,4.157919884,4.156191826,4.156864166,4.157023907,4.157311916,4.156576157,4.157663822,4.156640053,4.158143997,4.158688068,4.162752151,4.163743973,4.164480209,4.165023804,4.162432194,4.165344238,4.165023804,4.165152073,4.1641922,4.1627841,4.164512157,4.163584232,4.164063931,4.16265583,4.162079811,4.164864063,4.164127827,4.162623882
+Collecting data...
+Generating '/tmp/nsys-report-dee1.qdstrm'
+
+[1/1] [0%                          ] tmt_sym-nogc-0.nsys-rep
+[1/1] [0%                          ] tmt_sym-nogc-0.nsys-rep
+[1/1] [=====32%                    ] tmt_sym-nogc-0.nsys-rep
+[1/1] [==============61%           ] tmt_sym-nogc-0.nsys-rep
+[1/1] [=====================89%    ] tmt_sym-nogc-0.nsys-rep
+[1/1] [======================90%   ] tmt_sym-nogc-0.nsys-rep
+[1/1] [========================100%] tmt_sym-nogc-0.nsys-rep
+[1/1] [========================100%] tmt_sym-nogc-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/numeric_priority/trace/tmt_sym-nogc-0.nsys-rep

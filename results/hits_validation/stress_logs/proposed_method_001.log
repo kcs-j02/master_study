@@ -1,0 +1,113 @@
+===== STG summary =====
+num_tasks     : 35
+light_tasks   : 25
+heavy_tasks   : 10
+sum_proc_time : 4855
+workload       : KESCO B7 HITS
+task_grid     : 64 blocks
+task_SM_limit : 64 SM
+
+===== Task importance =====
+task 0 : importance=2435
+task 1 : importance=2433
+task 2 : importance=2007
+task 3 : importance=2007
+task 4 : importance=1956
+task 5 : importance=1956
+task 6 : importance=1949
+task 7 : importance=1948
+task 8 : importance=1946
+task 9 : importance=1520
+task 10 : importance=1520
+task 11 : importance=1469
+task 12 : importance=1469
+task 13 : importance=1462
+task 14 : importance=1461
+task 15 : importance=1459
+task 16 : importance=1033
+task 17 : importance=1033
+task 18 : importance=982
+task 19 : importance=982
+task 20 : importance=975
+task 21 : importance=974
+task 22 : importance=972
+task 23 : importance=546
+task 24 : importance=546
+task 25 : importance=495
+task 26 : importance=495
+task 27 : importance=488
+task 28 : importance=487
+task 29 : importance=485
+task 30 : importance=59
+task 31 : importance=59
+task 32 : importance=8
+task 33 : importance=8
+task 34 : importance=1
+===========================
+
+===== All SM allocation candidates =====
+smaller estimated makespan is better
+Stream=1 SM=           [114] estimated_makespan=317.717  <-- BEST FOR 1 STREAM
+Stream=2 SM=         [34,80] estimated_makespan=158.828  <-- BEST FOR 2 STREAM
+Stream=3 SM=      [18,16,80] estimated_makespan=157.393  <-- BEST FOR 3 STREAM
+Stream=4 SM=   [18,16,40,40] estimated_makespan=157.393  <-- BEST FOR 4 STREAM
+Stream=5 SM=[18,16,24,24,32] estimated_makespan=157.393  <-- BEST FOR 5 STREAM
+
+===== Best result for each Stream count =====
+Stream=1 SM=           [114] estimated_makespan=317.717
+Stream=2 SM=         [34,80] estimated_makespan=158.828
+Stream=3 SM=      [18,16,80] estimated_makespan=157.393  <-- SELECTED
+Stream=4 SM=   [18,16,40,40] estimated_makespan=157.393
+Stream=5 SM=[18,16,24,24,32] estimated_makespan=157.393
+=============================================
+
+===== Proposed configuration =====
+max_stream_count   : 5
+stream_count       : 3
+selected SM        : [18,16,80]
+prediction unit    : ms (offline profile)
+estimated makespan : 157.393
+sequential estimate: 317.717
+estimated speedup  : 2.01862 x
+estimated reduction: 50.4613 %
+[GC setup] selected SM allocation: 18 / 16 / 80
+
+===== Runtime Resource State: initial =====
+stream[0] [normal] SM=18, stream=0x55d60c8f3d90, green_ctx=0
+stream[1] [GC] SM=16, stream=0x55d60c8d8240, green_ctx=0x55d60c8d8880
+stream[2] [GC] SM=80, stream=0x55d60c8f0d60, green_ctx=0x55d60c8e6360
+=============================================
+[GC released] stream[2], returned SM=80, current normal SM=98
+[GC released] stream[1], returned SM=16, current normal SM=114
+
+===== Runtime Resource State: after dynamic GC release =====
+stream[0] [normal] SM=114, stream=0x55d60c8f3d90, green_ctx=0
+stream[1] [GC] SM=0, stream=0, green_ctx=0
+stream[2] [GC] SM=0, stream=0, green_ctx=0
+=============================================
+[CHECK] all GC streams released
+[CHECK] final normal SM=114
+validation_status: PASS
+validation_checks: 22
+validation_max_abs_error: 8.52346e-06
+validation_detail: deterministic reference samples and pipeline invariants
+validation_failure_count: 0
+stream comparison CSV: stream_plots/hits_stream_makespan.csv
+mode: proposed
+===== Proposed Method Stage Times [seconds] =====
+stage_1_stg_analysis_seconds: 0.000105689 s
+stage_2_task_importance_seconds: 0.000016720 s
+stage_3_stream_placement_seconds: 0.000079929 s
+stage_4_sm_allocation_seconds: 0.002345261 s
+stage_5_green_context_execution_seconds: 0.178550190 s
+=================================================
+========== Bench Result ==========
+total_ms:                  435.02 ms
+stage 1 STG analysis:      0.105689 ms
+stage 2 task importance:   0.01672 ms
+stage 3 stream placement:  0.079929 ms
+stage 4 SM allocation:     2.34526 ms
+stage 5 GC execution:      178.55 ms
+gpu_submit_wait_ms:        160.85 ms
+gpu_kernel_ms:             160.677 ms
+==================================

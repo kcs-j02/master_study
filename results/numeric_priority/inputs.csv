@@ -1,0 +1,6 @@
+name,rows_or_width,nnz_or_height,rhs_or_channels,entries_or_pixels_MB
+thermal2,1228045,8580313,provided,68.642504
+tmt_sym,726713,5080961,ones,40.647688
+G3_circuit,1585478,7660826,ones,61.286608
+parabolic_fem,525825,3674625,provided,29.397
+DIV2K,2040,1356,RGB,33.19488

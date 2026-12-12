@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="350" viewBox="0 0 1140 350" font-family="Noto Sans CJK JP, sans-serif">
+<rect x="15" y="5" width="18" height="18" rx="3" fill="#087f8c"/>
+<text x="40" y="21" font-size="16" fill="#183044" text-anchor="start" font-weight="500">A　リンク元の出次数を集計</text>
+<rect x="280" y="5" width="18" height="18" rx="3" fill="#ad4d19"/>
+<text x="305" y="21" font-size="16" fill="#183044" text-anchor="start" font-weight="500">B　リンク先の入次数を集計</text>
+<rect x="555" y="5" width="18" height="18" rx="3" fill="#415f9b"/>
+<text x="580" y="21" font-size="16" fill="#183044" text-anchor="start" font-weight="500">C　リンク先のAを集計</text>
+<rect x="835" y="5" width="18" height="18" rx="3" fill="#6c4d89"/>
+<text x="860" y="21" font-size="16" fill="#183044" text-anchor="start" font-weight="500">D　BとCを加算（終端）</text>
+<path d="M211.0,34 V319" stroke="#c9d8df" stroke-width="1.5"/>
+<text x="211.0" y="342" font-size="16" fill="#183044" text-anchor="middle" font-weight="500">0</text>
+<path d="M344.0,34 V319" stroke="#c9d8df" stroke-width="1.5"/>
+<text x="344.0" y="342" font-size="16" fill="#183044" text-anchor="middle" font-weight="500">1</text>
+<path d="M477.0,34 V319" stroke="#c9d8df" stroke-width="1.5"/>
+<text x="477.0" y="342" font-size="16" fill="#183044" text-anchor="middle" font-weight="500">2</text>
+<path d="M610.0,34 V319" stroke="#c9d8df" stroke-width="1.5"/>
+<text x="610.0" y="342" font-size="16" fill="#183044" text-anchor="middle" font-weight="500">3</text>
+<path d="M743.0,34 V319" stroke="#c9d8df" stroke-width="1.5"/>
+<text x="743.0" y="342" font-size="16" fill="#183044" text-anchor="middle" font-weight="500">4</text>
+<path d="M876.0,34 V319" stroke="#c9d8df" stroke-width="1.5"/>
+<text x="876.0" y="342" font-size="16" fill="#183044" text-anchor="middle" font-weight="500">5</text>
+<path d="M1009.0,34 V319" stroke="#c9d8df" stroke-width="1.5"/>
+<text x="1009.0" y="342" font-size="16" fill="#183044" text-anchor="middle" font-weight="500">6</text>
+<text x="1025" y="342" font-size="16" fill="#183044" text-anchor="start" font-weight="500">時間（ms）</text>
+<text x="4" y="85" font-size="17" fill="#183044" text-anchor="start" font-weight="700">ID順</text>
+<text x="198" y="64" font-size="17" fill="#183044" text-anchor="end" font-weight="500">通常</text>
+<rect x="211.0" y="43" width="798" height="30" rx="3" fill="#ebf1f5"/>
+<text x="198" y="101" font-size="17" fill="#183044" text-anchor="end" font-weight="500">48 SM</text>
+<rect x="211.0" y="80" width="798" height="30" rx="3" fill="#ebf1f5"/>
+<rect x="390.92653186666666" y="80" width="410.28948333333335" height="30" rx="3" fill="#087f8c"/>
+<text x="596.0712735333334" y="101" font-size="18" fill="white" text-anchor="middle" font-weight="700">A</text>
+<rect x="211.0" y="43" width="180.2142419" height="30" rx="3" fill="#ad4d19"/>
+<text x="301.10712094999997" y="64" font-size="18" fill="white" text-anchor="middle" font-weight="700">B</text>
+<rect x="801.7223462000001" y="43" width="178.78378699999996" height="30" rx="3" fill="#415f9b"/>
+<text x="891.1142397000001" y="64" font-size="18" fill="white" text-anchor="middle" font-weight="700">C</text>
+<text x="1026" y="85" font-size="19" fill="#183044" text-anchor="start" font-weight="700">5.795 ms</text>
+<path d="M981.7769925333333,39 V115" stroke="#6c4d89" stroke-width="3" stroke-dasharray="5 3"/>
+<text x="4" y="181" font-size="17" fill="#183044" text-anchor="start" font-weight="700">配置固定・B先</text>
+<text x="198" y="160" font-size="17" fill="#183044" text-anchor="end" font-weight="500">通常</text>
+<rect x="211.0" y="139" width="798" height="30" rx="3" fill="#ebf1f5"/>
+<text x="198" y="197" font-size="17" fill="#183044" text-anchor="end" font-weight="500">48 SM</text>
+<rect x="211.0" y="176" width="798" height="30" rx="3" fill="#ebf1f5"/>
+<rect x="212.11522716666667" y="139" width="303.5985192333333" height="30" rx="3" fill="#087f8c"/>
+<text x="363.91448678333336" y="160" font-size="18" fill="white" text-anchor="middle" font-weight="700">A</text>
+<rect x="211.0" y="176" width="425.39273723333326" height="30" rx="3" fill="#ad4d19"/>
+<text x="423.69636861666663" y="197" font-size="18" fill="white" text-anchor="middle" font-weight="700">B</text>
+<rect x="516.0833135" y="139" width="225.41105113333322" height="30" rx="3" fill="#415f9b"/>
+<text x="628.7888390666667" y="160" font-size="18" fill="white" text-anchor="middle" font-weight="700">C</text>
+<text x="1026" y="181" font-size="19" fill="#183044" text-anchor="start" font-weight="700">3.999 ms</text>
+<path d="M742.8082051333333,135 V211" stroke="#6c4d89" stroke-width="3" stroke-dasharray="5 3"/>
+<text x="4" y="277" font-size="17" fill="#183044" text-anchor="start" font-weight="700">重要度順</text>
+<text x="198" y="256" font-size="17" fill="#183044" text-anchor="end" font-weight="500">通常</text>
+<rect x="211.0" y="235" width="798" height="30" rx="3" fill="#ebf1f5"/>
+<text x="198" y="293" font-size="17" fill="#183044" text-anchor="end" font-weight="500">48 SM</text>
+<rect x="211.0" y="272" width="798" height="30" rx="3" fill="#ebf1f5"/>
+<rect x="211.0" y="235" width="177.1762958" height="30" rx="3" fill="#087f8c"/>
+<text x="299.58814789999997" y="256" font-size="18" fill="white" text-anchor="middle" font-weight="700">A</text>
+<rect x="387.68188603333334" y="272" width="329.7015026666667" height="30" rx="3" fill="#ad4d19"/>
+<text x="552.5326373666667" y="293" font-size="18" fill="white" text-anchor="middle" font-weight="700">B</text>
+<rect x="388.57466626666667" y="235" width="307.95344463333333" height="30" rx="3" fill="#415f9b"/>
+<text x="542.5513885833334" y="256" font-size="18" fill="white" text-anchor="middle" font-weight="700">C</text>
+<text x="1026" y="277" font-size="19" fill="#183044" text-anchor="start" font-weight="700">3.816 ms</text>
+<path d="M718.5664281333334,231 V307" stroke="#6c4d89" stroke-width="3" stroke-dasharray="5 3"/>
+</svg>

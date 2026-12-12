@@ -1,0 +1,4 @@
+Google 875713 max_abs 0.0 max_rel 0.0 different_values 0
+BerkStan 685230 max_abs 2.0 max_rel 1.1780626359410653e-07 different_values 4523
+Stanford 281903 max_abs 0.0 max_rel 0.0 different_values 0
+NotreDame 325729 max_abs 0.0 max_rel 0.0 different_values 0

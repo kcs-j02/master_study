@@ -32,7 +32,7 @@
 
 ![合成STGの実行時間比較](results/method_comparison_figures/RESULT_stg/all_stg_execution_time_comparison.png)
 
-実アプリケーション由来ベンチマークでは、Image Processingで提案手法が最短でした。一方、Vector Square、Black-Scholes、Deep LearningではExistingが提案手法より短く、Machine LearningではSequentialが最短でした。HITSはExistingとProposedの数値検証がFAILしたため、性能比較の主張から除外します。合成STGでは、提案手法が5種類すべてで最短でした。Mixed Chain + Parallelは251.30 ms、Sequential Chainは367.33 msであり、GPU上の最初のタスク開始から最後のタスク終了までをCUDA Eventで測定した値です。
+実アプリケーション由来ベンチマークでは、Image ProcessingとHITSで提案手法が最短でした。一方、Vector Square、Black-Scholes、Deep LearningではExistingが提案手法より短く、Machine LearningではSequentialが最短でした。HITSでは、SpMVの読み取り完了前に反対分岐のdivideが同じベクトルを上書きできる不足依存を修正しました。さらに全出力要素の有限性・非負性、正規化和、authority/hub間の最大絶対差、および代表要素を検証し、4方式×33回の全実行でPASSを確認しました。合成STGでは、提案手法が5種類すべてで最短でした。Mixed Chain + Parallelは251.30 ms、Sequential Chainは367.33 msであり、GPU上の最初のタスク開始から最後のタスク終了までをCUDA Eventで測定した値です。
 
 ### SM使用率
 
@@ -49,6 +49,13 @@ SM使用率は、Nsight Systemsで取得した`SMs Active [%]`です。初期化
 合成STGでは提案手法が最短となりましたが、SM使用率の高さだけでmakespanを説明することはできません。重要な依存経路の進行、Stream間の負荷分散、SM配分を合わせて評価する必要があります。
 
 元データは`results/benchmark_evaluation/latest-all/all_results.csv`、`results/method_comparison_figures/correctness_validation.csv`、`results/method_comparison_figures/sm_utilization/sm_active_results.csv`にあります。`status=validation_failed`の行は、正しい出力を確認できないため性能比較から除外します。これらの結果と図は評価スクリプトを再実行すると更新されます。
+
+HITSの検証詳細を確認する場合は、`STG_VALIDATION_VERBOSE=1`を付けて実行します。正規化和、全要素の有限性・非負性、authority/hub間の最大絶対差、および代表要素の値がログへ出力されます。
+
+```bash
+STG_VALIDATION_VERBOSE=1 ./proposed_method/main \
+  benchmarks/KESCO/BENCHMARK_hits/hits.stg
+```
 
 ### KESCO入力のSMスケーリング
 
@@ -73,9 +80,9 @@ GPUへ一般化するには再プロファイルが必要です。
 
 Sequential Chainでも提案手法が最短でしたが、4手法のSM使用率は約55.7～55.9%でほぼ同じでした。この結果は、SM使用率を高めることだけでなく、依存関係に沿った実行順序やスケジューリングによる待ち時間の削減もmakespanに影響することを示しています。
 
-合成STGでは提案手法が全5種類で最短でしたが、実アプリケーションではImage Processing以外でExistingまたはSequentialが最短でした。したがって、提案手法の有効性をすべての入力へ一般化することはできません。
+合成STGでは提案手法が全5種類で最短でしたが、実アプリケーションで最短となったのはImage ProcessingとHITSの2種類でした。したがって、提案手法の有効性をすべての入力へ一般化することはできません。
 
-実アプリケーションでは、カーネルごとのSMスケーリング特性が一様ではなく、提案手法の予測と実測の差が残っています。また、HITSではExistingとProposedの数値検証がFAILしたため、まず共有ワークスペースまたは並列実行の正当性を再検証する必要があります。
+実アプリケーションでは、カーネルごとのSMスケーリング特性が一様ではなく、提案手法の予測と実測の差が残っています。HITSでは全要素検証を追加し、正規化された2本の出力ベクトルが全方式で有限・非負かつ整合することを確認しています。
 
 以上から、提案手法は重要な依存経路と並列タスクが明確に分かれる構造では有効ですが、すべてのSTGに一律に適用できるとは限りません。今後は、カーネルごとのSMスケーリング特性、Streamごとの処理量、複数の重要経路、Green Contextの生成・同期コストを予測モデルへ取り込み、通常Streamを用いる既存構成も含めて実行構成を選択する必要があります。
 
@@ -433,3 +440,31 @@ C_max(M) = max_i finish(i)
 - `not enough SMs for evenly divided Green Contexts`が表示された場合は、Stream数とSM配分を確認してください。
 - ログに表示されるStream別SM数は割当量であり、実際のSM稼働率そのものではありません。
 - Nsight Systemsで測定する`SMs Active [%]`と、Green ContextのSM割当率は異なる指標です。
+
+## HITSの再現可能な正確性検証
+
+HITSでは、小規模入力を独立したCPU実装と5反復すべてで全要素比較し、さらに本番サイズを
+繰り返すストレス試験を実行できます。
+
+```bash
+./experiments/hits_validation/run_hits_validation.sh
+```
+
+既定設定では8,192要素のCPU照合と、4方式それぞれ100回の本番サイズ検証を行います。
+結果は`results/hits_validation/`にCSVとログとして保存されます。今回の実験ではCPU照合は
+全方式でPASSし、最大絶対誤差は$5.16\times10^{-11}$、本番サイズは400/400回PASSでした。
+
+## HEFT・PEFT・CPOPとの厳密比較
+
+HEFT、PEFT、CPOPのGPU適応版と提案法を、同じカーネル、入力、SM時間モデル、Green Context、
+出力検証、CUDA Event測定境界で比較できます。適応3方式には1～5 Streamと実行可能な全SM配分
+（各1,093構成）を探索させます。4方式はブロック内で交互に実行され、先頭3ブロックを除く30組を
+対応あり$t$検定し、18比較へHolm補正を適用します。
+
+```bash
+./experiments/scheduler_comparison/run.sh
+```
+
+結果は`results/scheduler_comparison/`へ保存されます。今回の全792試行は出力検証に合格しました。
+提案法は一部比較で有意に短く、一部では有意に長かったため、既存アルゴリズムに対する一律な
+優越性は主張しません。一方、提案法の構成探索時間は全6入力で3適応方式より短い結果でした。

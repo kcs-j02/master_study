@@ -1,0 +1,2391 @@
+% !TeX program = lualatex
+% Build: latexmk -lualatex -outdir=build gpu_stg_scheduling_paper.tex
+\documentclass[12pt,a4paper]{ltjsreport}
+
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage{amsmath,amssymb,booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage{hyperref}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\-\do\_}
+\makeatother
+\usepackage[margin=20mm]{geometry}
+
+\graphicspath{{evidence_figures/}{evidence_figures/application_dags/}
+  {results_report/figures/}{slide_assets/}{../results/method_comparison_figures/RESULT_stg/}
+  {../results/method_comparison_figures/result_BENCHMARK/}
+  {../results/method_comparison_figures/kesco_sm_scaling/}
+  {../results/method_comparison_figures/sm_utilization/}}
+
+\newcommand{\papertitle}{単一GPU上のStatic Task Graph実行における\\
+CUDA Stream配置とSM資源配分}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+{\Large 修士論文\par}
+\vfill
+{\LARGE\bfseries \papertitle\par}
+\vfill
+小林智輝\par
+\vfill
+主指導教員  本郷研太\par
+\vfill
+北陸先端科学技術大学院大学\par
+先端科学技術研究科\par
+（情報科学）\par
+\vfill
+2027年3月\par
+\medskip
+\href{https://ja.overleaf.com/project/6b1a8e55df0d6800cab5de59/share#bfcb5a527334baac7f7125b9225ef0e6970cbf3e722f649d}{Overleafプロジェクト}\par
+\end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+\setcounter{tocdepth}{2}
+\chapter*{要旨}
+GPU上で複数のカーネルからなる処理を実行するとき、カーネル間の依存関係を守りながら並行性を
+引き出すことが重要である。依存関係が実行前に定まる処理は静的タスクグラフ（Static Task Graph;
+STG）として表せる。複数のカーネルがGPU資源を同時に利用すると、資源競合によって先行カーネルの
+終了が遅れ、その遅延が依存関係を通じて後続カーネルの開始に伝わることがある。遅延が全体の
+完了時刻を支配する経路に達すると、STGの完了時間（makespan）が増加する。本研究は、単一GPU上で
+CUDAストリームへのタスク配置と、ストリームごとのStreaming Multiprocessor（SM）配分を
+組み合わせてmakespanを短縮し、その効果が得られる条件と限界を明らかにすることを目的とする。
+
+この課題に対して、ボトムレベルに基づくタスク優先度、挿入型最早終了時刻
+(Earliest Finish Time; EFT)によるストリーム配置、およびカーネル別のSM数--実行時間モデルに
+基づく配分探索を組み合わせた二段階の静的ヒューリスティックを設計・実装した。第1段階では、
+配置可能なタスクのうち後続経路が長いタスクを優先し、既配置タスク間の空き時間も利用して、
+予測終了時刻が最も早いストリームへ割り当てる。第2段階では、その配置とストリーム内順序を固定し、
+候補ストリーム数およびストリーム別SM数を探索する。カーネルの時間モデルには実測プロファイルを
+用い、CUDA Green Context（GC）でカーネルが利用できるSMを選択済みの集合に制限する。配置と配分を逐次的に決めるため、
+探索コストを抑えられる一方、両者を同時に最適化する解を保証しない。
+
+合成STG 5種類と実アプリケーション由来STG 6種類を用い、逐次実行、既存ストリーム配置、
+均等SM配分、および提案手法を同一のGPU実行時間測定区間で比較した。合成STGでは提案手法の平均実行
+時間が全5入力で最短となったが、実アプリケーションでは最短となったのは6入力中2入力であった。
+さらに、HEFT、PEFT、CPOPのGPU適応版に同じ時間モデルと実行可能なSM配分の全探索を適用し、
+方式を交互に実行する対応あり比較を行った。この比較では、提案手法が有意に短い入力と有意に長い
+入力の双方があり、一律な優越性は確認されなかった。一方、提案手法の構成探索時間は全入力で
+これら3方式より短かった。CPR-GPUを含む別の比較では、提案手法はImage Processingで同方式より
+4.57\%短く、残る5入力では有意差を確認できなかった。構成探索時間の平均は全6入力でCPR-GPUが
+提案手法を下回った。
+
+アブレーションでは、ストリーム配置を除くと実アプリケーション6入力中5入力でGPU実行時間が増加し、
+非均等SM配分の追加効果は入力によって異なった。有向非巡回グラフ（DAG）の構造的並列性、カーネルごとのSM数依存性、
+および分岐間の待ち時間は、この差を解釈する手掛かりとなる。
+本研究の新規性は、ボトムレベルと挿入型EFTによるCUDAストリーム配置を、実測したカーネル別のSM数--実行時間モデルによる配分探索およびCUDA Green Contextによる実行に接続した点にある。
+本評価では、提案法はHEFT・PEFT・CPOPのGPU適応版より全6入力で構成探索が短く、入力および比較相手によってはGPU実行時間も短縮した。
+\par
+\noindent\textbf{キーワード：}静的タスクグラフ、GPUスケジューリング、CUDAストリーム、
+CUDA Green Context、SM資源配分、リストスケジューリング
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+
+\chapter{はじめに}
+複数のCUDAカーネルとその依存関係が実行前に既知である処理を、本研究ではStatic Task Graph
+（STG）として扱う。独立なカーネルを複数のCUDAストリームへ投入すれば並行実行の可能性を
+表現できるが、ストリームは論理的な投入列であり、物理資源を表すものではない。実際の同時実行は
+利用可能なGPU資源に依存するため、ストリーム数を増やすだけではSTG全体の完了時間（makespan）が
+必ず短くなるとは限らない\cite{cuda-guide}。並行カーネルがSM、メモリ帯域、キャッシュ等を共有すると、
+資源競合により先行カーネルの終了が遅れることがある。後続タスクがその完了を待っていれば、
+局所的な遅延が依存関係に沿って伝わり、STG全体のmakespanを増加させ得る。
+
+CUDA Green Context（GC）は、コンテキストに属する処理が利用できるStreaming Multiprocessor（SM）の
+集合を制限できる\cite{green-context}。これによりストリームごとのSM利用範囲を制御できるが、
+GC自体はタスクのストリーム配置や適切なSM数を決定しない。また、カーネルの実行時間は
+SM数に比例して短くなるとは限らない。したがって、有向非巡回グラフ（Directed Acyclic Graph; DAG）の依存構造、ストリーム内順序、および
+カーネルごとのSM数に対する実行時間変化を結び付けた構成選択が必要となる。
+
+本研究の目的は、単一GPU上のSTGに対し、DAG上の重要度に基づくストリーム配置と、実測した
+SM数--実行時間特性に基づく非均等SM配分を組み合わせ、GPU makespanを短縮することである。
+あわせて、測定対象で優位となる入力と比較相手を特定し、DAG構造やSM感度との対応、および
+配置を固定することによる探索時間とGPU実行時間の関係を評価する。
+提案手法は二段階の静的ヒューリスティックである。第1段階ではボトムレベルの大きいタスクを優先し、
+挿入型Earliest Finish Time（EFT）が最小となるストリームへ配置する。第2段階では配置を固定し、
+ストリーム数とストリーム別SM数を探索して、予測makespanが最小の構成をGCで実現する。
+
+合成STG 5種類と実アプリケーション由来STG 6種類による評価では、提案手法は合成STGの全入力で
+平均GPU実行時間が最短となった一方、実アプリケーションでは6入力中2入力にとどまった。アブレーション
+では、ストリーム配置を除くと実アプリケーション6入力中5入力でGPU実行時間が増加した一方、非均等SM
+配分を除いた場合の差は入力によって異なった。本研究では、これらの観測をDAG構造とSMスケーリング
+特性に照らして考察し、共有資源競合などを十分に表現しない時間モデルの限界を整理する。
+
+本研究の新規性は、ボトムレベルと挿入型EFTによるCUDAストリーム配置を、実測したカーネル別のSM数--実行時間モデルによる配分探索およびCUDA Green Contextによる実行に接続した点にある。
+本評価では、提案法はHEFT・PEFT・CPOPのGPU適応版より全6入力で構成探索が短く、入力および比較相手によってはGPU実行時間も短縮した。
+
+本研究の主な貢献は次の通りである。
+\begin{enumerate}
+  \item 一般DAGスケジューリングの優先規則と挿入型EFTをCUDAストリーム配置へ写像し、
+        カーネル別時間モデルによるSM配分探索と接続した。
+  \item 合成・実アプリケーションSTGについて、配置、優先度、非均等SM配分の寄与を分離し、
+        HEFT、PEFT、CPOP、およびCPRのGPU適応版と同一実行基盤上で比較した。
+  \item 手法の有効性と限界を、構造的並列性、SM感度、予測誤差、およびオーバーヘッドの
+        観点から整理した。
+\end{enumerate}
+
+第2章では、STGの定義、GPUの実行モデル、最適化問題、関連研究を整理し、本研究の目的と対象範囲を
+明確にする。第\ref{chap:mps-gc}章ではMPSの動作とGCとの違いを説明する。
+第\ref{chap:proposed}章では提案する二段階スケジューリング手法とGPU上での実装を説明する。第\ref{chap:evaluation}章では
+実験条件、評価結果、考察、および妥当性への脅威を示す。第\ref{chap:conclusion}章では本研究の概要と成果をまとめ、
+今後の課題を述べる。
+
+\chapter{研究の背景と目的}
+\section{研究背景}
+科学技術計算や画像処理、機械学習などのGPUアプリケーションでは、処理全体が複数のカーネルから
+構成され、ある処理の出力を後続処理が利用する依存関係を持つことが多い。各カーネルを単独で
+高速化するだけでなく、依存関係に従ってどの処理をいつ投入し、独立した処理をどの程度並行させるかが、
+アプリケーション全体の完了時間を左右する。特に、同じ処理構造を複数回実行する場合には、
+実行前に分かっている依存関係を利用して構成を決め、反復実行へ再利用する余地がある。
+
+CUDAは複数のストリームを用いて非同期処理を表現できるが、ストリームはカーネルの投入順序と
+依存待ちを管理するソフトウェア上の概念であり、SMそのものではない。したがって、タスクを複数の
+ストリームへ分けたことが、そのまま同数の独立した物理実行資源を得たことを意味しない。実際の
+並行実行は、カーネルが必要とするレジスタや共有メモリ、block数、SMの利用可能範囲、メモリ帯域等の
+制約によって変わる。複数のカーネルが同時に実行されると、共有資源の競合によって一部のタスクの
+処理時間が延び、依存する後続タスクの開始が遅れることがある。並行化で短縮できる時間と、資源競合
+によって依存経路に伝わる遅延の両方が、全体の完了時間に影響する。
+
+また、GPUのSMをストリームへ配分する場合にも、単純な均等分割が常に適切とは限らない。カーネルに
+よってSM数を増やしたときの処理時間短縮幅は異なり、一定数を超えると改善が小さくなる場合や、
+処理そのものがSM数にほとんど反応しない場合がある。さらに、DAGのクリティカルパス上にあるタスクと
+並列実行できるタスクでは、同じ資源増加でもmakespanへの寄与が異なる。よって、依存グラフ上の
+タスク配置と、実行時に利用できるSM資源量を切り離して決めるだけでは十分でない。
+
+\section{解決すべき課題}
+本研究で着目する問題は、GPU資源の競合で生じた処理時間の増加が依存関係を通じて後続タスクへ
+伝わり、STG全体のmakespanを増加させ得ることである。合流タスクの開始可能時刻は、全先行タスクの
+終了時刻の最大値で決まる。したがって、遅延が合流を支配する分岐に生じると後続の開始を遅らせる
+一方、余裕のある分岐では、他の先行タスクの終了までに遅延が吸収されることがある。
+
+説明例として、タスクA（3~ms）の後にB（6~ms）とC（4~ms）を並行実行し、両方の終了後に
+D（2~ms）を実行する場合を考える。Bは9~ms、Cは7~msで終了し、Dは9~msに開始して11~msに
+終了する。資源競合によってBだけが2~ms遅れると、Dの開始も2~ms遅れ、makespanは13~msとなる。
+Cだけが同じ2~ms遅れる場合、BとCは9~msに同時に終了するため、makespanは11~msのままである。
+ここでの処理時間と遅延は説明のための仮定値である。
+
+本研究で求めるのは、依存関係を満たしつつ並行性を確保し、全体の完了時間を短縮する
+ストリーム配置とストリーム別SM配分である。配置を変えると同時実行するタスクの組合せや
+ストリーム内の待ち時間が変わり、SM配分を変えると各タスクの処理時間が変わる。候補構成の評価では、
+DAGの先行制約、ストリーム内順序、および配分SM数に対するタスクごとの応答を合わせて扱う。
+
+一方、配置と資源配分をすべて同時に探索すると、候補の組合せが増える。とりわけ、タスク数、
+ストリーム数、ストリーム内順序、およびSM分割候補を同時に扱う問題は、実用的な時間で厳密解を
+得ることが難しい。そこで、一般DAGスケジューリングで用いられる優先度と配置規則を活用しつつ、
+GPU固有のSM数--実行時間特性を後段で評価する設計が考えられる。ただし、この分解は計算量を抑える
+代わりに、前段で決めた配置が後段の最良資源配分に適しているとは限らないという近似誤差を伴う。
+
+さらに、単独実行時に測定したカーネル時間から作るモデルは、同時実行時のメモリ帯域やL2キャッシュの
+競合を完全には表現しない。予測値を実測時間と同一視せず、構成候補間の順位付けに用いること、
+および実GPU上で選択結果を検証することが必要である。本研究では、これらの制約を明示した上で、
+構成探索の実用性と実行時間上の有効範囲を実験により評価する。
+
+\section{研究目的と研究課題}
+本研究の目的は、単一GPU上の静的タスクグラフに対し、タスクのストリーム配置とストリーム別SM
+資源配分を結び付けた静的スケジューリング手法を構築し、GPU makespanを短縮することである。
+あわせて、測定対象で短縮が得られる入力を特定し、DAG構造・SM感度との対応と、提案手法の探索および時間モデルの限界を調べる。
+具体的には、DAG上の後続経路の長さを優先度へ反映し、既配置タスク間の
+空き時間も考慮してタスクをCUDAストリームへ配置する。その後、各カーネルを異なるSM数で実測した
+プロファイルに基づき、配置を固定した状態でストリーム数とSM配分を選択する。
+
+この目的を検討するため、次の研究課題を設定する。
+\begin{enumerate}
+  \item DAGの依存関係とタスク優先度を考慮したストリーム配置は、逐次実行や単純な既存配置と比べ、
+        GPU上のmakespanを短縮できるか。
+  \item カーネル別のSM数--実行時間特性に基づく非均等SM配分は、均等配分またはSM配分を行わない
+        構成に対して、一貫した改善をもたらすか。
+  \item 配置を固定する提案手法は、SM配分に応じて再配置するHEFT、PEFT、CPOP、CPRの
+        GPU適応版と比べ、構成探索時間とGPU makespanの間にどのような差を示すか。
+\end{enumerate}
+これらの問いに対し、合成STGと実アプリケーション由来STGを用い、方式間比較と、構成要素を
+一つずつ除くアブレーションを行う。得られた実行時間の差は、DAG構造やカーネルごとの
+SMスケーリング特性を参照して解釈する。
+
+\section{研究対象と前提}
+対象は、タスクと依存辺が実行前に既知であり、入力サイズやカーネル構成が固定された単一GPU上のSTGで
+ある。各頂点はカーネル起動、各辺は先行タスク完了後に後続タスクを実行できるという制約を表す。
+本研究では、カーネルの入出力データが正しく用意され、依存関係に従った実行が可能であることを前提に、
+ストリーム配置とSM資源量によるGPU実行時間の違いを評価する。
+
+動的な分岐によって実行中にグラフ形状が変化する処理、複数GPUにまたがるタスク配置、GPUメモリ容量の
+割当てや中間データの生存期間を含む最適化は、本研究の提案手法が直接解く対象ではない。また、
+本研究の時間モデルはカーネル別のSM数応答を用いるが、同時実行時の全ての帯域・キャッシュ競合を
+明示的には予測しない。これらを対象外として切り分けることで、まず単一GPU上のストリーム配置と
+SM配分の関係を検証し、残る課題を最終章で整理する。
+
+\section{静的タスクグラフとスケジューリング対象}
+\subsection{静的タスクグラフ}
+入力を有向非巡回グラフ$G=(V,E)$とする。頂点$i\in V$は1回のCUDAカーネル起動、
+辺$(i,j)\in E$はタスク$j$を開始するためにタスク$i$の完了が必要であることを表す。
+タスク$i$の基準処理時間を$p_i>0$、直接先行タスク集合を
+$\operatorname{pred}(i)=\{j\mid(j,i)\in E\}$、直接後続タスク集合を$S_i=\{j\mid(i,j)\in E\}$とする。
+静的スケジュール構築時に、$\operatorname{pred}(i)$の全要素が配置済みであるタスク$i$を\emph{配置可能}と呼ぶ。
+これは実行時に全先行タスクが完了した状態とは異なるため、本稿では両者を区別する。
+
+\section{GPUのハードウェア構造とソフトウェア実行モデル}
+\subsection{CPUとGPUのハードウェア構造}
+CPUとGPUはいずれも命令を実行するハードウェアであるが、資源の構成と実行単位が異なる。
+CPUは比較的少数の高機能なコアを持ち、各コア上でOSスレッド等を実行する。これに対してGPUは、
+多数の\emph{Streaming Multiprocessor}（SM）を持つ。SMは「Stream」やソフトウェアスレッドではなく、
+warp scheduler、演算器、レジスタ、およびshared memory等を含む物理的な処理装置である。
+各SMは多数のCUDA threadをwarp単位で管理し、実行可能なwarpを切り替えることでスループットを得る
+\cite{cuda-guide}。本研究の資源量であるSM数は、この物理装置の個数を表す。
+
+CPUとGPUの構成を図~\ref{fig:cpu-gpu-hardware}に示す。
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+    box/.style={draw,rounded corners,align=center,minimum height=8mm,font=\small},
+    unit/.style={draw,fill=blue!7,align=center,minimum width=13mm,minimum height=8mm,font=\scriptsize},
+    arr/.style={-{Latex[length=2mm]},thick}
+  ]
+    \node[box,minimum width=59mm,minimum height=42mm] (cpu) {};
+    \node[font=\bfseries\small,anchor=north] at ([yshift=-2mm]cpu.north) {CPU：低遅延指向};
+    \node[unit] at ([xshift=-19mm,yshift=5mm]cpu.center) (c0) {コア 0};
+    \node[unit,right=2mm of c0] (c1) {コア 1};
+    \node[unit,right=2mm of c1] (c2) {コア $n$};
+    \node[box,fill=orange!10,minimum width=46mm,below=4mm of c1] (cc) {共有キャッシュ / 主記憶};
+
+    \node[box,minimum width=78mm,minimum height=42mm,right=20mm of cpu] (gpu) {};
+    \node[font=\bfseries\small,anchor=north] at ([yshift=-2mm]gpu.north) {GPU：スループット指向};
+    \node[unit] at ([xshift=-26mm,yshift=5mm]gpu.center) (s0) {SM 0\\warps};
+    \node[unit,right=2mm of s0] (s1) {SM 1\\warps};
+    \node[unit,right=2mm of s1] (s2) {$\cdots$};
+    \node[unit,right=2mm of s2] (sn) {SM $M-1$\\warps};
+    \node[box,fill=orange!10,minimum width=63mm,below=4mm of s2] (gm) {L2キャッシュ / デバイスメモリ};
+    \draw[arr] (cpu.east) -- node[above,font=\scriptsize]{カーネル投入 / データ転送} (gpu.west);
+  \end{tikzpicture}
+  \caption[CPUとGPUのハードウェア構造]{CPUとGPUの概念的なハードウェア構造。本研究の最適化対象は、右側に示す
+  単一GPU内部のSM利用範囲であり、CPUコアへのタスク割当てではない。}
+  \label{fig:cpu-gpu-hardware}
+\end{figure}
+
+SM内部の実行資源を図~\ref{fig:sm-internal-resources}に示す。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    item/.style={draw=blue!55!black,fill=blue!7,rounded corners=2pt,align=center,
+                 minimum height=9mm,font=\small},
+    arr/.style={-{Stealth[length=2mm]},thick}
+  ]
+    \node[item,text width=28mm] (warps) at (0,0) {常駐warp};
+    \node[item,text width=32mm] (scheduler) at (5,0) {warp scheduler};
+    \node[item,text width=26mm] (units) at (10,0) {演算器};
+    \node[item,text width=42mm,fill=teal!8] (resources) at (5,-1.3) {レジスタ／shared memory};
+    \node[draw,rounded corners,fit=(warps)(scheduler)(units)(resources),
+          inner sep=5mm,label={[font=\small\bfseries]above:一つのSMの内部}] {};
+    \draw[arr] (warps) -- (scheduler);
+    \draw[arr] (scheduler) -- (units);
+  \end{tikzpicture}
+  \caption{SM内部の実行資源。warp schedulerが実行可能なwarpを選び、
+  その命令を演算器へ発行する。レジスタとshared memoryはSM内の常駐に関わる資源である。}
+  \label{fig:sm-internal-resources}
+\end{figure}
+
+\subsection{カーネル、grid、block、およびSMの関係}
+本研究では、STGの一つの頂点（タスク）を一回のCUDAカーネル起動に対応させる。
+カーネルはGPU上で実行する関数であり、その起動は、関数を入力と実行構成を指定して
+呼び出す一回の操作である。同じカーネル関数を異なる入力に対して二回起動する場合、
+各起動がSTGの別々のタスクに対応し得る。
+
+一回のカーネル起動には一つのgridが対応する。gridはその起動で実行するすべての
+thread block（以下、block）をまとめたものであり、各blockは複数のCUDA threadからなる。
+CUDA threadは、カーネルのコードを実行する論理上の単位である。
+例えば、一次元のgridで配列の要素を一つずつ処理する場合、block番号\texttt{blockIdx.x}と
+block内のthread番号\texttt{threadIdx.x}から担当する要素を求める。SMはblock内のthreadを
+32個ずつのwarpにまとめ、warp単位で命令を発行する\cite{cuda-guide}。表\ref{tab:stg-cuda-hierarchy}に、各単位が属する層と役割を示す
+\cite{cuda-guide}。
+
+\begin{table}[htbp]
+  \centering
+  \caption{STGのタスクからGPUハードウェアまでの対応}
+  \label{tab:stg-cuda-hierarchy}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{29mm}
+                  >{\raggedright\arraybackslash}p{51mm}
+                  >{\raggedright\arraybackslash}p{60mm}}
+    \toprule
+    用語 & 分類 & 本研究での役割 \\
+    \midrule
+    STGタスク & ソフトウェア（アプリケーションのモデル） & DAGの一頂点。一回のカーネル起動に対応する。 \\
+    カーネル／起動 & ソフトウェア（CUDAプログラム） & カーネルはGPUで実行する関数。起動ごとに一つのgridが対応する。 \\
+    grid & ソフトウェア（CUDAの論理構造） & 一回の起動に属する全blockの集合。 \\
+    block & ソフトウェア（CUDAの論理構造） & threadのまとまり。GPUはblock単位でSMに割り当てる。 \\
+    thread & ソフトウェア（CUDAの論理実行単位） & blockの構成要素。カーネルのコードを実行し、担当するデータを処理する。 \\
+    SM & ハードウェア（GPUの物理資源） & blockに含まれるthreadを実行する。資源に余裕があれば複数のblockが常駐できる。 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+図\ref{fig:grid-block-sm-mapping}は、一つのSTGタスクに対応するgridが四つのblockを持つ例である。
+各blockの全threadは一つのSMで実行される。grid全体では、異なるblockが複数のSMに割り振られ、
+同じSMでも、レジスタやshared memoryなどに余裕があれば複数のblockが同時に常駐できる。
+一度に常駐できる数を超えるblockは、SMの資源に空きができてから実行される。
+当該gridの全blockが完了した時点を、STG上の一タスクの完了として扱う\cite{cuda-guide}。
+
+提案手法が決めるのは、タスクを投入するCUDAストリーム、そのストリーム内の順序、および
+利用可能なSM数である。GCはカーネルが利用できるSM集合を制約し、GPUはその範囲で
+各blockの配置を実行時に決める。関係をまとめると、式\eqref{eq:cuda-execution-hierarchy}のようになる。
+\begin{equation}
+\begin{aligned}
+\text{STG task} &\overset{\text{本研究での対応}}{\longleftrightarrow} \text{kernel launch}\\
+&\longrightarrow \text{grid}\supset\text{thread blocks}\supset\text{threads}\\
+&\text{GPUはblock単位でSMへ配置する。}
+\end{aligned}
+\label{eq:cuda-execution-hierarchy}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    software/.style={draw=blue!55!black,fill=blue!8,rounded corners=2pt,align=center,
+                     minimum height=8mm,font=\small},
+    block/.style={software,minimum width=21mm},
+    sm/.style={draw=teal!55!black,fill=teal!8,rounded corners=2pt,align=center,
+               minimum width=24mm,minimum height=8mm,font=\small},
+    arr/.style={-{Stealth[length=2mm]},thick},
+    layer/.style={anchor=east,align=right,font=\small\bfseries}
+  ]
+    \node[software,minimum width=32mm] (task) at (0,2.5) {STGタスク};
+    \node[software,minimum width=43mm] (launch) at (5,2.5) {カーネルの起動（1回）};
+    \node[layer] at (-1.45,1.15) {ソフトウェア};
+    \draw[arr] (task) -- node[above,font=\small] {本研究での対応} (launch);
+
+    \node[block] (b0) at (0,-.35) {block 0\\[-1pt]\scriptsize thread $0,\ldots,n-1$};
+    \node[block] (b1) at (2.5,-.35) {block 1};
+    \node[block] (b2) at (5,-.35) {block 2};
+    \node[block] (b3) at (7.5,-.35) {block 3};
+    \node[font=\small\bfseries] (gridtitle) at (3.75,.55) {grid（起動に属する全block）};
+    \node[draw=blue!55!black,rounded corners,fit=(b0)(b1)(b2)(b3)(gridtitle),
+          inner sep=3mm] (grid) {};
+    \draw[arr] (launch.south) -- node[right,font=\small] {起動ごとに一つ} (launch.south |- grid.north);
+
+    \draw[densely dashed,black!55] (-1.1,-1.55) -- (8.65,-1.55);
+    \node[layer] at (-1.45,-2.55) {ハードウェア};
+    \node[sm] (sm0) at (1.25,-2.55) {SM 0};
+    \node[sm] (sm1) at (5,-2.55) {SM 1};
+    \node[sm] (sm2) at (7.5,-2.55) {SM 2};
+    \node[font=\small,align=left,anchor=west] at (8.7,-1.55) {GPUが実行時に\\blockを配置};
+    \draw[arr] (b0.south) -- ([xshift=-4mm]sm0.north);
+    \draw[arr] (b1.south) -- ([xshift=4mm]sm0.north);
+    \draw[arr] (b2) -- (sm1);
+    \draw[arr] (b3) -- (sm2);
+  \end{tikzpicture}
+  \caption{STGタスクからSMまでの対応。STGタスク一つが一回のカーネル起動に対応し、
+  そのgridは複数のblockからなる。各blockが$n$個のthreadを持つ例で、threadの番号は
+  block 0に示した。GPUは各blockを一つのSMへ配置し、資源に余裕があれば同じSMに
+  複数のblockが常駐できる。}
+  \label{fig:grid-block-sm-mapping}
+\end{figure}
+
+\subsection{ソフトウェアスタックと実行責任}
+図\ref{fig:software-stack}に、入力STGがGPU上で実行されるまでの流れを示す。スケジューラの出力は、
+Stream/Eventによる\emph{論理的な順序制御}と、GCによる\emph{物理的な資源制約}に分かれる。
+GPUは両方を満たすように、カーネルのblockを許可されたSM上で実行する。
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+    box/.style={draw,rounded corners,align=center,minimum height=12mm,font=\small},
+    branch/.style={draw,rounded corners,align=center,minimum width=58mm,minimum height=16mm,font=\small},
+    arr/.style={-{Latex[length=2mm]},thick},
+    flow/.style={font=\scriptsize,fill=white,inner sep=1mm},
+    note/.style={font=\small\bfseries,align=center}
+  ]
+    \node[box,fill=gray!10,minimum width=68mm] (in) at (0,0)
+      {入力：STG ＋ カーネル実行時間};
+    \node[box,fill=green!12,minimum width=105mm] (sched) at (0,-16mm)
+      {\textbf{提案スケジューラ}\\Stream配置・順序とSM配分を決定};
+
+    \node[branch,fill=blue!9] (logical) at (-35mm,-40mm)
+      {\textbf{Stream / Event}\\順序・依存関係を表現\\（論理制御）};
+    \node[branch,fill=yellow!16] (resource) at (35mm,-40mm)
+      {\textbf{GC}\\利用可能なSM集合を指定\\（資源制約）};
+
+    \node[box,fill=red!9,minimum width=105mm] (gpu) at (0,-68mm)
+      {\textbf{GPU}\\カーネルのblockを許可されたSM上で実行};
+    \node[note] at (0,-82mm) {Stream（論理的な投入列）$\neq$ SM（物理的な計算資源）};
+
+    \draw[arr] (in) -- (sched);
+    \draw[arr] (sched.south) -- ++(0,-3mm) -| node[pos=0.72,flow]{タスク配置・順序} (logical.north);
+    \draw[arr] (sched.south) -- ++(0,-3mm) -| node[pos=0.72,flow]{SM配分} (resource.north);
+    \draw[arr] (logical.south) -- ++(0,-3mm) -| (gpu.north);
+    \draw[arr] (resource.south) -- ++(0,-3mm) -| (gpu.north);
+  \end{tikzpicture}
+  \caption[提案スケジュールの実行フロー]{提案スケジュールをGPU上で実現する流れ。Stream/Eventは順序を、GCは
+  利用可能なSM集合を実現する。}
+  \label{fig:software-stack}
+\end{figure}
+
+複数のCUDAプロセスによるGPU共有を支援するMulti-Process Service（MPS）とGCの違いは、
+第\ref{chap:mps-gc}章で述べる。
+
+\subsection{CUDAストリーム、SM、およびGC}
+CUDA Streamは、カーネル起動やメモリ操作の順序を表現する\emph{ソフトウェア上の投入列}である。
+同一Streamへ投入した操作には順序が与えられる。異なるStreamへ投入した独立な操作は並行実行の
+候補になるが、実際に時間的に重なるかは、block数、レジスタやshared memoryの使用量、利用可能なSM、
+および他の実行中処理に依存する\cite{cuda-guide}。通常のStreamはSMを所有せず、Stream番号とSM番号の
+間に固定対応もない。したがって、Stream数は論理的な並行投入列の数であり、SM数は物理的な計算資源量で
+あって、両者を同じ「プロセッサ数」として扱うことはできない。
+
+CUDA Eventは、あるStream上の処理完了を別のStreamから待つために用いる同期機構であり、STGの依存辺を
+実行時に実現する。GCが提供される以前、通常のCUDA Stream/Eventは処理順序や依存待ちを
+表現できても、カーネルを特定のSM集合へ割り当てたり、そのSM集合を別の処理のために確保したりする
+機構ではなかった。Stream priorityも実行待ちの処理を優先する指定であり、すでにSM上で実行中のblockを
+中断して資源を取り戻すものではない。そのため、先行する長時間カーネルが全SMを使用している場合、
+後から投入した高優先度カーネルも、実行中blockが終了してSMが空くまで待つことがある
+\cite{green-context}。起動形状やoccupancyを調整すれば同時常駐block数へ間接的に影響を与えられるが、
+特定のSM集合への割当てを明示する方法とは異なる。
+
+GCは、生成時に特定のGPU資源と関連付けられる軽量な実行Contextであり、現行のCUDAではSMとwork queue
+を資源として分割できる。GCを対象とするStreamから投入された処理は、そのGCに割り当てられた資源の
+範囲内で実行される。これにより、アプリケーションは同一プロセス内でも処理ごとに実行対象となるSM集合を
+明示し、たとえば一部のSMを遅延に敏感な処理用に残す構成を作れる。カーネル本体の変更は不要であり、
+従来のStreamを使うプログラミングモデルを保ったまま、ホスト側でGCとそのStreamを作成して処理を
+関連付ける点が、通常のStreamだけの場合から変わった点である\cite{green-context}。
+
+GCの機能はCUDA Driver APIではCUDA 12.4（2024年3月6日発表）から利用でき、
+CUDA Runtime APIではCUDA 13.1（2025年12月4日発表）からexecution contextとして
+公開された\cite{green-context,cuda-12-4-announcement,cuda-13-1-announcement}。本研究の実装環境はCUDA 13.1であり、
+\texttt{cudaGreenCtxCreate}でGCを作成し、\texttt{cudaExecutionCtxStreamCreate}でそのGCを対象とする
+Streamを作成する。実装ではSM資源を分割するが、work queue資源は明示的には分割していない。
+また、GCは資源の利用範囲を設定する機構であって、DAGの優先度、Stream配置、SM配分値を自動決定する
+スケジューラではない。SM集合を分けてもGPU上の同時実行が保証されるわけではなく、work queueの
+割当て、メモリ帯域、キャッシュなどの共有条件が並行実行や実行時間に影響し得る
+\cite{green-context}。
+
+本実装では最大Stream数を$K_{\max}=5$、対象GPUの総SM数を$M=114$とする。GCを用いる
+構成ではStream 0を通常のprimary context上に置き、Stream 1以降をそれぞれ別のGCに関連付ける。
+GPUが許す分割粒度に従って各GCへ互いに重ならないSM集合を割り当て、残りのSMは通常Streamから
+利用できるようにする。たとえばあるStreamに「SMを57個与える」とは、57番までのSMへタスクを静的に
+一対一配置する意味ではない。そのStreamから起動したカーネルのblockを、割り当てられた57個のSM集合の
+範囲内で実行可能にする、という意味である。
+
+ストリーム、GC、SM集合の対応を図~\ref{fig:stream-context-sm-relation}に示す。
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    queue/.style={draw,rounded corners,minimum width=24mm,minimum height=8mm,align=center,font=\scriptsize},
+    ctx/.style={draw,rounded corners,fill=yellow!15,minimum width=36mm,minimum height=10mm,align=center,font=\scriptsize},
+    sm/.style={draw,fill=red!8,minimum width=13mm,minimum height=8mm,align=center,font=\scriptsize},
+    arr/.style={-{Latex[length=2mm]},thick},
+    note/.style={font=\scriptsize,align=center}
+  ]
+    \node[note,font=\small\bfseries] at (-47mm,18mm) {論理的な投入順序};
+    \node[queue] (a) at (-60mm,7mm) {Kernel A};
+    \node[queue,right=5mm of a] (c) {Kernel C};
+    \draw[arr] (a) -- (c);
+    \node[note,left=3mm of a] {Stream 0};
+    \node[queue] (b) at (-60mm,-10mm) {Kernel B};
+    \node[note,left=3mm of b] {Stream 1};
+
+    \node[ctx] (g0) at (0mm,7mm) {GC 0\\利用可能SM集合 $R_0$};
+    \node[ctx] (g1) at (0mm,-10mm) {GC 1\\利用可能SM集合 $R_1$};
+    \draw[arr] (c.east) -- node[above,note]{所属} (g0.west);
+    \draw[arr] (b.east) -- node[above,note]{所属} (g1.west);
+
+    \node[note,font=\small\bfseries] at (58mm,18mm) {物理的な実行範囲};
+    \node[sm] (s0) at (39mm,7mm) {SM 0};
+    \node[sm,right=1mm of s0] (s1) {SM 1};
+    \node[sm,right=1mm of s1] (sd0) {$\cdots$};
+    \node[sm,right=1mm of sd0] (s56) {SM 56};
+    \node[sm] (s57) at (39mm,-10mm) {SM 57};
+    \node[sm,right=1mm of s57] (s58) {SM 58};
+    \node[sm,right=1mm of s58] (sd1) {$\cdots$};
+    \node[sm,right=1mm of sd1] (s113) {SM 113};
+    \draw[arr] (g0.east) -- (s0.west);
+    \draw[arr] (g1.east) -- (s57.west);
+  \end{tikzpicture}%
+  }
+  \caption[Stream・GC・SMの関係]{Stream、GC、およびSM集合の関係の例。Streamはカーネルの投入順序を表し、
+  GCは利用可能なSM集合を制約する。カーネル内部のblockは、その集合内のSMへ実行時に
+  配置されるため、KernelとSMは一対一対応しない。}
+  \label{fig:stream-context-sm-relation}
+\end{figure}
+
+本研究で用いるハードウェアとソフトウェアの用語を表~\ref{tab:hardware-software-terms}に整理する。
+
+\begin{table}[t]
+  \centering
+  \caption{本研究で用いるハードウェア概念とソフトウェア概念の区別}
+  \label{tab:hardware-software-terms}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{25mm}
+                  >{\raggedright\arraybackslash}p{28mm}
+                  >{\raggedright\arraybackslash}p{84mm}}
+    \toprule
+    概念 & 層 & 本研究での役割 \\
+    \midrule
+    SM & ハードウェア & blockを実行する物理的な処理装置。SM数は配分する計算資源量を表す。\\
+    CUDA kernel & アプリケーション & STGの一タスクに対応する。一回の起動が複数SMを利用し得る。\\
+    CUDA Stream & ソフトウェア & カーネル等の投入順序を表す論理列。通常は特定のSMを所有しない。\\
+    CUDA Event & ソフトウェア & Streamをまたぐ完了通知と依存待ちを実現する。\\
+    GC & 資源管理機構 & Contextから利用できるSM集合を制約する。配置や配分値は決定しない。\\
+    提案スケジューラ & アルゴリズム & Stream配置、Stream内順序、およびStream別SM数を事前に決定する。\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{OccupancyとGCの違い}
+\label{sec:occupancy-vs-gc}
+Occupancyは、一つのSMに常駐するwarp数を、そのSMのハードウェア上限で割った割合である。
+理論occupancyは、block当たりのスレッド数、レジスタ数、共有メモリ使用量、およびSMの
+常駐上限から求める。例えば、GPUがSM当たり最大64~warpを収容でき、カーネルの起動条件で
+最大32~warpが常駐できる場合、理論occupancyは$32/64=50\%$となる。
+実行中の常駐warp数は、投入されるblock数や実行の進み方によっても変化する。
+また、occupancyを高めたときに実行時間が短くなるかどうかは、
+カーネルのボトルネックに依存する\cite{cuda-best-practices-occupancy}。
+
+GCは、関連付けられたストリームから起動したカーネルが利用できるSM集合を指定する機構である
+\cite{green-context}。例えば、同じ起動条件のカーネルにGCで32~SMを与える構成と64~SMを与える構成を
+考える。SM当たりの常駐上限とカーネルの資源要求が同じなら、両構成の理論occupancyは上の例では
+50\%である。一方、64~SMを利用できる構成では、十分な数のblockがあるときにGPU全体で同時に
+常駐できるblock数が増える。逆に、同じGCでもblockサイズやレジスタ使用量を変えると、
+SM当たりの理論occupancyが変わり得る。
+
+本研究では、各ストリームの利用可能なSM数$x_s$を構成選択の変数とし、カーネルの起動条件を
+固定したままSM数を変えたときの処理時間をモデル化する。OccupancyはSM内部の常駐状態を
+理解するための指標であり、GCはモデルで選択したSM配分を実行時に反映するために用いる。
+
+\subsection{従来のタスクスケジューリングとの共通点と相違点}
+DAGスケジューリングはGPU以前から研究されており、先行制約、ready task、クリティカルパス、
+リストスケジューリング等の抽象概念はGPUにも適用できる。本研究が用いるボトムレベルと挿入型EFTも、
+この一般的な枠組みに由来する。したがって、本研究はGPUであることだけを理由に新しいDAG優先規則を
+主張するものではない。
+
+一方、古典的な同一または異種マルチプロセッサ向けモデルでは、タスクをあるプロセッサへ割り当てると、
+そのプロセッサ上でタスクが実行され、処理時間は固定値またはタスク--プロセッサ対の値として与えられる
+ことが多い。この抽象化を本問題へそのまま当てはめ、CUDA Streamを物理プロセッサとみなすことはできない。
+Streamは投入列にすぎず、一つのカーネルは内部のblockを通して複数SMを利用する。また、利用可能なSM数を
+変えると同じカーネルの処理時間自体が変わり、同時実行カーネルとの帯域・キャッシュ競合によっても
+実行時間が変動する。CPUのマルチスレッドにおけるスレッド数と、CUDA Stream数も同じ概念ではない。
+前者は一般にCPU上の命令実行主体を数えるのに対し、後者はGPUへ処理を投入する順序列を数える。
+
+一般的なマルチプロセッサスケジューリングとの違いを表~\ref{tab:conventional-vs-gpu-scheduling}に示す。
+
+\begin{table}[t]
+  \centering
+  \caption{一般的なマルチプロセッサスケジューリングと本研究の問題の相違}
+  \label{tab:conventional-vs-gpu-scheduling}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{31mm}
+                  >{\raggedright\arraybackslash}p{54mm}
+                  >{\raggedright\arraybackslash}p{54mm}}
+    \toprule
+    観点 & 一般的なマルチプロセッサモデル & 本研究の単一GPUモデル \\
+    \midrule
+    タスクの実行単位 & 一つのプロセッサ上で実行する仕事 & 複数SMへblockが展開されるCUDAカーネル \\
+    論理配置先 & 物理または仮想プロセッサ & 順序を与えるCUDA Stream \\
+    物理資源との対応 & 配置先が実行資源を直接表す & StreamとSMの固定対応はなく、GCで利用範囲のみを制約 \\
+    処理時間 & 固定値または実行先別の値 & SM数--実行時間曲線と実行時競合に依存 \\
+    並行実行 & 空いたプロセッサ数から規定 & 複数Streamは可能性のみを表し、資源条件により重ならない場合がある \\
+    主な決定変数 & タスク配置と各プロセッサ内順序 & Stream数、Stream配置、Stream内順序、およびStream別SM数 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+表\ref{tab:sm-allocation-example}に、ストリーム配置を固定してSM配分だけを変える例を示す。
+互いに独立なカーネル$A$と$B$を別々のストリームで同時に開始し、後続カーネル$C$は両方の完了を
+待つとする。共有資源の競合を考えない場合、$A$の処理時間が変わらず、$B$が追加のSMで早く
+終了すれば、$C$も早く開始できる。この例では、$A$側から$B$側に8~SMを移すことで、
+$C$の開始時刻が8~msから6~msになる。
+
+\begin{table}[htbp]
+  \centering
+  \caption{ストリーム配置を固定した場合のSM配分と後続カーネルの開始時刻の例（説明用の仮定値）}
+  \label{tab:sm-allocation-example}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    配分 & $A$側のSM数 & $B$側のSM数 & $A$の終了 & $B$の終了 & $C$の開始 \\
+    \midrule
+    均等配分 & 32 & 32 & 4~ms & 8~ms & 8~ms \\
+    $B$側に多く配分 & 24 & 40 & 4~ms & 6~ms & 6~ms \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+以上より、一般DAG研究から移転できるのは依存制約と優先規則であり、本研究でGPU固有となるのは、
+論理的なStream配置と物理的なSM集合の配分を分離して扱い、カーネル別SM数--実行時間特性を用いて
+両者を接続する部分である。すなわち、本研究の問いは「既存のDAGスケジューリングがGPUに使えるか」
+だけではなく、「その配置結果に対して、有限のSMをどのStreamへ何個与えるとSTGのmakespanが短くなるか」
+である。次節では、このGPU固有の決定変数を含む問題を定式化する。
+
+\section{問題設定と最適化対象}
+\subsection{目的関数}
+使用するストリーム数を$K$とし、ストリーム番号を$0,\ldots,K-1$とする。
+タスク集合$V$からストリーム番号への割当てを$\sigma:V\rightarrow\{0,\ldots,K-1\}$と書く。
+ストリーム$s$に配分するSM数を$x_s$とし、配分全体を$\boldsymbol{x}=(x_0,\ldots,x_{K-1})$とする。
+主目的は実GPU上の最初の対象カーネル開始から最後の対象カーネル終了までのmakespan
+$C_{\mathrm{GPU}}$を最小化することである。構成選択には実行前に計算する予測makespan
+$\widehat C$を用いる。
+
+\subsection{本来の同時最適化問題}
+対象GPUで利用可能な総SM数を$M$、ストリーム数の上限を$K_{\max}$とする。
+$K$本のストリームに対し、SMの分割粒度や端数の扱いを満たして実装上設定できる
+各成分が正整数である配分ベクトルの集合を$\mathcal{Q}_K$とする。例えば、対象環境では
+$K=2$のとき、GCに割り当てるストリーム1のSM数を8の倍数とし、端数の2~SMを
+ストリーム0に含める。総SM数の制約は別途、式\eqref{eq:resource}で課す。
+
+タスク$i\in V$に$x$個のSMを割り当てたときの予測処理時間を$\widehat p_i(x)$とし、
+配分$\boldsymbol{x}$と割当て$\sigma$の下での予測処理時間を
+$d_i(\boldsymbol{x},\sigma)=\widehat p_i(x_{\sigma(i)})$とする。
+$\pi_s$はストリーム$s$に割り当てられた全タスクの実行順序であり、
+$\pi=(\pi_0,\ldots,\pi_{K-1})$は全ストリームの順序を表す。
+$h_i$は、この順序でタスク$i$と同じストリーム上にある直前のタスクとし、
+$i$が先頭の場合は$h_i=\varnothing$と書く。
+時間原点を実行開始に取り、各タスクの開始時刻を$t_i$、開始時刻の組を
+$\boldsymbol{t}=(t_i)_{i\in V}$とする。
+依存辺集合$E$の辺$(j,i)$は、タスク$j$の完了をタスク$i$が待つことを表す。
+予測makespan $\widehat C$は、各タスクの予測終了時刻の最大値とする。
+これらを用いると、理想化した同時最適化問題は次のようになる。
+{\small
+\begin{align}
+\underset{K,\sigma,\pi,\boldsymbol{x},\boldsymbol{t}}{\operatorname{minimize}}\quad
+ & \widehat C=\max_{i\in V}\{t_i+d_i(\boldsymbol{x},\sigma)\},
+ \label{eq:joint-objective}\\
+\text{s.t.}\quad
+ & t_i\ge 0 && \text{すべての }i\in V,\\
+ & t_i\ge t_j+d_j(\boldsymbol{x},\sigma)
+ && \text{すべての }(j,i)\in E, \label{eq:precedence}\\
+ & t_i\ge t_{h_i}+d_{h_i}(\boldsymbol{x},\sigma)
+ && \text{すべての }i\in V\text{ のうち }h_i\ne\varnothing, \label{eq:stream-order}\\
+ & \sum_{s=0}^{K-1}x_s=M,\quad \boldsymbol{x}\in\mathcal{Q}_K,
+ && K=1,\ldots,K_{\max}. \label{eq:resource}
+\end{align}
+}
+式\eqref{eq:precedence}はDAGの先行制約、式\eqref{eq:stream-order}は同一ストリーム内の
+逐次実行制約、式\eqref{eq:resource}は総SM数と実装上の配分制約を表す。
+割当て$\sigma$は各ストリームで順序付けるタスクを決め、配分$x_s$は処理時間$d_i$を変える。
+したがって、配置と資源配分は互いに影響する。
+
+処理時間モデル$d_i$には、並行する別カーネルとのメモリ帯域、キャッシュ、命令発行、
+およびコピーエンジンの競合を明示的に含めていない。式\eqref{eq:joint-objective}の
+$\widehat C$は、候補構成を順位付けするための予測値である。
+
+提案手法はまず基準時間$p_i$で各$K$について$(\sigma,\pi)$を構成し、
+その配置と順序を固定して$\boldsymbol{x}$を探索する。この分解は探索量を抑える一方、
+SM配分を考慮すれば有利となる別の配置を見逃す可能性がある。したがって、本手法は
+式\eqref{eq:joint-objective}の最適解を保証しない。
+
+\subsection{構造的下界とDAG指標}
+各タスク$i\in V$の基準処理時間を$p_i>0$とする。
+$\mathcal{P}$は、先行タスクを持たない任意の始点から後続タスクを持たない任意の終点まで、
+DAGの有向辺に沿って進む経路の集合である。始点と終点が同じ孤立タスクも一頂点の経路として含める。
+経路を$\rho=(i_1,\ldots,i_\ell)$と書き、$\ell$は経路上のタスク数、$i_r$は$r$番目のタスクとする。
+基準時間に対する総仕事量$W$とクリティカルパス長$CP$を次のように定義する。
+\begin{equation}
+W=\sum_{i\in V}p_i,\qquad
+CP=\max_{\rho=(i_1,\ldots,i_\ell)\in\mathcal{P}}\ \sum_{r=1}^{\ell}p_{i_r}.
+\end{equation}
+経路上では各タスクが直前のタスクの完了を待つため、その経路に含まれる処理時間は加算する。
+$CP$は、この合計が最大となる経路の長さである。各$p_i$は正なので、途中で止まる経路を
+始点・終点まで延ばしても長さは減らず、始点から終点までの経路を対象とすれば十分である。例えば、独立なタスク$A$と$B$の
+両方をタスク$C$が待ち、基準処理時間が順に2、5、3~msなら、経路は$A$から$C$と
+$B$から$C$の二つであり、$CP=\max(2+3,5+3)=8$~msとなる。
+
+各タスクの処理時間を$p_i$に固定し、$K$台の同能力の実行資源が各時刻に一台につき
+一タスクまで処理する理想モデルを考える。このモデルのmakespanを$C_{\max}^{\mathrm{ref}}$とする。
+一つの依存経路に沿う処理には少なくとも$CP$の時間がかかり、全資源が
+$C_{\max}^{\mathrm{ref}}$の間に処理できる仕事量は最大$K C_{\max}^{\mathrm{ref}}$である。
+したがって、
+\begin{equation}
+C_{\max}^{\mathrm{ref}}\ge \max\left(CP,\frac{W}{K}\right)
+\label{eq:lower-bound}
+\end{equation}
+が成り立つ。$W/CP$は、この基準時間モデルで実行資源数を制限せず、各タスクを最早時刻に
+開始した場合の平均並列度を表す。
+GPU上のカーネルの処理時間はSM配分や実行時の競合に依存するため、
+本研究では$W/CP$をDAG間の構造的な並列性を比較する指標として用いる。
+
+\section{関連研究と本研究の位置付け}
+関連技術を比較するため、本稿では、(i) スケジュールを決定するアルゴリズム、
+(ii) 依存関係と投入順序を実現するアプリケーション実行基盤、
+(iii) 資源制約をデバイスへ伝達するシステムソフトウェア、および
+(iv) 命令を実行するハードウェア、の四層を区別する。この区別は、異なる抽象化層の技術を
+同一のスケジューリング方式として比較することを避けるために必要である。本研究における
+各層の関係は、概念的に次式で表される。
+\begin{equation}
+\begin{aligned}
+G,\widehat p_i(x)
+&\xrightarrow{\text{スケジューリング}}(\sigma,\pi,\boldsymbol{x})\\
+&\xrightarrow{\text{実行基盤・CUDA API}}\text{デバイス命令・資源制約}\\
+&\xrightarrow{\text{GPU}}\text{SM上の実行}.
+\end{aligned}
+\label{eq:related-layers}
+\end{equation}
+
+\subsection{CPUの実行時スケジューリングとWebサービスの負荷分散}
+\label{sec:cpu-web-scheduling}
+CPUのOSスケジューラは、実行可能なスレッドの中から、次に論理CPUを使うスレッドを選ぶ。
+例えば、Linuxの実時間ポリシーであるRound Robin（\texttt{SCHED\_RR}）では、同じ優先度の
+スレッドに時間枠を与え、枠を使い切ったスレッドを待ち行列の末尾に戻す\cite{linux-sched}。
+公平スケジューリングで用いられるEarliest Eligible Virtual Deadline First（EEVDF）は、
+CPU時間を公平な取り分より多く受け取っていない候補から、仮想期限が最も早いタスクを選ぶ。
+これにより、CPU時間の公平な配分と、短い時間枠を要求するタスクへの応答性を両立する\cite{linux-eevdf}。
+
+Webサービスでは、ロードバランサが到着したHTTPリクエストごとにバックエンドを選ぶ。
+NGINXのRound Robinはサーバの重みを考慮してリクエストを順に振り分け、Least Connectionsは
+重みと現在のアクティブ接続数に基づいて振り分け先を決める\cite{nginx-upstream}。
+CPUのRound Robinが循環させるのはCPU時間を受け取るスレッドであり、WebのRound Robinが
+循環させるのは新しいリクエストの振り分け先である。表\ref{tab:cpu-web-gpu-scheduling}に、
+それぞれの決定内容と評価上の関心を示す。
+
+\begin{table}[htbp]
+  \centering
+  \caption{CPU、Webサービス、および本研究の単一GPUでのスケジューリングの比較}
+  \label{tab:cpu-web-gpu-scheduling}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{21mm}
+                  >{\raggedright\arraybackslash}p{33mm}
+                  >{\raggedright\arraybackslash}p{46mm}
+                  >{\raggedright\arraybackslash}p{41mm}}
+    \toprule
+    対象 & 割当ての単位 & 決定内容 & 主な関心 \\
+    \midrule
+    CPUのOS & 実行可能なスレッド & 実行時に論理CPUを使うスレッドを選択 & CPU時間の公平性、応答性 \\
+    Webサービス & HTTPリクエスト & 到着時にバックエンドを選択 & 負荷の偏り、応答時間 \\
+    単一GPUのSTG & 依存関係付きのカーネル起動 & 実行前にストリーム配置・順序とSM配分を選択 & STG全体の完了時間 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+GPUに応用する場合、Round Robinは、先行タスクが配置済みの候補をストリームに巡回配置する
+規則として使える。ストリーム間の先行制約はCUDA Eventで守る必要がある。また、CPUの時間枠に
+相当する実行中カーネルの中断と切替えには、そのための実行機構が必要である。
+Least Connectionsに倣って待機カーネル数が最も少ないストリームを選んでも、長いカーネル一つが
+短いカーネル複数よりストリームを長く占める場合がある。そこでEFTでは、先行タスクの完了と
+ストリーム内の空き区間から候補ごとの終了時刻を比較する。GPUではさらに、利用可能なSM数や
+同時実行時の帯域・キャッシュ競合が処理時間に影響するため、配分を変えた場合の実行時間も
+考慮する必要がある。CPU時間の公平性やHTTPリクエストの応答性を評価する場合は、STG全体の
+makespanに加え、それぞれの目的に対応する指標を設定する。
+
+CPU、Webサービス、単一GPUの割当て手順を図~\ref{fig:cpu-web-gpu-scheduling}に示す。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      box/.style={draw, rounded corners=2pt, align=center, minimum height=13mm,
+                  font=\small, inner xsep=2pt},
+      source/.style={box, text width=29mm, fill=blue!5, draw=blue!45!black},
+      decision/.style={box, text width=48mm, fill=blue!10, draw=blue!45!black},
+      target/.style={box, text width=42mm, fill=teal!8, draw=teal!50!black},
+      flow/.style={-{Stealth[length=2mm]}, thick, draw=black!60},
+      rowlabel/.style={anchor=east, align=right, font=\small\bfseries}
+    ]
+    \node[font=\small\bfseries] at (0,0) {割当ての対象};
+    \node[font=\small\bfseries] at (4.65,0) {決定の時点と内容};
+    \node[font=\small\bfseries] at (9.95,0) {割当て先};
+
+    \node[source] (cpu-in) at (0,-1) {実行可能な\\スレッド};
+    \node[rowlabel, left=2mm of cpu-in] {CPU};
+    \node[decision] (cpu-rule) at (4.65,-1) {実行時に次のスレッドを選ぶ\\Round Robin／EEVDF};
+    \node[target] (cpu-out) at (9.95,-1) {論理CPUの実行時間};
+
+    \node[source] (web-in) at (0,-2.7) {HTTPリクエスト};
+    \node[rowlabel, left=2mm of web-in] {Web};
+    \node[decision] (web-rule) at (4.65,-2.7) {到着時に振り分け先を選ぶ\\Round Robin／Least Connections};
+    \node[target] (web-out) at (9.95,-2.7) {バックエンドサーバ};
+
+    \node[source] (gpu-in) at (0,-4.4) {依存関係付きの\\カーネル起動};
+    \node[rowlabel, left=2mm of gpu-in] {単一GPU};
+    \node[decision] (gpu-rule) at (4.65,-4.4) {実行前に起動順序と\\ストリーム別SM配分を選ぶ};
+    \node[target] (gpu-out) at (9.95,-4.4) {カーネルをCUDAストリームへ\\GCで利用可能なSM集合を指定};
+
+    \draw[flow] (cpu-in) -- (cpu-rule);
+    \draw[flow] (cpu-rule) -- (cpu-out);
+    \draw[flow] (web-in) -- (web-rule);
+    \draw[flow] (web-rule) -- (web-out);
+    \draw[flow] (gpu-in) -- (gpu-rule);
+    \draw[flow] (gpu-rule) -- (gpu-out);
+  \end{tikzpicture}
+  \caption{CPU、Webサービス、および単一GPUにおける割当ての流れ}
+  \label{fig:cpu-web-gpu-scheduling}
+\end{figure}
+
+待機件数と処理時間で選択が異なる例を図~\ref{fig:queue-length-vs-time}に示す。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=9mm,y=9mm,
+      task/.style={draw=blue!55!black,fill=blue!10,minimum height=7mm,
+                   inner sep=0pt,anchor=west,font=\small},
+      axis/.style={-{Stealth[length=2mm]},draw=black!70}]
+    \node[anchor=east,font=\small] at (-.3,1.2) {Stream 0（待機1件）};
+    \node[anchor=east,font=\small] at (-.3,0) {Stream 1（待機2件）};
+    \node[task,minimum width=72mm] at (0,1.2) {8 ms};
+    \node[task,minimum width=18mm] at (0,0) {2 ms};
+    \node[task,minimum width=18mm] at (2,0) {2 ms};
+    \draw[densely dashed,black!45] (4,-.42) -- (4,-1.04);
+    \draw[densely dashed,black!45] (8,.78) -- (8,-1.04);
+    \draw[axis] (0,-1.05) -- (9,-1.05) node[right,font=\small] {時間};
+    \foreach \t in {0,4,8}
+      \draw (\t,-.98) -- (\t,-1.12) node[below,font=\small] {\t};
+  \end{tikzpicture}
+  \caption{待機件数と処理時間で異なるストリームの選択。待機件数はStream 0の方が少ないが、
+  先行制約や実行時競合を省いたこの例では、末尾が早く空くのはStream 1である。時間は説明用の仮定値。}
+  \label{fig:queue-length-vs-time}
+\end{figure}
+
+\subsection{DAGスケジューリングアルゴリズム}
+本研究の前段に最も近いのは、配置可能集合からタスクを選択し、予測終了時刻に基づいて実行先へ
+割り当てるリストスケジューリングである\cite{graham-list}。表
+\ref{tab:algorithm-related}に、代表的なDAGスケジューリング手法と本手法の決定規則を示す。
+
+提案手法全体の実行対象はGPUであるが、前段を構成するボトムレベル、リストスケジューリング、
+および挿入型EFTはGPU専用に導入された概念ではない。これらはDAG、処理時間、および複数の
+論理実行資源だけで定義でき、CUDAストリーム、warp、SM、またはGCを前提としない。
+表\ref{tab:origin}は、既存概念と本研究で加えたGPU固有の写像を分離したものである。
+
+\begin{table}[t]
+\centering
+\caption{提案手法を構成する要素の出自とGPU依存性}
+\label{tab:origin}
+\begin{tabular}{>{\raggedright\arraybackslash}p{34mm}
+                >{\raggedright\arraybackslash}p{52mm}
+                >{\raggedright\arraybackslash}p{57mm}}
+\toprule
+構成要素 & 元来の対象・必要な情報 & GPU向けに行った写像または拡張 \\
+\midrule
+ボトムレベル & 処理時間付きDAGにおける、当該タスクから出口タスクまでの重み付き最長路 &
+DAGの頂点をCUDAカーネル起動、$p_i$をカーネルの基準実行時間として解釈する。\\
+リストスケジューリング & 先行制約を満たしたタスクを優先規則に従って選択する一般的な
+複数プロセッサ向け手法 & 一般の実行先プロセッサをCUDAストリームという論理実行列へ写像する。\\
+挿入型EFT & HEFT等で用いられる、既存スケジュールの空き区間を考慮した配置規則 &
+ストリーム内順序とDAG依存を同時に満たす最早挿入位置を評価する。\\
+SM配分探索 & 可変量の計算資源を配分する最適化問題 & カーネル別$\widehat p_i(x)$、
+実行可能な配分集合$\mathcal{Q}_K$、総SM数$M$を導入し、選択した配分をGCで実現する。\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+以上より、本手法は、既存の一般DAGリストスケジューリングを単一GPU内のCUDAストリーム配置へ
+適用し、その後段にカーネル別SM数--実行時間モデルに基づくSM配分探索を接続した手法と位置付ける。
+本研究は、ボトムレベルまたはEFT自体を新規なGPUスケジューリング規則として提案するものではない。
+
+\begin{table}[t]
+\centering
+\caption{アルゴリズム層の比較}
+\label{tab:algorithm-related}
+\begin{tabular}{>{\raggedright\arraybackslash}p{18mm}
+                >{\raggedright\arraybackslash}p{37mm}
+                >{\raggedright\arraybackslash}p{38mm}
+                >{\raggedright\arraybackslash}p{50mm}}
+\toprule
+方式 & 優先度・先読み & 配置時の決定 & 本手法との厳密な相違 \\
+\midrule
+HEFT & 平均計算時間と通信時間によるupward rank & 各タスクを挿入型EFT最小の
+異種プロセッサへ配置 & 実行先別時間と通信費を配置時に用いる。本手法のStage 2--3は
+HEFT型だが、共通$p_i$でStream配置後、$\widehat p_i(x)$でSM数を別探索する。\\
+CPOP & upward rankとdownward rankの和でクリティカルパスを同定 & パス上タスクを
+選択した一つのプロセッサへ固定 & 本手法はクリティカルパスを一つのStreamへ固定せず、
+bottom level上位のタスクもEFTが小さい別Streamへ配置し得る。\\
+PEFT & タスク--実行先別のOptimistic Cost Tableで後続コストを先読み & OCTを加えたEFTで
+実行先を選択 & 実行先ごとの将来コストを配置と同時に評価する一方、配置後に総SM数を
+Stream間で再配分する変数$\boldsymbol{x}$を持たない。\\
+本手法 & 共通時間$p_i$によるボトムレベル & 挿入型EFTで$\sigma,\pi$を決めた後、
+$\widehat p_i(x)$で$K,\boldsymbol{x}$を探索 & 配置とSM配分を結合するが同時最適化ではない。
+前段で固定した配置が後段の最適SM配分に適さない可能性を残す。\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+HEFTおよびCPOPは同一論文で定式化されており\cite{heft}、PEFT\cite{peft}は
+異なる先読み規則を用いる。本手法との差は、単一GPU内のストリームを論理実行先とし、
+配置後にカーネル別SM数--実行時間曲線を用いて可変資源量$\boldsymbol{x}$を選択する点にある。
+ただし、配置とSM配分を逐次的に決めるため、式\eqref{eq:joint-objective}の大域最適性は保証されない。
+本稿ではHEFT、PEFT、およびCPOPを単一GPUへ適応した直接比較も行う。ただし、原法のプロセッサ間
+通信モデルをそのまま再現するものではない。同一GPUメモリを共有するため通信費を0とし、異種
+プロセッサをSM数の異なるGC上のCUDA Streamへ置き換える。したがって、結果は原法一般の
+性能ではなく、本稿で定義したGPU適応版の性能である。
+
+Critical Path Reduction（CPR）\cite{cpr}は、分散システム上のデータ並列タスクを対象とし、
+クリティカルパス上のタスクへのプロセッサ配分を変えて再スケジューリングする。
+本稿のCPR-GPUはこの反復の考え方をストリーム単位のSM再配分に適用する。
+提案法は配置を固定してからSM配分を探索し、CPR-GPUは配分候補ごとに配置を作り直す。
+GPU適応の手順を節\ref{sec:cpr-experiment}に示す。
+
+DAGの配置とSM配分の関係を図~\ref{fig:dag-placement-and-sm-allocation}に示す。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      stagebox/.style={draw=blue!50!black,fill=blue!7,rounded corners=2pt,
+                   align=center,text width=40mm,minimum height=12mm,font=\small},
+      resource/.style={stagebox,draw=teal!55!black,fill=teal!8},
+      flow/.style={-{Stealth[length=2mm]},thick},
+      rowlabel/.style={anchor=east,align=right,font=\small\bfseries}]
+    \node[stagebox] (rank) at (0,0) {配置可能な候補から\\ボトムレベル最大を選択};
+    \node[stagebox] (eft) at (5,0) {各ストリームの空き区間を比較\\予測終了時刻が最早の位置に挿入};
+    \node[stagebox] (schedule) at (10,0) {ストリーム配置と\\ストリーム内順序};
+    \node[rowlabel, left=2mm of rank] {DAG\\配置};
+    \node[resource] (model) at (0,-2) {カーネル別の\\SM数と実行時間の関係};
+    \node[resource] (search) at (5,-2) {配置を固定して\\SM配分候補を評価};
+    \node[resource] (config) at (10,-2) {予測makespanが\\最短の構成};
+    \node[rowlabel, left=2mm of model] {GPUの\\SM配分};
+    \draw[flow] (rank) -- (eft);
+    \draw[flow] (eft) -- (schedule);
+    \draw[flow] (model) -- (search);
+    \draw[flow] (schedule.south) -- (10,-1) -| (search.north);
+    \draw[flow] (search) -- (config);
+  \end{tikzpicture}
+  \caption{提案手法におけるDAGの配置とGPU向けSM配分の関係。ストリーム数の候補ごとに
+  上段で全タスクの配置を作り、下段でその配置を固定してSM配分を評価する。}
+  \label{fig:dag-placement-and-sm-allocation}
+\end{figure}
+
+\subsection{HEFT原法・HEFT-GPUと提案手法の違い}
+\label{sec:heft-difference}
+HEFT（Heterogeneous Earliest Finish Time）と提案手法に共通するのは、後続経路の長さを
+タスクの優先度に反映し、先行制約を満たす空き区間にタスクを挿入して最早終了時刻（EFT）を
+比較することである。両手法で配置結果が変わり得るのは、優先度とEFTの計算に用いる処理時間、
+および資源量を決める時点が異なるためである。
+
+\paragraph{HEFT原法}
+能力の異なるプロセッサの集合と、タスクごとの実行先別処理時間が入力として与えられる。
+優先度であるupward rankには、プロセッサ間で平均した処理時間と平均通信費を使う。
+実行先の選択では、そのプロセッサ上での処理時間と先行タスクのデータ到着時刻を用いる。
+これにより、同じ時刻に空く候補でも、処理やデータ転送が早く終わる方を選べる。
+プロセッサの構成は配置を始める前に与えられる\cite{heft}。
+
+\paragraph{本研究のHEFT-GPU}
+CUDAストリームを論理的な実行先とし、実行先別処理時間として、タスク$i$をストリーム$s$へ
+置いた場合の予測時間$\widehat p_i(x_s)$を使う。ここで$x_s$はそのストリームに配分するSM数である。
+ストリーム間の通信費はモデル上0とする。あるSM配分を与えると、各タスクの
+upward rankをストリーム間の平均予測時間から計算し、EFTをストリーム別の予測時間で比較する。
+実験では、HEFTの配置手順を実行可能なSM配分の候補ごとに実行し、予測makespanが最小の
+構成を選ぶ。配分を変えると、タスクの優先度、配置先、ストリーム内順序が変わり得る。
+
+\paragraph{提案手法}
+タスク$i$の基準処理時間$p_i$を全ストリームで共通に使い、ボトムレベルで優先度を付ける。
+挿入型EFTにも$p_i$を使い、ストリーム数の候補ごとに一度、配置と順序を決める。
+その後、配置と順序を固定し、$\widehat p_i(x_s)$を使って各SM配分候補の予測makespanを
+評価する。この分解で配分候補ごとの再配置を省ける。一方、配分を先に与えていれば
+選ばれた可能性のある配置は、そのストリーム数での探索対象から外れる。
+
+例えば、あるタスクの先行制約を満たす空き区間がストリーム0では時刻0~ms、
+ストリーム1では時刻1~msから始まり、どちらも十分に長いとする。基準時間が6~msなら、
+提案手法の配置段階での終了時刻は順に6、7~msとなり、ストリーム0を選ぶ。
+同じタスクの予測処理時間が、あるSM配分の下でストリーム0では8~ms、
+ストリーム1では4~msなら、HEFT-GPUの予測終了時刻は順に8、5~msとなり、
+ストリーム1を選ぶ。この仮定例は、両手法が同じEFT規則を使っても、
+配置時にSM数を反映するかどうかで選択が変わることを示す。
+
+\paragraph{GPU向けに加えた決定}
+HEFT原法では、実行先の集合と各実行先の処理時間を所与としてタスク配置を求める
+\cite{heft}。この枠組みで実行先をCUDAストリームに置き換え、あるSM配分での予測時間を
+与えた場合に得られるのが、その配分に対するHEFT-GPUの配置である。
+本研究の提案手法では、同じ単一GPUにある有限のSMを各ストリームへ何個ずつ配るかも
+決定する。CUDAストリームはカーネルの投入順序を表し、配分されたSM集合はそのカーネルの
+blockが実行可能な範囲を表す。したがって、同じストリームに同じ順序でカーネルを置いた
+ままでも、配分を変えると、カーネルごとに異なるSM数と処理時間の関係を通じて
+STG全体の完了時刻が変わり得る。
+
+具体的な違いは、ストリーム数を同じ値に固定して比較すると明確になる。その条件では、
+提案手法の配置とストリーム内順序はSM配分候補を変えても同じであり、
+配分によって変わるのは処理時間と予測makespanである。HEFT-GPUでは、配分を変えると
+配置の入力となる処理時間が変わり、前述の例のように配置先が変わり得る。
+本研究の手法上の貢献は、既存の挿入型EFTを用いる配置段階と、カーネル別の時間モデルを
+用いるSM配分段階をこの順序で接続し、選んだ配分をGCで実行時に反映する点にある。
+
+評価における探索時間の差には、優先度とEFTの計算に加え、SM配分候補の扱いと再配置回数の
+違いも含まれる。GPU実行時間は、各手法が最終的に選んだ配置・順序・SM配分の組を測定した値である。
+
+要するに、HEFT-GPUは配分済みのSM数を入力としてストリーム配置を求めるのに対し、
+提案手法は既存の挿入型EFTで決めた配置を固定し、単一GPU内のSM配分そのものを選択する。
+
+\subsection{その他の関連アルゴリズム}
+\label{sec:similar-schedulers}
+PEFTは配置先の選択に後続タスクの予測コストを加え、CPOPは特定したクリティカルパス上のタスクを
+同じプロセッサに配置する点に特徴がある\cite{heft,peft}。
+
+資源量を変える点では、クリティカルパス上のデータ並列タスクにプロセッサを追加して
+再スケジュールするCPRが近い\cite{cpr}。本稿のCPR-GPUはこの考え方をストリーム間のSM再配分に
+適用し、配分候補ごとに配置を更新する。これにより、配置を固定する提案手法との探索コストと
+実行時間の違いを比較できる。
+
+GPUの資源配分に関する先行研究であるGPU Maestroは、並行カーネル間でSMを分ける方式と
+同じSMを共有する方式を比較し、実行時の測定を用いて配分を更新する\cite{gpu-maestro}。
+資源配分によって並行カーネルの性能が変わる点に着目している。一方、GPU Maestroの目的は
+GPUを共有する複数アプリケーションのスループット向上であり、本研究の目的は単一アプリケーションの
+STG全体の完了時間短縮である。このため本研究では、個々のカーネルの処理時間に加え、
+どの依存経路が後続タスクの開始を制約するかを考慮する。
+
+\subsection{ハードウェアとシステムソフトウェア：資源制御を実現する層}
+GC以前から、GPU上の共有・並行実行にはStream priority、MPS、MIGなどが用いられてきた。
+ただし、これらが制御する単位と粒度は異なる。Stream priorityは投入処理の優先度を指定するがSMを
+予約せず、MPSは主に複数プロセスの同時実行とプロセス単位の資源制限を扱う。MIGは対応GPUを
+ハードウェア支援により複数のGPUインスタンスへ分割する。これに対しGCは、単一プロセス内で
+作成した実行ContextとSM・work queue資源を結び付け、対応するStreamから投入する仕事の利用範囲を
+制約する。表\ref{tab:resource-related}に、これらの違いを示す。
+
+\begin{table}[t]
+\centering
+\caption{GPU共有・資源制御機構の比較}
+\label{tab:resource-related}
+\begin{tabular}{>{\raggedright\arraybackslash}p{18mm}
+                >{\raggedright\arraybackslash}p{30mm}
+                >{\raggedright\arraybackslash}p{48mm}
+                >{\raggedright\arraybackslash}p{47mm}}
+\toprule
+機構 & 実装層 & 制御・隔離する対象 & 本手法との関係 \\
+\midrule
+Stream priority & CUDA Runtime/Driverのスケジューリング指定 & 待機中の処理の実行優先度。
+実行中blockの中断や、特定SMの予約は行わない & 全SMが長時間kernelに占有されている場合、
+高優先度kernelもSMが空くまで待ち得る。GCのSM分割は利用可能SM集合をあらかじめ分けるが、
+それだけで同時実行を保証するものではない\cite{green-context}。\\
+MIG & ハードウェア支援型のシステム機構 & GPUを独立したインスタンスへ分割し、SMに加えて
+L2キャッシュ、メモリコントローラ等の経路も隔離 & 所定のプロファイルに従って独立インスタンスを作る機構であり、
+単一アプリ内のタスクごとにStreamとSM数を決める本問題より粗粒度である\cite{mig}。\\
+MPS & システムサービスおよびCUDA Driver機能 & 複数CUDAプロセスによるGPU共有。
+動的な使用上限の設定と静的SM分割の詳細は第\ref{chap:mps-gc}章を参照 &
+主な制御対象はMPSクライアント。\\
+GC & CUDA Runtime/Driver APIおよび資源記述子 & 作成時にContextを特定のSM集合や
+work queueへ関連付け、そのContextを対象とするStreamの利用資源を制限 & 本研究ではSM集合を分割して
+$\boldsymbol{x}$を実行時に反映する。work queue分割は使わず、配分値やDAG配置もGC自体には決定させない
+\cite{green-context}。\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+したがって、GCの使用自体はスケジューリングアルゴリズム上の新規性を構成しない。
+本研究のアルゴリズムが決定するのは$\boldsymbol{x}$であり、GCはその決定を
+実行可能な配分集合$\mathcal{Q}_K$の範囲で実現する。MIGおよびMPSは対象とする共有単位と隔離粒度が
+本研究と異なるため、同一目的関数に対する直接ベースラインとはみなさない。
+
+\subsection{アプリケーション実行基盤}
+CUDA Stream/Event、CUDA Graph、およびTaskflowは、依存関係の表現、処理の投入、
+同期、および動的実行を支援する。これらの実行機能と、makespanを短縮するための
+$\sigma$および$\boldsymbol{x}$の選択規則は、異なる評価対象である。
+
+関連する実行基盤を表~\ref{tab:runtime-related}に示す。
+
+\begin{table}[t]
+\centering
+\small
+\caption{ソフトウェア／ランタイム層の比較}
+\label{tab:runtime-related}
+\begin{tabular}{>{\raggedright\arraybackslash}p{24mm}
+                >{\raggedright\arraybackslash}p{53mm}
+                >{\raggedright\arraybackslash}p{70mm}}
+\toprule
+方式 & 提供する機能 & 本手法との関係・相違 \\
+\midrule
+CUDA Stream/Event & ストリーム内順序、非同期投入、およびストリーム間依存の表現 &
+複数ストリーム間の並行可能性を表現するが、DAGからストリーム配置またはSM数を選択しない\cite{cuda-guide}。\\
+CUDA Graph & カーネル、メモリ操作、および依存辺をグラフとして事前構築し、反復起動時の
+ホスト側オーバーヘッドを削減 & 実行表現と起動の最適化が主目的であり、本研究の
+ストリーム配置・SM配分とは決定変数が異なる。\\
+Taskflow & CPU--GPU依存グラフ、制御フロー、およびcudaFlow/CUDA Graph連携を提供\cite{taskflow} &
+本実装では、事前計算した配置を投入する共通実行基盤として用いる。全比較方式で同一基盤を用いるため、
+Taskflowのスケジューリング機能自体を提案手法の効果には含めない。\\
+KeSCo & データフロー解析、ストリーム配置、同期障壁挿入、および優先度制御を
+コンパイラと実行系で自動化\cite{kesco} & カーネル間並行実行の自動化という点で近いが、
+カーネル別SM数--実行時間曲線からストリーム別SM数を探索する問題は扱わない。\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{既存手法との違いと本研究の新規性}
+静的タスクグラフ（Static Task Graph; STG）は、処理を表すタスクと、先に完了すべき処理を示す
+依存関係からなる。本研究では、各タスクをどのCUDA Streamへ投入するか、各Stream内でどの順に
+実行するか、そして各Streamから利用できるSM数をどうするかを、実行前に決める。CUDA Streamは
+処理を順序付けて投入するためのソフトウェア上の列であり、GPU上の物理的な処理装置ではない。
+一方、SMはカーネルのblockを実行する物理資源である。この違いにより、CPUの「タスクをプロセッサへ
+割り当てる」という一般的なモデルを、そのままGPUへ当てはめることはできない。
+
+\begin{description}
+  \item[既存のDAGスケジューリングとの違い]
+  HEFT、PEFT、CPOPは、タスク間の依存関係を守りながら、優先度や予測完了時刻を用いてタスクの
+  実行順と実行先を決める代表的な手法である\cite{heft,peft}。CPRは、完了時間を左右する長い依存経路
+  （クリティカルパス）上の処理へ資源を再配分し、配置を見直す考え方を用いる\cite{cpr}。
+  本研究は、後続処理までの長さに基づく優先度（ボトムレベル）や、依存関係と既配置処理を考慮して
+  最も早く完了すると予測される配置先を選ぶ方法（挿入型EFT）を、既存研究から利用する。
+  したがって、これらの優先規則やリストスケジューリング自体を本研究の新規な発明として主張しない。
+
+  相違点は、GPUでの実行先を物理プロセッサとみなすのではなく、Streamという論理的な投入列と、
+  カーネルを実行するSMという物理資源に分けて扱うことにある。また、カーネルの実行時間は
+  割り当てるSM数によって変わるため、タスクごとに「SMを何個使えると何秒かかるか」を実測し、
+  配置と資源量の両方を考慮する必要がある。HEFT、PEFT、CPOPの本稿での比較版は、これらの考え方を
+  単一GPUへ適用したものであり、原論文が対象とした異種プロセッサ環境をそのまま再現したものではない。
+  各手法での決定規則は表\ref{tab:algorithm-related}に示す。
+
+  \item[既存のGPU資源制御との違い]
+  CUDA Stream/Eventは処理の順序や依存待ちを表し、Stream priorityは待機中の処理の優先度を指定するが、
+  いずれも特定のSM集合を割り当てる機能ではない。MPSは主に複数プロセスによるGPU共有を、
+  MIGは対応GPUを複数の独立したGPUインスタンスへ分割することを目的とする。
+  GCは、Streamから投入される処理が利用できるSM集合を制約できるが、タスクの配置順や
+  適切なSM数を自動で決めるスケジューラではない。したがって、本研究ではGCを
+  スケジューリング規則として提案するのではなく、アルゴリズムが選んだSM配分をGPU上で実現する
+  手段として用いる。各方式の制御単位と本研究での扱いは表\ref{tab:resource-related}にまとめた。
+
+  \item[本研究の新規性]
+  本研究で新たに扱うのは、単一GPU上で、依存関係を満たすStream配置と、Streamごとに利用可能とする
+  SM数を一つの構成選択問題として結び付けることである。ここで$K$はStream数、$\sigma(i)$はタスク$i$
+  の配置先Stream、$\pi_s$はStream$s$内のタスク順序、$x_s$はStream$s$に関連付けるSM数を表す。
+  また、$\widehat p_i(x_s)$はタスク$i$に$x_s$個のSMを割り当てたときの予測実行時間であり、
+  本研究ではカーネルごとの実測値からこれを推定する。
+
+  この問題に対し、本手法は二段階の静的ヒューリスティックを構成する。第1段階では、ボトムレベルと
+  挿入型EFTを使って各候補Stream数のタスク配置とStream内順序を決める。第2段階では、その配置と順序を
+  固定した上で、実測時間モデルを用いてSM配分を探索する。選んだSM集合はGCに設定し、
+  CUDA Stream/Eventを通じてタスク依存関係をGPU上で実現する。このように、既存のDAG配置規則、
+  カーネル別のSM数--実行時間モデル、およびGCによる資源制約を一つの実行前構成選択手順へ
+  接続した点が、本研究の中心的な貢献である。
+
+  一方、この二段階化では、第1段階で決めた配置を第2段階で変更しない。そのため、SM配分を先に考慮して
+  配置を作り直す方式より探索を簡潔にできる反面、全ての配置とSM配分を同時に調べた最適解を保証しない。
+  また、単独実行時のプロファイルを用いる予測モデルは、複数カーネルの同時実行時に生じるメモリ帯域や
+  キャッシュの競合を完全には表現しない。これらを隠れた前提にせず、提案手法の適用範囲と限界として
+  評価する。
+
+  \item[評価結果から主張できる範囲]
+  HEFT、PEFT、CPOPおよびCPRとの比較では、各アルゴリズムを本研究の単一GPU環境に合わせて実装し、
+  共通のカーネル、入力、資源制約、実行基盤および測定区間を用いた。この比較は、原論文の実験環境で
+  報告された性能を再現するものではなく、本稿で定義したGPU適応版どうしの比較である。
+  HEFT、PEFT、CPOPのGPU適応版との比較では、提案手法が統計的に短い実行時間となる組合せと、
+  統計的に長くなる組合せの両方が確認された。また、CPR-GPUとの比較では、提案手法が有意に短かった
+  入力は6種類中1種類で、残る5種類では有意差を確認できなかった。よって、全ての入力で既存手法を
+  上回るとは主張しない。実証するのは、評価した入力とGPUの範囲において、提案手法が構成探索時間を
+  抑えられる場合があること、その一方で配置と資源配分をより強く連動させる手法に性能面で及ばない
+  場合もあることである。測定条件と統計的比較の詳細は第\ref{chap:evaluation}章に示す。
+\end{description}
+
+\section{本章のまとめ}
+本章では、単一GPU上の静的タスクグラフを対象とする理由、ストリーム配置とSM配分が相互に影響する
+課題、および本研究の目的と適用範囲を示した。また、GPUの実行単位とCUDAのソフトウェア実行モデル、
+最適化対象となる変数を説明し、HEFT、PEFT、CPOP、CPRなどの既存DAGスケジューリングと、
+Stream priority、MPS、MIGなどのGPU共有方式を比較した。特にGCについて、CUDA 12.4の
+Driver APIから13.1のRuntime APIへの展開、従来のStream priorityではできなかったSM集合の明示的な
+割当て、および同時実行を保証しないという限界を整理した。次章では、MPSの動作と、MPSとGCが資源を制御する単位の違いを整理する。
+
+\chapter{MPSの仕組みとGCとの違い}
+\label{chap:mps-gc}
+
+\section{MPSの仕組み}
+MPSは、複数のCUDAプロセスから投入される処理を一つのGPU上で並行に実行できるようにする
+サービスである。たとえば、MPIアプリケーションでは、各プロセスが少量のGPU処理を投入する場合、
+それらのカーネルを重ねて実行することでGPUの利用率を高められる。MPSは制御デーモン、サーバ、
+クライアントから構成される。制御デーモンはサーバの起動と停止、クライアントの接続を管理する。
+Volta以降では、各クライアントはGPUに処理を直接投入し、サーバは並行実行に必要な共有資源を
+管理する\cite{mps-architecture}。
+
+\section{MPSとGCの資源制御}
+MPSの動的資源制御では、active thread percentageによってクライアントが利用できる実行資源の
+上限を設定できる。また、CUDA Driver APIの実行アフィニティを用いて、クライアントのCUDA
+コンテキストが使用するSM数に上限を設定できる。これらの指定では、実際に使うSMは実行時に
+決まるため、複数のクライアントのカーネルが同じSMで実行されることがある\cite{mps,green-context}。
+
+CUDA 13.1以降のMPSでは、対応GPU上で静的SM分割も利用できる。静的分割モードは制御デーモンの
+起動時に有効にし、各クライアントプロセスはCUDAコンテキストを作成する前に使用する分割を指定する。
+このモードでは異なる分割に重ならないSM集合を割り当てる\cite{mps,green-context}。
+
+GCでは、アプリケーションがSM集合を資源記述子にまとめ、その記述子を用いてGCを作成する。
+同一プロセスで複数のGCを作成し、それぞれに関連付けたストリームからカーネルを起動できる。
+したがって、MPSの静的分割ではクライアントプロセスが分割を選び、GCではアプリケーション内で
+カーネルの投入先となるストリームがGCを介してSM集合に対応する\cite{green-context}。
+
+本研究では、一つのプロセス内でSTGの依存関係をCUDA Eventで実現し、提案手法が決定した
+ストリーム別のSM配分をGCで反映する。MPSは評価対象外とし、比較手法と測定条件は
+第\ref{chap:evaluation}章に示す。
+
+\chapter{提案手法と実装}
+\label{chap:proposed}
+\section{全体構成}
+提案手法の入力は、処理時間付きDAG $G=(V,E)$、各タスクの基準処理時間$p_i$、カーネル別の
+SM数--実行時間モデル$\widehat p_i(x)$、利用可能な総SM数$M$、および最大ストリーム数
+$K_{\max}$である。出力は、選択したストリーム数$K^*$、タスクのストリーム割当て$\sigma^*$、
+各ストリーム内の順序$\pi^*$、およびSM配分$\boldsymbol{x}^*$である。これらを実行前に決定し、
+同じSTGを繰り返し実行する際に再利用する静的スケジューリングを想定する。
+
+処理は五段階からなる。第1段階で入力STGを検査して内部表現を構築し、
+第2段階でタスクの優先度を計算する。第3段階では、各候補ストリーム数
+$K\in\{1,\ldots,K_{\max}\}$についてストリーム配置を一つずつ生成する。第4段階では、生成した
+配置を固定したままSM配分候補を評価し、全$K$を横断して予測makespanが最小の実行構成を選ぶ。
+第5段階で、選択した順序と依存関係をCUDA Stream/Eventに、SM配分をGCに写像して
+GPU上で実行する。すなわち、第1--4段階が実行前の計画、第5段階が計画の具体化に相当する。
+ここで、GCは第4段階が選んだSM配分を実現する手段であり、配分値を決めるアルゴリズムではない。
+本手法の中心は、DAGに基づくStream配置と、カーネル別のSM応答に基づく配分探索を接続して、
+実行前に構成を選択する点にある。図\ref{fig:proposed-flow}に提案手法、
+図\ref{fig:existing-flow}に比較対象のExistingおよびExisting+GCを、同じ構成で示す。
+
+\begin{figure}[t]
+  \centering
+  \resizebox{0.96\textwidth}{!}{%
+  \begin{tikzpicture}[
+    stage/.style={draw,rounded corners,align=center,minimum height=15mm,font=\small},
+    mechanism/.style={draw,rounded corners,align=center,minimum width=48mm,minimum height=15mm,font=\small},
+    arr/.style={-{Latex[length=2mm]},thick},
+    note/.style={font=\scriptsize,align=center,fill=white,inner sep=1mm}
+  ]
+    \node[stage,fill=gray!10,minimum width=29mm] (s1) {1. STG検査};
+    \node[stage,fill=blue!8,minimum width=34mm,right=4mm of s1] (s2)
+      {2. タスク優先度\\を計算};
+    \node[stage,fill=green!12,minimum width=43mm,right=4mm of s2] (s3)
+      {3. Stream配置・順序\\を決定};
+    \node[stage,fill=green!12,minimum width=43mm,right=4mm of s3] (s4)
+      {4. SM配分を探索し\\構成を選択};
+    \draw[arr] (s1) -- (s2);
+    \draw[arr] (s2) -- (s3);
+    \draw[arr] (s3) -- (s4);
+    \node[draw=green!60!black,very thick,rounded corners,fit=(s3)(s4),inner sep=3mm,
+      label={[font=\small\bfseries,text=green!40!black]above:提案の中心：配置と資源配分の接続}] (core) {};
+    \node[draw,dashed,rounded corners,fit=(s1)(s2)(core),inner sep=6mm,
+      label={[font=\small\bfseries]above:本手法が実行前に決める部分}] (planning) {};
+
+    \node[stage,fill=white,minimum width=72mm,below=17mm of core] (plan)
+      {選択した実行構成\\Stream配置・順序 ＋ Stream別SM数};
+    \draw[arr] (core.south) -- node[right,note]{選択結果} (plan.north);
+
+    \node[mechanism,fill=blue!9,below=17mm of plan,xshift=-30mm] (stream)
+      {CUDA Stream / Event\\配置・順序・依存関係を実現};
+    \node[mechanism,fill=yellow!16,below=17mm of plan,xshift=30mm] (gc)
+      {GC\\選ばれたSM配分を実現};
+    \draw[arr] (plan.south) -- ++(0,-4mm) -| (stream.north);
+    \draw[arr] (plan.south) -- ++(0,-4mm) -| (gc.north);
+    \node[draw,dashed,rounded corners,fit=(stream)(gc),inner sep=5mm,
+      label={[font=\small\bfseries]above:既存CUDA機構で決定結果を実現}] (cuda) {};
+
+    \node[stage,fill=red!9,minimum width=72mm,below=15mm of cuda] (gpu)
+      {GPU上でSTGを実行};
+    \draw[arr] (cuda.south) -- (gpu.north);
+  \end{tikzpicture}%
+  }
+  \caption[提案手法の構成]{提案手法が決定する部分とCUDA機構の役割。提案手法はStream配置・順序とSM配分を
+  実行前に選択する。GCは選択済みのSM配分をGPU上で実現する一手段であり、
+  配分やタスク配置を決定するものではない。}
+  \label{fig:proposed-flow}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \resizebox{0.96\textwidth}{!}{%
+  \begin{tikzpicture}[
+    stage/.style={draw,rounded corners,align=center,minimum height=15mm,font=\small},
+    mechanism/.style={draw,rounded corners,align=center,minimum width=48mm,minimum height=15mm,font=\small},
+    arr/.style={-{Latex[length=2mm]},thick},
+    note/.style={font=\scriptsize,align=center,fill=white,inner sep=1mm}
+  ]
+    \node[stage,fill=gray!10,minimum width=29mm] (e1) {1. STG検査};
+    \node[stage,fill=gray!10,minimum width=34mm,right=4mm of e1] (e2)
+      {2. タスクID順\\で選択};
+    \node[stage,fill=gray!10,minimum width=43mm,right=4mm of e2] (e3)
+      {3. 先行タスクの\\Streamを継承};
+    \node[stage,fill=yellow!14,minimum width=43mm,right=4mm of e3] (e4)
+      {4. SMをStream間で\\均等配分};
+    \draw[arr] (e1) -- (e2);
+    \draw[arr] (e2) -- (e3);
+    \draw[arr] (e3) -- (e4);
+    \node[draw,dashed,rounded corners,fit=(e1)(e2)(e3),inner sep=5mm,
+      label={[font=\small\bfseries]above:Existingが実行前に決める部分}] (existing) {};
+    \node[draw=yellow!60!black,dashed,rounded corners,fit=(e4),inner sep=3mm,
+      label={[font=\scriptsize\bfseries,text=yellow!45!black]above:Existing+GCで追加}] (equal) {};
+
+    \node[stage,fill=white,minimum width=72mm,below=17mm of e3,xshift=22mm] (eplan)
+      {選択した実行構成\\既存のStream配置\\（Existing+GCでは均等SM配分を追加）};
+    \draw[arr] (e3.south) -- ++(0,-4mm) -| (eplan.north);
+    \draw[arr] (e4.south) -- ++(0,-4mm) -| (eplan.north);
+
+    \node[mechanism,fill=blue!9,below=17mm of eplan,xshift=-30mm] (estream)
+      {CUDA Stream / Event\\配置・順序・依存関係を実現};
+    \node[mechanism,fill=yellow!16,below=17mm of eplan,xshift=30mm] (egc)
+      {GC（Existing+GCのみ）\\均等SM配分を実現};
+    \draw[arr] (eplan.south) -- ++(0,-4mm) -| (estream.north);
+    \draw[arr] (eplan.south) -- ++(0,-4mm) -| (egc.north);
+    \node[draw,dashed,rounded corners,fit=(estream)(egc),inner sep=5mm,
+      label={[font=\small\bfseries]above:既存CUDA機構で決定結果を実現}] (ecuda) {};
+
+    \node[stage,fill=red!9,minimum width=72mm,below=15mm of ecuda] (egpu)
+      {GPU上でSTGを実行};
+    \draw[arr] (ecuda.south) -- (egpu.north);
+  \end{tikzpicture}%
+  }
+  \caption[既存手法の構成]{ExistingおよびExisting+GCの処理フロー。両方式のStream配置は同一であり、
+  Existing+GCでは均等SM配分と、その実現手段であるGCだけを追加する。
+  GCを用いないExistingでは、黄色で示した均等配分とGCの経路を省く。}
+  \label{fig:existing-flow}
+\end{figure}
+
+配置とSM配分を分離する理由は、配置探索の各試行でSM配分まで同時に変化させた場合の組合せ増加を
+避けるためである。ただし、この分解では、第3段階で棄却した配置を第4段階で再検討しない。
+したがって、本手法は式\eqref{eq:joint-objective}の近似解法であり、大域最適解を保証しない。
+
+\section{入力STGの検査と前処理}
+第1段階では、各頂点についてタスクID、基準処理時間$p_i$、直接先行タスク集合$\operatorname{pred}(i)$を読み込み、
+後続タスク集合$S_i$と入次数を構築する。タスクIDの重複、存在しないタスクへの参照、および
+循環依存を検査する。循環を含む入力ではトポロジカルな実行順序を定義できないため、候補生成を
+開始せず棄却する。この前処理によって、以後の段階では入力がDAGであり、すべての先行・後続関係を
+参照できることを前提とする。
+
+\section{タスク優先度}
+タスク$i$のボトムレベル$b_i$を
+\begin{equation}
+b_i=
+\begin{cases}
+p_i, & S_i=\varnothing,\\
+p_i+\displaystyle\max_{j\in S_i}b_j, & \text{otherwise}
+\end{cases}
+\end{equation}
+と定義する。$b_i$は、タスク$i$自身を含め、$i$からいずれかの出口タスクまでに残る経路のうち、
+基準処理時間和が最大のものを表す。後続の長い経路を持つタスクの配置が遅れると、その遅延を後段で
+回復しにくいため、$b_i$を優先度として用いる。値は出口側から逆トポロジカル順に計算できる。
+
+第3段階の各反復では、全先行タスクがすでに仮想スケジュールへ配置されたタスクを配置可能集合
+$R$へ入れ、$R$から$b_i$が最大のタスクを一つ選ぶ。同値の場合は$p_i$が大きいタスク、さらに
+同値ならタスクIDが小さいものを選択する。ここでいう「配置可能」は実GPU上で先行タスクの実行が
+完了したという意味ではなく、先行タスクの予測終了時刻がすでに確定し、候補開始時刻を計算できる
+という意味である。
+
+この段階の$b_i$は基準処理時間$p_i$だけで計算し、候補SM数による補正を行わない。そのため、
+異なる$K$について共通の優先度を使用できる一方、SM配分後の$\widehat p_i(x)$で計算した
+クリティカル経路とは一致しない場合がある。この点は、配置と資源配分を分離することによる近似の
+一部である。
+
+\section{ストリーム配置}
+タスク$i$の先行制約に基づく最早開始可能時刻$r_i$を
+\begin{equation}
+r_i=
+\begin{cases}
+0, & \operatorname{pred}(i)=\varnothing,\\
+\max_{j\in \operatorname{pred}(i)}f_j, & \operatorname{pred}(i)\ne\varnothing
+\end{cases}
+\end{equation}
+とする。ストリーム$s$に既配置のタスク集合を$A_s$とし、タスク$h\in A_s$の実行区間を
+$[t_h,f_h)$とする。タスク$i$のストリーム$s$上での最早挿入開始時刻を
+\begin{equation}
+\begin{aligned}
+e(i,s)=\min\bigl\{t\ge r_i\ \bigm|\
+&[t,t+p_i)\cap[t_h,f_h)=\varnothing,\\
+&\forall h\in A_s\bigr\}.
+\end{aligned}
+\end{equation}
+と定義する。$e(i,s)$の計算では、時刻$r_i$からストリーム$s$の既配置区間を開始時刻順に調べ、
+長さ$p_i$の処理を置ける最初の空き区間を選ぶ。末尾への追加だけでなく、先に配置された二つの
+タスク間に十分な空きがあれば、その空きへ挿入できる。このため、単純に各ストリームの末尾時刻を
+比較する方式よりも、依存待ちによって生じた空きを利用できる。このとき候補終了時刻は
+\begin{equation}
+f(i,s)=e(i,s)+p_i
+\end{equation}
+である。全$s\in\{0,\ldots,K-1\}$を比較し、$f(i,s)$が最小となるストリームへタスク$i$を
+配置する。同値の場合は$e(i,s)$が小さい候補、それも同値ならストリームIDが小さい候補を選ぶ。
+配置後の仮想開始・終了時刻を$t_i=e(i,s)$、$f_i=f(i,s)$とし、同じストリームの区間列へ
+$[t_i,f_i)$を挿入する。その後、$i$の後続タスクの未配置先行数を減らし、新たに配置可能となった
+タスクを$R$へ加える。全タスクを配置するまでこの処理を反復する。
+
+ここで得る$t_i$と$f_i$は、基準時間$p_i$を用いて配置を比較するための仮想時刻であり、実GPU上で
+指定時刻まで待機してカーネルを起動することを意味しない。第3段階の出力として使用するのは、
+主にタスクからストリームへの写像$\sigma_K$と、各ストリーム上で仮想開始時刻順に並べた順序
+$\pi_K$である。実行時には、この順序とDAG依存をCUDAの投入順序およびEvent待ちとして表現する。
+
+以上の処理を$K=1,\ldots,K_{\max}$について独立に行う。$K$が変われば利用できる空き区間が
+変わるため、$K$本の配置から単に一部のストリームを除くのではなく、各$K$について最初から
+配置を構築する。この時点では最終的なストリーム数を決定せず、$K$ごとに一つの配置候補を
+第4段階へ渡す。
+
+\section{SM数を考慮した時間モデル}
+ストリーム$s$へ$x_s$個のSMを割り当てたときのタスク$i$の予測時間を
+$\widehat p_i(x_s)$とする。このモデルは第3段階の配置生成には用いず、第4段階で固定配置を
+再評価するために用いる。実アプリケーション由来タスクについては、測定点
+$\mathcal{M}=\{8,16,\ldots,64\}$におけるカーネル別実行時間の中央値$y_i(m)$を用いる。
+$m_a<x<m_b$を満たす隣接測定点$m_a,m_b\in\mathcal{M}$に対しては
+\begin{equation}
+\widehat p_i(x)=y_i(m_a)+
+\frac{x-m_a}{m_b-m_a}\{y_i(m_b)-y_i(m_a)\}
+\end{equation}
+と線形補間し、$x\ge64$では$\widehat p_i(x)=y_i(64)$とする。64 SM以上の飽和は
+測定事実から導いた一般法則ではなく、本実装の候補評価に用いる打切り仮定である。
+
+対応する実測プロファイルを持たない合成STGには、実装と一致するblock-passモデルを用いる。
+タスク$i$の並列化上限を$L_i$、総要素数を$N=64\times256$、有効SM数を
+$m_i(x)=\max(1,\min\{x,114,L_i\})$とする。さらに
+\begin{align}
+a_i(x)&=\left\lceil\frac{N}{m_i(x)}\right\rceil,\\
+u_i(x)&=\max\left(32,\min\left(256,
+32\left\lceil\frac{a_i(x)}{32}\right\rceil\right)\right),\\
+q_i(x)&=\left\lceil\frac{a_i(x)}{u_i(x)}\right\rceil
+\end{align}
+と定義する。$q_i(x)$は一つのSMが処理するblock pass数に対応する。64 SM基準の処理時間$p_i$から
+\begin{equation}
+\widehat p_i(x_s)=p_i\frac{q_i(x_s)}{q_i(64)}
+\end{equation}
+として予測する。このモデルも、帯域競合やキャッシュ効果を含まない近似である。
+
+\section{SM配分と実行構成選択}
+第4段階では、第3段階で得た$(\sigma_K,\pi_K)$を変更せず、SM配分
+$\boldsymbol{x}=(x_0,\ldots,x_{K-1})$だけを変化させる。固定配置と一つのSM配分候補に対し、
+タスク$i$の直前に同じストリームへ置かれたタスクを$h=\operatorname{prev}_{\pi_K}(i)$として、
+予測時刻を
+\begin{align}
+\widehat t_i(\boldsymbol{x})
+ &=\max\left(
+     \max_{j\in \operatorname{pred}(i)}\widehat f_j(\boldsymbol{x}),
+     \widehat f_h(\boldsymbol{x})
+   \right),\label{eq:proposal-start}\\
+\widehat f_i(\boldsymbol{x})
+ &=\widehat t_i(\boldsymbol{x})+
+   \widehat p_i(x_{\sigma_K(i)}),\label{eq:proposal-finish}\\
+\widehat C_K(\boldsymbol{x})
+ &=\max_{i\in V}\widehat f_i(\boldsymbol{x})
+\label{eq:proposal-makespan}
+\end{align}
+により再計算する。先行タスクまたは同一ストリーム上の直前タスクが存在しない項は0とする。
+式\eqref{eq:proposal-start}--\eqref{eq:proposal-makespan}を制約を満たす順に伝播させることで、
+先行タスクの合流待ちとストリーム内の直列化をともに反映する。したがって、単に各ストリーム上の
+処理時間を合計して最大値を取る評価とは異なり、別ストリーム上の先行タスクを待つ空白時間も
+予測makespanに含まれる。
+
+実装のSM探索は、114 SM全体に対する単一の全探索ではなく、次の二段階探索である。
+\begin{enumerate}
+  \item ストリーム数$K$ごとに定めた初期プールを、各ストリーム最低8 SMという制約の下で、
+        8-SM単位の全配分に分ける。各配分について式\eqref{eq:proposal-makespan}を計算し、
+        予測makespan最小の配分を第1段階の解として固定する。
+  \item GCの8-SM分割粒度に含まれない2 SMをストリーム0へ加える。さらに初期プールに
+        含めなかった余剰SMがある場合は、それを8-SM単位で全ストリームへ配る候補を列挙し、
+        再び予測makespan最小の配分を選ぶ。ただし、第1段階ですでに与えたSMは取り戻さない。
+\end{enumerate}
+
+表\ref{tab:sm-search-pools}に、$M=114$で用いる探索量を示す。例えば$K=3$では、まず96 SMを
+各ストリーム最低8 SMとして配り直し、その結果を固定してストリーム0へ2 SMを加え、残る16 SMの
+配り方を探索する。$K=2$では初期プールが112 SMであるため、第2段階で配る8-SM単位の余剰はない。
+$K=1$は分割を行わず、114 SMを用いる単一候補として扱う。
+
+\begin{table}[t]
+  \centering
+  \caption{ストリーム数ごとの二段階SM探索量（総SM数114）}
+  \label{tab:sm-search-pools}
+  \begin{tabular}{rrrr}
+    \toprule
+    $K$ & 第1段階の初期プール & ストリーム0への端数 & 第2段階の余剰 \\
+    \midrule
+    1 & 114 & 0 & 0 \\
+    2 & 112 & 2 & 0 \\
+    3 & 96  & 2 & 16 \\
+    4 & 96  & 2 & 16 \\
+    5 & 80  & 2 & 32 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+各探索段階内では、固定したSM総量を8-SM単位で分ける候補を網羅する。しかし、第1段階の解を
+固定してから余剰SMを追加するため、二段階をまたいだ114 SMの全配分を一度に列挙しているわけではない。
+したがって、第1段階ではわずかに不利でも、余剰SM追加後には有利になる配分を見逃す可能性がある。
+
+各$K$について得た最良配分を$\boldsymbol{x}_K^*$とし、最後に
+\begin{equation}
+(K^*,\boldsymbol{x}^*)=
+\arg\min_{1\le K\le K_{\max}}
+\widehat C_K(\boldsymbol{x}_K^*)
+\label{eq:configuration-selection}
+\end{equation}
+を選択する。予測makespanが数値許容誤差内で同値の場合は、管理対象を少なくする決定的な
+タイブレークとしてストリーム数が少ない構成を優先する。この比較により、最大数のストリームを
+常に使うのではなく、並列性が小さい入力や分割による減速が大きい入力では少数ストリームも選択できる。
+
+提案手法全体を手続きとしてまとめると、次のようになる。
+\begin{enumerate}
+  \item 入力を検査し、後続集合とトポロジカル情報を構築する。
+  \item 全タスクのボトムレベル$b_i$を計算する。
+  \item $K=1,\ldots,K_{\max}$のそれぞれについて、配置可能集合から$b_i$最大のタスクを選び、
+        挿入型EFTが最小のストリームへ置いて$(\sigma_K,\pi_K)$を生成する。
+  \item 各$K$について二段階SM探索を行い、$\boldsymbol{x}_K^*$と
+        $\widehat C_K(\boldsymbol{x}_K^*)$を得る。
+  \item 式\eqref{eq:configuration-selection}により
+        $(K^*,\boldsymbol{x}^*,\sigma_{K^*},\pi_{K^*})$を選び、実行構成として出力する。
+\end{enumerate}
+
+\section{選択構成のGPU上での実装}
+第5段階では、選択した$K^*$本の実行ストリームを作成し、各タスク$i$のカーネルを
+$\sigma_{K^*}(i)$が示すストリームへ投入する。同一ストリーム内では$\pi_{K^*}$の順序を保つ。
+異なるストリームにまたがる辺$(j,i)\in E$については、タスク$j$のカーネル投入後に完了Eventを
+記録し、タスク$i$のストリームでそのEventを待つ。これにより、CPU側でGPU全体を逐次同期せずに、
+必要な先行制約だけをデバイス上の待ちとして表現する。TaskflowはCPU側の投入タスクと依存関係を
+構成するために使用し、CUDA Stream/EventがGPU上の順序を実現する。
+
+SM配分$\boldsymbol{x}^*$は、CUDAが許す分割粒度に従って実行コンテキストへ設定する。各カーネルの
+grid形状を$x_s$に合わせて縮小するのではなく、ストリーム$s$から投入されたカーネルが利用できる
+SM集合をGC側で制約する。したがって、$x_s$はカーネルの論理的な仕事量ではなく、
+その仕事を処理できる物理SMの範囲を表す。実測makespanは、予測時刻$t_i,f_i$を再現した値ではなく、
+実GPU上の最初の対象カーネル開始から最後の対象カーネル終了までをCUDA Eventで測定した値である。
+予測と実測の差には、モデルに含めていない共有資源競合、起動遅延、Event待ち、および実行時の
+資源状態が現れる。
+
+\section{計算量}
+タスク数を$n=|V|$、辺数を$m=|E|$、ストリーム数を$K$とする。ハッシュ表操作の期待時間を
+$O(1)$とすれば、グラフ構築とメモ化深さ優先探索によるボトムレベル計算は$O(n+m)$である。
+現在の実装は、タスク選択時に未配置タスクを走査し、各ストリームの既配置区間を走査するため、
+ストリーム配置の保守的上界は$O(n^2K)$である。$r$個の8-SM単位を$K$個のストリームへ
+非負整数個ずつ配る組合せ数は、重複組合せにより
+\begin{equation}
+\binom{r+K-1}{K-1}
+\end{equation}
+である。候補集合の総数を$N_X=\sum_K|\mathcal{X}_K|$とすると、各候補について
+DAG依存とストリーム内順序を伝播する評価の計算量は$O(n+m)$であり、構成評価全体は
+$O(N_X(n+m))$となる。本研究では$K\leq5$かつ$M=114$に固定しているため、生成した候補集合を
+オフラインで列挙できる。ただし、これは式\eqref{eq:joint-objective}の全実行可能解の列挙ではない。
+
+\chapter{実験評価と考察}
+\label{chap:evaluation}
+\section{評価方法}
+\subsection{検証仮説}
+評価では、次の作業仮説を構成要素ごとに検討する。
+\begin{description}
+  \item[H1: Stream配置効果] 独立タスクを複数Streamへ配置すると、逐次実行よりmakespanが短くなる。
+  \item[H2: 重要度効果] bottom level順の配置は、重要度を使わない配置よりクリティカルな後続経路の
+        遅延を抑える。
+  \item[H3: SM配分効果] カーネル別SM--時間曲線を使う非均等配分は、SM配分を行わない構成より短い。
+  \item[H4: 構造依存性] 改善率は$W/CP$、最大幅、根数、合流位置などのDAG構造に依存する。
+  \item[H5: 利用率非同値性] 平均SM使用率が高い方式が必ずしも最小makespanになるとは限らない。
+\end{description}
+H1--H3はアブレーション、H4はDAG指標とストリーム数感度、H5はNsight Systemsの
+\texttt{SMs Active [\%]}とCUDA Event時間の併記により評価する。これらは固定した評価入力に
+対する記述的仮説であり、母集団を仮定した仮説検定ではない。
+
+\subsection{比較手法}
+表\ref{tab:comparison-platforms}に、各方式の原法または本実装が想定する計算機と、本実験での
+実行方法を示す。Sequential、Existing、Existing+GC、Proposedは単一CUDA GPU上での比較方式で
+ある。HEFT、PEFT、CPOPの原法は、処理能力の異なる複数プロセッサを実行先とするDAG配置
+アルゴリズムであり、特定のCPUやGPUを前提としない。CPRの原法は、分散メモリ並列計算機を対象とし、
+データ並列タスクに割り当てるプロセッサ数も選択する。本実験ではこれらのGPU適応版を含む全方式の
+CUDAカーネルを、同じ1基のNVIDIA H100 PCIe（114 SM）で実行する。
+タスク配置やSM配分の計算を行うホスト側にはAMD EPYC 7313を用いる。
+構成探索時間はホストCPU側での処理時間であり、GPU実行時間はH100上でのカーネル実行を
+CUDA Eventで測った値である。ハードウェアとソフトウェアの詳細は
+第\ref{sec:evaluation-platform}節に示す。
+
+\begin{table}[htbp]
+  \centering
+  \caption{比較手法が想定する計算機と単一H100上での実験方法}
+  \label{tab:comparison-platforms}
+  \small
+  \begin{tabular}{>{\raggedright\arraybackslash}p{26mm}
+                  >{\raggedright\arraybackslash}p{55mm}
+                  >{\raggedright\arraybackslash}p{67mm}}
+    \toprule
+    実験での方式 & 原法または本実装の対象 & 本研究でのH100上の実行方法 \\
+    \midrule
+    Sequential & 単一CUDA GPUでの逐次実行の基準 & 一つのストリームでカーネルを順に実行する。 \\
+    Existing & 単一CUDA GPUでの依存関係付きカーネルのストリーム配置 & 既存の配置規則でカーネルを実行する。 \\
+    Existing+GC & 単一CUDA GPUでの既存ストリーム配置と均等SM配分 & Existingと同じ配置で、GCを用いて均等に近いSM配分を実現する。 \\
+    HEFT-GPU & HEFT原法は能力の異なる複数プロセッサ上のDAG配置向け\cite{heft} & ストリームを論理実行先とし、SM配分ごとに実行先別処理時間でEFTを比較する。 \\
+    PEFT-GPU & PEFT原法は異種マルチプロセッサ上のDAG配置向け\cite{peft} & SM配分ごとに、後続タスクの予測コストを用いてストリーム配置を決める。 \\
+    CPOP-GPU & CPOP原法は異種マルチプロセッサ上のクリティカルパスを考慮したDAG配置向け\cite{heft} & SM配分ごとに、選んだパス上のタスクを一つのストリームに配置する。 \\
+    CPR-GPU & CPR原法は分散メモリ計算機上のデータ並列タスクのDAG向け\cite{cpr} & 完了時刻を左右するストリームへSMを移し、配分候補ごとに再配置する。 \\
+    Proposed & 単一CUDA GPUでのSTG実行向け & ストリーム数ごとに配置と順序を決め、その後にSM配分を探索する。 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{enumerate}
+  \item \textbf{Sequential}: 全タスクを逐次実行する。
+  \item \textbf{Existing}: タスクID順の配置可能リストと、先行タスクのストリーム継承を用いる
+        本実装の既存配置である。
+  \item \textbf{Existing+GC}: Existingの配置を変更せず、実行可能な範囲で
+        ストリーム間にSMを均等配分する。
+  \item \textbf{Proposed}: ボトムレベル優先の挿入型EFT配置とSM配分探索を適用する。
+\end{enumerate}
+Existingは、本研究コードにおける比較対象を指し、HEFT、KeSCo、または他の公表アルゴリズムの
+厳密な再実装ではない。このため、表および本文のExistingに関する結果を、それら公表手法の
+性能結果として解釈してはならない。
+
+\subsection{公表スケジューラのGPU適応比較}
+アルゴリズム層の比較を強化するため、HEFT、PEFT、CPOPを本問題へ次の共通条件で適応する。
+実行先プロセッサをCUDA Stream、実行先別処理時間を$\widehat p_i(x_s)$とし、同一GPUメモリを
+共有するためStream間通信費を0とする。HEFT-GPUは平均処理時間によるupward rankと挿入型EFT、
+PEFT-GPUはOptimistic Cost Tableによる順位とOEFT、CPOP-GPUはupward/downward rankで選んだ
+クリティカルパスを、そのパスの総処理時間が最小となる1本のStreamへ固定する。複数の入口・出口を
+許すため、CPOP-GPUのパスは平均処理時間に対する最長の入口--出口経路として決定する。
+
+比較を提案手法へ有利にしないため、各適応方式は1--5 Streamについて、各Stream最低8 SM、
+8 SM粒度、Stream 0の端数2 SMを含み、合計114 SMとなる実行可能な全配分を列挙する。
+各配分ごとに配置を作り直し、予測makespanが最小の配置と配分の組を選ぶ。これは各方式につき
+1,093構成の探索であり、配置を先に固定してからSM配分を選ぶ提案手法より強い探索を与える。
+カーネル、入力、CUDA Event、GC、出力検証、およびGPU実行時間の測定境界は共通とする。
+以上は原論文の異種分散プロセッサ環境を完全再現したものではないため、方式名にはGPU適応を示す
+``-GPU''を付ける。
+
+測定順序の時間ドリフトを抑えるため、1ブロック内でHEFT-GPU、PEFT-GPU、CPOP-GPU、Proposedを
+1回ずつ実行し、ブロックごとに開始方式を巡回させる。33ブロックの先頭3ブロックをウォームアップ
+として除き、残る30組についてProposedと各適応方式のGPU実行時間差を対応あり$t$検定で評価する。
+6入力$\times$3比較の18仮説を一つのfamilyとし、Holm法でfamily-wise error rateを
+$\alpha=0.05$に制御する。平均差の95\%信頼区間も対応あり差から求める。
+
+\subsection{CPR-GPUを含む追加比較}\label{sec:cpr-experiment}
+CPR-GPUは、1--5 Streamそれぞれについて、合計114 SMを前述の制約の下でできるだけ均等に
+配分し、共通のカーネル時間モデル$\widehat p_i(x_s)$を用いてHEFTと同じ挿入型EFT規則で
+初期配置を作る。現在の配置で最後に完了するタスクから、後続タスクの開始時刻を決めた
+DAG依存辺および同一Stream上の順序を逆にたどり、クリティカルパス上のStreamを求める。
+それらを受け手として、別のStreamから制約を満たす範囲で8 SMを移す候補を列挙する。
+候補ごとに全タスクをHEFTで再配置し、予測makespanが最も短くなる改善を採用する。
+改善する候補がなくなるまで繰り返し、1--5 Streamの結果から予測makespanが最小の構成を選ぶ。
+原法でのプロセッサ配分の単位はタスクであり、本適応でのSM配分の単位はStreamである。
+GPU実行時には、探索で選んだ構成を共通のGC実行基盤で評価する。
+
+この追加比較では、同一のNVIDIA H100 PCIe上でHEFT-GPU、CPR-GPU、Proposedを再測定した。
+6入力それぞれで3方式を1回ずつ実行するブロックを33回設け、ブロックごとに開始方式を巡回させた。
+カーネル、入力、出力検証およびCUDA Eventで測るGPU実行区間は3方式で共通とした。
+先頭3ブロックをウォームアップとして除外し、各入力の残り30ブロックについて、同一ブロック内の
+GPU実行時間差に対応あり$t$検定を適用した。6入力における3組のペア比較、合計18仮説を、
+この追加実験の一つの検定族としてHolm補正した（$\alpha=0.05$）。
+構成探索時間はCPU側の記述統計として全33試行の平均を示す。HEFT-GPUとCPR-GPUでは
+構成選択ルーチン全体、ProposedではStage 2--4の計測時間の合計を用いる。
+実行スクリプトは\path{experiments/scheduler_comparison/run.sh}（設定\texttt{COMPARISON\_SET=cpr}）、
+測定値と集計は\path{results/scheduler_comparison_cpr/}に収録する。
+
+\subsection{実験環境}\label{sec:evaluation-platform}
+評価にはNVIDIA H100 PCIe（Compute Capability 9.0、114 SM、GPUメモリ約80 GiB）を用いた。
+ホストはAMD EPYC 7313 16-Core Processorを2基（計32コア）、主記憶は125 GiBであり、
+OSはUbuntu 22.04.5 LTSである。NVIDIA Driverは610.43.02、CUDA ToolkitおよびNVCCは
+13.1（NVCC 13.1.115）である。C++/CUDAコードはNVCCの\texttt{-O2 -std=c++20}でビルドし、
+TaskflowとGCを実行基盤として用いた。
+
+実験の実行手順は以下に示す。
+基本4方式は \path{benchmarks/run_all_benchmarks.sh} を \texttt{RUNS=33 WARMUP\_RUNS=3} で実行する。
+GPU適応版との比較は \path{experiments/scheduler_comparison/run.sh} を用い、
+CPR-GPUを含む比較では \texttt{COMPARISON\_SET=cpr} を指定する。
+Taskflowのヘッダへのパスは環境変数 \texttt{TASKFLOW\_INC} で指定する。
+
+\subsection{ベンチマーク}
+実アプリケーション由来としてVector Square、Black--Scholes、Machine Learning、HITS、
+Image Processing、Deep Learningの6種類を用いる。合成STGとしてFully Parallel、
+Mixed Chain + Parallel、Multiple Long Branches、Random DAG、Sequential Chainの5種類を用いる。
+
+表\ref{tab:benchmark-launch-config}に、各ベンチマークの入力規模と計測対象カーネルの起動構成を示す。
+「grid」はblock数、「block」はblock当たりのthread数を表す。複数のカーネル構成を持つ入力では、
+主要な画像・畳み込みカーネルと、それ以外のカーネルを分けて記した。合成STGの各タスクは
+16,384要素を処理し、grid 64、block 256で起動する。
+\begin{table}[t]
+  \centering
+  \caption{ベンチマークの入力規模とカーネル起動構成}
+  \label{tab:benchmark-launch-config}
+  \small
+  \begin{tabular}{p{.17\textwidth}p{.29\textwidth}p{.45\textwidth}}
+    \toprule
+    ベンチマーク & 入力規模・主要パラメータ & grid・block構成 \\
+    \midrule
+    Vector Square & 160,000,000要素 & grid 64、block 32 \\
+    Black--Scholes & 10,000,000要素 & grid 64、block 1,024 \\
+    Machine Learning & 1,600,000行、200特徴量、10クラス & grid 64、block 32 \\
+    HITS & 25,000,000頂点、次数3 & 主カーネルはgrid 64、block 32。リセットカーネルはgrid 1、block 1 \\
+    Image Processing & 6,400$\times$6,400画素 & blur/Sobelはgrid $(8,8)$、block $(16,16)$。その他はgrid 64、block 32 \\
+    Deep Learning & 12,000$\times$12,000入力、入力channel 1、隠れchannel 8・16 & 畳み込みはgrid $(8,8)$、block $(8,8)$。poolingはgrid/blockともに$(4,4,4)$。その他はgrid 64、block 32 \\
+    合成STG & 16,384要素/タスク & grid 64、block 256 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+Image Processingのblurはkernelに応じて9または25個のfloatを、Deep Learningの畳み込みは
+72または1,152個のfloatをdynamic shared memoryとして使用する。HITSの頂点数は
+\texttt{STG\_HITS\_ROWS}で変更可能だが、既定値は表の値である。入力初期化などの準備処理は
+GPU計測区間の外で行い、比較対象カーネルのgrid/block構成は全方式で共通とした。
+
+詳細分析に用いる2入力の構造指標を表\ref{tab:graph-metrics}に示す。
+\begin{table}[t]
+  \centering
+  \caption{詳細分析対象のDAG構造指標}
+  \label{tab:graph-metrics}
+  \begin{tabular}{lrrrrrrrr}
+    \toprule
+    入力 & $|V|$ & $|E|$ & 根 & 葉 & level & 最大幅 & $W$ & $CP$ \\
+    \midrule
+    Image Processing & 11 & 11 & 3 & 1 & 6 & 3 & 254 & 202 \\
+    Deep Learning & 8 & 7 & 2 & 1 & 5 & 2 & 786 & 698 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+両者の$W/CP$はそれぞれ1.257と1.126であり、Image Processingの方が構造上の並列余地が
+大きい。ただし、この比だけではカーネル別SMスケーリングや合流待ちを表現できない。
+
+\subsection{測定と正確性}
+各条件を33回実行し、先頭3回をウォームアップとして除外する。残る$n_r=30$回について、
+標本平均$\bar C$、標本標準偏差$s$、および平均の95\%信頼区間
+\begin{equation}
+\bar C\ \pm\ t_{0.975,29}\frac{s}{\sqrt{30}},
+\qquad t_{0.975,29}=2.04523
+\end{equation}
+を求める。この区間は固定した実験環境における反復間変動を要約するものであり、異なるGPU、入力、
+または実装に対する外的妥当性を保証しない。主指標$C_{\mathrm{GPU}}$は、対象タスクの最初の
+CUDAカーネル開始から最後の終了までを
+CUDA Eventで測定する。CPU側の投入・待機・同期・資源解放を含む時間は別指標として扱う。
+出力検証に失敗した条件は性能比較から除外する。HITSについては、2本の出力ベクトルの正規化和、
+全要素の有限性・非負性、全要素間の最大絶対差、および代表要素を測定区間外で検査する。
+
+図\ref{fig:measurement-boundary}の通り、\texttt{gpu\_kernel\_ms}と
+\texttt{gpu\_submit\_wait\_ms}は異なる区間を測る。前者はGPU上の対象処理、後者はCPU側の投入、
+待機、GC解放、同期を含む。本論文の方式間性能比較では前者を主指標とし、後者を
+ランタイムオーバーヘッド分析にのみ用いる。
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=.9\linewidth]{measurement_interval_comparison.png}
+  \caption[測定区間]{GPU makespanとホスト側submit/wait時間の測定境界。}
+  \label{fig:measurement-boundary}
+\end{figure}
+
+\subsection{HITSの競合修正と全要素検証}
+HITSでは、各反復の2本のSpMVが、直前反復で正規化されたauthorityベクトルとhubベクトルを
+それぞれ読み取る。一方、同じ反復のdivideはこれらの配列を次反復用の値で上書きする。
+当初のSTGは各divideを同一分岐のsumにのみ依存させていたため、反対分岐のSpMVが旧ベクトルを
+読み終える前にdivideが上書きするread--write競合が低頻度で発生し得た。そこで、
+divide(authority)にspmv(hub)、divide(hub)にspmv(authority)からの交差依存を各反復で追加した。
+これは計算内容を変更するものではなく、同じ配列に対する読み取り完了後に書き込みを許可する
+反依存の明示である。
+
+修正後は、代表要素だけでなく全$n=25{,}000{,}000$要素をGPU上で走査する検証カーネルを
+測定区間外に追加した。authorityとhubを$a_i,h_i$として、非有限値または負値の個数
+\begin{equation}
+N_{\mathrm{bad}}=\sum_{i=0}^{n-1}
+  \mathbf{1}[\neg\operatorname{finite}(a_i)\lor a_i<0\lor
+             \neg\operatorname{finite}(h_i)\lor h_i<0]
+\end{equation}
+および全要素間の最大絶対差
+\begin{equation}
+\Delta_{\max}=\max_i|a_i-h_i|
+\end{equation}
+を計算する。合格条件は$N_{\mathrm{bad}}=0$、$\Delta_{\max}\le10^{-10}$、
+両ベクトルの要素和が$1\pm2\times10^{-3}$であることとした。さらに6代表要素の値も個別に検査し、
+失敗時には検査名、実値、期待値、および許容値をログへ出力する。
+
+表\ref{tab:hits-validation}に、競合修正後の再検証結果を示す。各方式を33回実行し、全132実行で
+検証に合格した。代表的なProposed実行では$N_{\mathrm{bad}}=0$、
+$\Delta_{\max}=1.21\times10^{-13}$、authorityとhubの要素和はそれぞれ
+$0.9999958$と$0.9999915$であった。検証カーネルはGPU実行時間の測定終了後に起動するため、
+表\ref{tab:application-results}のmakespanには含まれない。
+
+\begin{table}[t]
+  \centering
+  \caption{HITSの全要素検証結果（各方式33回）}
+  \label{tab:hits-validation}
+  \begin{tabular}{lrrr}
+    \toprule
+    方式 & PASS & FAIL & 正規化和の最大絶対誤差 \\
+    \midrule
+    Sequential & 33 & 0 & $8.52\times10^{-6}$ \\
+    Existing & 33 & 0 & $8.70\times10^{-6}$ \\
+    Existing+GC & 33 & 0 & $8.52\times10^{-6}$ \\
+    Proposed & 33 & 0 & $8.64\times10^{-6}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+最終出力の内部整合性だけでは、2本のベクトルが同じ誤った値へ収束した場合を排除できない。
+そこで追加検証として、$n=8{,}192$の決定的入力に対し、GPUカーネルとは別に倍精度のCPU参照実装を
+用意した。各反復のdivide完了直後にauthorityとhubを退避し、5反復、計10本の中間ベクトルを
+CPU結果と全要素比較した。合格条件は各ベクトルについて、非有限値・負値が0、正規化和が
+$1\pm2\times10^{-3}$、最大絶対誤差が$2\times10^{-7}$以下、最大相対誤差が
+$5\times10^{-4}$以下である。退避とCPU照合は正確性実験でのみ有効化し、性能測定には含めない。
+
+さらに、低頻度のスケジューリング競合を検出するため、$n=25{,}000{,}000$の本番入力を各方式
+100回ずつ実行した。表\ref{tab:hits-additional-validation}の通り、CPU参照との最大誤差は全方式で
+許容値を十分下回り、全10中間ベクトルが合格した。またストレス試験は400/400回合格し、
+競合修正後には再現しなかった。これは浮動小数点値のビット単位一致を主張するものではなく、
+異なる実行順序による丸め差を含めてもCPU参照と設定した数値許容値内で一致したことを示す。
+
+\begin{table}[t]
+  \centering
+  \caption{HITSのCPU参照照合と本番サイズ・ストレス試験}
+  \label{tab:hits-additional-validation}
+  \begin{tabular}{lrrrr}
+    \toprule
+    方式 & 最大絶対誤差 & 最大相対誤差 & PASS & FAIL \\
+    \midrule
+    Sequential & $3.61\times10^{-11}$ & $2.86\times10^{-7}$ & 100 & 0 \\
+    Existing & $3.24\times10^{-11}$ & $2.64\times10^{-7}$ & 100 & 0 \\
+    Existing+GC & $3.06\times10^{-11}$ & $2.50\times10^{-7}$ & 100 & 0 \\
+    Proposed & $5.16\times10^{-11}$ & $3.98\times10^{-7}$ & 100 & 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+実験は\path{experiments/hits_validation/run_hits_validation.sh}で再実行できる。
+各反復・各ベクトルの誤差、各試行の検証結果、および集計値は
+\path{results/hits_validation/}以下のCSVとログへ保存する。解析スクリプトは1件でもFAIL、
+欠損試行、または非有限・負値を検出すると非0で終了する。
+
+方式$m$の平均GPU実行時間を$\bar C_m$、比較基準$b$をその入力で正確性を満たす最短の非提案方式とし、
+速度向上率と時間削減率を
+\begin{equation}
+S_{P/b}=\frac{\bar C_b}{\bar C_P},\qquad
+R_{P/b}=100\left(1-\frac{\bar C_P}{\bar C_b}\right)
+\end{equation}
+で報告する。$R_{P/b}>0$なら提案手法が短く、$R_{P/b}<0$なら比較基準より遅い。
+
+\section{実験結果}
+\subsection{合成STG}
+合成STGの平均GPU実行時間を表\ref{tab:synthetic-results}に示す。提案手法は5入力すべてで標本平均が最小となった。
+各値はウォームアップ除外後30回の平均である。
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{合成STGの平均GPU makespan [ms]}
+  \label{tab:synthetic-results}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    方式 & Fully & Mixed & Multi-branch & Random & Sequential \\
+    \midrule
+    Sequential & 392.290 & 392.332 & 392.266 & 761.234 & 392.302 \\
+    Existing & 394.121 & 394.274 & 394.242 & 763.326 & 394.061 \\
+    Existing+GC & 528.625 & 528.848 & 461.023 & 1061.254 & 394.439 \\
+    Proposed & \textbf{147.549} & \textbf{251.299} & \textbf{137.475} &
+      \textbf{294.043} & \textbf{367.332} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+各入力で標本平均が最小の非提案方式に対する削減率は、Fully Parallel 62.4\%、Mixed 35.9\%、
+Multiple Long Branches 65.0\%、Random DAG 61.4\%、Sequential Chain 6.4\%である。
+並列幅がある4入力では大きな改善が得られた一方、ほぼ逐次的なSequential Chainでは改善が小さい。
+これはH1およびH4と整合するが、合成カーネルに依存した結果であり一般GPUワークロードへの証明ではない。
+
+方式間の比較を図~\ref{fig:synthetic-results}に示す。
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=.93\linewidth]{synthetic_method_comparison.png}
+  \caption[合成STGの実行時間]{合成STGにおける4方式の実行時間比較}
+  \label{fig:synthetic-results}
+\end{figure}
+
+\subsection{実アプリケーション}
+実アプリケーションの結果を表\ref{tab:application-results}に示す。括弧内は平均の95\%信頼区間である。
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \caption{実アプリケーション由来STGのGPU makespan：平均（95\% CI）[ms]}
+  \label{tab:application-results}
+  \begin{tabular}{lrrrr}
+    \toprule
+    入力 & Sequential & Existing & Existing+GC & Proposed \\
+    \midrule
+    Vector Square & 100.633 (.012) & \textbf{68.665} (.020) & 68.691 (.022) & 68.700 (.018) \\
+    Black--Scholes & 2.771 (.002) & \textbf{1.835} (.017) & 2.394 (.040) & 2.177 (.046) \\
+    Machine Learning & \textbf{460.502} (.715) & 461.367 (.895) & 475.773 (.745) & 460.649 (.875) \\
+    HITS & 317.395 (.024) & 288.796 (2.765) & 286.475 (1.441) & \textbf{163.716} (2.377) \\
+    Image Processing & 77.883 (.016) & 71.109 (1.195) & 72.579 (1.385) & \textbf{64.317} (.660) \\
+    Deep Learning & 233.174 (.092) & \textbf{128.584} (8.844) & 133.792 (11.023) & 131.243 (9.958) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+正確性を満たし、かつ標本平均が最小の非提案方式に対し、Image Processingは9.55\%、
+HITSは42.85\%短縮した。Vector Squareは0.05\%、Machine Learningは0.03\%、
+Deep Learningは2.07\%、Black--Scholesは18.6\%遅かった。この結果は、合成STGで得た改善を実アプリケーションへ
+一律に一般化できないことを定量的に示す。
+
+\subsubsection{HITSの追加正確性結果}
+表\ref{tab:hits-additional-validation}のCPU参照照合では、4方式すべてについて5反復、
+各反復2本、計40本の中間ベクトルが合格した。全方式・全反復を通じた最大絶対誤差は
+Proposedの$5.16\times10^{-11}$、最大相対誤差は$3.98\times10^{-7}$であり、合格上限の
+$2\times10^{-7}$および$5\times10^{-4}$よりそれぞれ約3,900倍、約1,300倍小さい。
+したがって、最終ベクトルの正規化和だけでなく、反復途中の値もCPU参照計算と許容値内で一致した。
+
+本番サイズ・ストレス試験ではSequential、Existing、Existing+GC、Proposedを各100回実行し、
+全400回で全要素の有限性・非負性、正規化和、authority--hub間最大絶対差、および代表要素の
+検査に合格した。観測された検証誤差の最大値は$8.70\times10^{-6}$で、正規化和の許容値
+$2\times10^{-3}$を下回った。性能評価用の各33回についても表\ref{tab:hits-validation}の通り
+132/132回が合格している。このため、表\ref{tab:application-results}のHITS性能値は、競合修正後に
+正確性検査を通過した試行だけから算出されている。
+
+Existingを基準とした各方式の高速化倍率を図~\ref{fig:application-results}に示す。
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=.93\linewidth]{real_application_four_methods.png}
+  \caption[実アプリケーションの高速化倍率]{実アプリケーション由来STGの高速化倍率。
+  各入力でExistingの平均GPU実行時間を各方式の平均GPU実行時間で割った。破線は1倍を示す。}
+  \label{fig:application-results}
+\end{figure}
+
+\subsection{HEFT・PEFT・CPOPのGPU適応版との比較}
+交互実行ブロックで測定したGPU実行時間を表\ref{tab:scheduler-comparison}に、
+HEFT-GPUを基準とした高速化倍率を図\ref{fig:scheduler-comparison}に示す。
+全792試行は出力検証に合格した。太字は各入力で標本平均が最小の方式を示すが、
+平均値の順位だけから統計的な差は判断しない。
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \caption{GPU適応スケジューラのmakespan：平均（95\% CI）[ms]}
+  \label{tab:scheduler-comparison}
+  \begin{tabular}{lrrrr}
+    \toprule
+    入力 & HEFT-GPU & PEFT-GPU & CPOP-GPU & Proposed \\
+    \midrule
+    Vector Square & 68.182 (.021) & 68.185 (.019) & \textbf{67.706} (.019) & 68.699 (.023) \\
+    Black--Scholes & 2.132 (.057) & \textbf{2.110} (.060) & 2.134 (.058) & 2.228 (.039) \\
+    Machine Learning & 469.166 (.715) & 468.288 (1.038) & 461.351 (.870) & \textbf{460.593} (.745) \\
+    HITS & 164.117 (1.998) & 164.507 (2.343) & 165.354 (2.657) & \textbf{163.036} (1.537) \\
+    Image Processing & 63.247 (1.334) & 63.216 (1.130) & 67.570 (.591) & \textbf{62.893} (.581) \\
+    Deep Learning & 127.513 (7.277) & \textbf{120.738} (.193) & 127.223 (7.306) & 128.580 (8.797) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=.98\linewidth]{scheduler_algorithm_comparison.png}
+  \caption[GPU適応スケジューラの高速化倍率]{各入力でHEFT-GPUの平均GPU実行時間を
+  各方式の平均GPU実行時間で割った高速化倍率。破線は1倍を示す。}
+  \label{fig:scheduler-comparison}
+\end{figure}
+
+対応あり差に対する18比較のHolm補正後、ProposedはMachine LearningでHEFT-GPUより1.83\%
+（補正$p=4.01\times10^{-16}$）、PEFT-GPUより1.64\%（$p=1.27\times10^{-12}$）短く、
+Image ProcessingでCPOP-GPUより6.92\%短かった（$p=2.29\times10^{-11}$）。一方、
+Vector SquareではHEFT-GPU、PEFT-GPU、CPOP-GPUよりそれぞれ0.76\%、0.75\%、1.47\%長く、
+3差すべてが有意であった。Black--ScholesではPEFT-GPUより5.62\%長かった
+（補正$p=0.042$）。それ以外の比較では、補正後$\alpha=0.05$で差を確認できなかった。
+よって、強い公表アルゴリズム適応版に対する入力非依存の優越性は支持されない。
+
+構成探索時間の平均範囲は、HEFT-GPU 1.83--18.38 ms、PEFT-GPU 2.98--35.82 ms、
+CPOP-GPU 2.35--23.96 msに対し、Proposedは0.36--2.87 msであった。提案法は配置を固定してから
+SM配分を選ぶため探索が短い一方、Vector SquareやBlack--Scholesのように、SM配分を考慮して配置を
+作り直す適応方式が有利となる入力を見逃し得る。この低探索コストと配置品質のトレードオフが、
+本手法の二段階分解の主要な性質である。
+
+\subsection{CPR-GPUとの追加比較}
+表\ref{tab:cpr-comparison}に、この追加実験で同じブロック内に実行した3方式の測定結果を示す。
+ウォームアップを含む全594試行が出力検証に合格した。
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \caption{CPR-GPUを含む追加比較。GPU実行時間は30試行の平均$\pm$95\%信頼区間の半幅、
+  構成探索時間は33試行の平均。単位はms。}
+  \label{tab:cpr-comparison}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    & \multicolumn{3}{c}{GPU実行時間} & \multicolumn{3}{c}{構成探索時間} \\
+    \cmidrule(lr){2-4} \cmidrule(lr){5-7}
+    入力 & HEFT-GPU & CPR-GPU & Proposed & HEFT-GPU & CPR-GPU & Proposed \\
+    \midrule
+    Vector Square    & $68.185\pm0.017$ & $68.699\pm0.018$ & $68.719\pm0.018$ & 1.869 & 0.122 & 0.375 \\
+    Black--Scholes   & $2.181\pm0.063$  & $2.190\pm0.039$  & $2.217\pm0.057$  & 4.535 & 0.174 & 0.817 \\
+    Machine Learning & $467.460\pm2.958$ & $461.139\pm0.753$ & $461.571\pm0.788$ & 4.950 & 0.391 & 0.983 \\
+    HITS             & $163.663\pm2.005$ & $163.002\pm1.479$ & $162.111\pm1.515$ & 18.287 & 1.482 & 2.659 \\
+    Image Processing & $63.500\pm1.108$ & $66.199\pm0.883$ & $63.173\pm0.929$ & 5.387 & 0.381 & 1.014 \\
+    Deep Learning    & $132.591\pm9.765$ & $127.200\pm7.379$ & $126.010\pm7.355$ & 3.887 & 0.276 & 0.795 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Holm補正後、ProposedはImage ProcessingでCPR-GPUより4.57\%短かった
+（対応あり平均差$-3.027$ ms、補正前95\%信頼区間$[-4.263,-1.791]$ ms、補正$p=0.000398$）。
+ProposedとCPR-GPUの残る5入力では、有意差を確認できなかった。
+HEFT-GPUとの比較では、CPR-GPUがMachine Learningで1.35\%短く
+（補正$p=0.00326$）、Vector SquareとImage ProcessingではHEFT-GPUが短かった
+（補正$p=8.27\times10^{-26}$および$p=0.0142$）。
+ProposedはHEFT-GPUよりMachine Learningで短く、Vector Squareで長かった
+（補正$p=0.00646$および$p=2.60\times10^{-28}$）。以上の6件が補正後に有意であった。
+各入力から同じ番号の測定ブロックを1組ずつ除いて再検定する感度分析でも、
+30通りすべてでこれら6件の有意性が維持された。
+
+HEFT-GPUは入力ごとに1,093のSM配分を評価し、CPR-GPUの候補評価回数は22--70回だった。
+構成探索時間の平均はCPR-GPUで0.122--1.482 ms、HEFT-GPUで1.869--18.287 ms、
+Proposedで0.375--2.659 msだった。各入力で比をとると、CPR-GPUの探索時間はHEFT-GPUの
+約$1/12$--$1/26$であった。GPU実行時間と構成探索時間の差は、各実装の探索規則、
+探索量、選択された配置およびSM配分を含む手法全体の比較として解釈する。
+
+\subsection{類似手法に対する優位性と適用条件}
+\label{sec:relative-advantage}
+表\ref{tab:relative-advantage}は、同じ測定ブロック内で比較したGPU makespanの差を入力別に
+まとめたものである。HEFT・PEFT・CPOPは表\ref{tab:scheduler-comparison}、
+CPRは表\ref{tab:cpr-comparison}の実験に基づく。
+
+\begin{table}[tb]
+  \centering
+  \small
+  \caption{実アプリケーション6入力での提案法のGPU makespan改善率 [\%]。
+  正値は提案法が短いことを表す。太字は各実験のHolm補正後に有意な差（$\alpha=0.05$）を示す。}
+  \label{tab:relative-advantage}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    入力 & $W/CP$ & HEFT-GPU & PEFT-GPU & CPOP-GPU & CPR-GPU \\
+    \midrule
+    Vector Square    & 1.884 & \textbf{$-0.76$} & \textbf{$-0.75$} & \textbf{$-1.47$} & $-0.03$ \\
+    Black--Scholes   & 9.642 & $-4.52$ & \textbf{$-5.62$} & $-4.42$ & $-1.24$ \\
+    Machine Learning & 1.605 & \textbf{$+1.83$} & \textbf{$+1.64$} & $+0.16$ & $-0.09$ \\
+    HITS             & 1.994 & $+0.66$ & $+0.89$ & $+1.40$ & $+0.55$ \\
+    Image Processing & 1.257 & $+0.56$ & $+0.51$ & \textbf{$+6.92$} & \textbf{$+4.57$} \\
+    Deep Learning    & 1.126 & $-0.84$ & $-6.49$ & $-1.07$ & $+0.94$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+GPU makespanの優位性は比較相手に依存した。Image ProcessingではCPOPとCPRに対して、
+Machine LearningではHEFTとPEFTに対して有意な短縮を確認した。Machine Learningでの
+HEFTに対する短縮はCPRを含む追加実験でも確認された。HITSとDeep Learningでは
+いずれの比較相手との間にも有意差を確認できなかった。
+
+$W/CP$は入力STGに記録された基準処理時間から算出した。最大の並列余地を持つBlack--Scholesは
+PEFTより有意に遅く、Image Processingより$W/CP$が大きいVector SquareもHEFT・PEFT・CPOP
+より有意に遅かった。したがって、$W/CP$が大きいことだけでは提案法の優位性を予測できない。
+Image Processingでは独立分岐の配置とSM配分の両方を変える余地があり、アブレーションでも
+Stream配置とSM配分それぞれの寄与が観測された。ただし、これらはFullから各要素を外した際の差であり、
+CPOPやCPRに対する差の要因を特定するには、依存関係やSM感度を制御した比較が必要である。
+
+\paragraph{構成を反復利用する場合}
+構成探索時間の平均を$S$、GPU makespanの平均を$G$とし、同じ構成を$N$回利用する場合の
+合計を$S+NG$で見積もる。提案法の探索が短く、GPU実行が長い場合、提案法の合計が短くなる条件は
+\begin{equation}
+ N < \frac{S_{\mathrm{baseline}}-S_{\mathrm{proposed}}}
+ {G_{\mathrm{proposed}}-G_{\mathrm{baseline}}}
+\end{equation}
+である。表\ref{tab:scheduler-comparison}と同じ実験の平均値を代入すると、
+Vector SquareのHEFTとの比較では境界が2.85回、Black--ScholesのPEFTとの比較では41.37回となる。
+したがって、この見積もりではそれぞれ2回以下、41回以下で提案法の合計が短く、
+それを超える反復では比較手法の合計が短い。この境界は構成探索とGPU実行の平均値の和から
+算出したものであり、初期化やホスト側の実行費用を含むエンドツーエンド時間は測定していない。
+
+\subsection{DAG構造とStream数感度}
+Image Processingは複数の独立分岐を持ち、Stream分散の余地がある。Deep Learningは長い2分岐の
+遅い側を合流タスクが待つため、分岐間の不均衡がmakespanへ直接現れる。図\ref{fig:dag-comparison}に
+両DAGを示す。
+
+\begin{figure}[tb]
+  \centering
+  \begin{minipage}[t]{.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{image_processing_dag.png}\\
+    \small (a) Image Processing: $W/CP=1.257$
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{deep_learning_dag.png}\\
+    \small (b) Deep Learning: $W/CP=1.126$
+  \end{minipage}
+  \caption[評価対象DAG]{詳細分析対象のDAG構造。ノードの処理量と合流位置が並列実行可能区間を決める。}
+  \label{fig:dag-comparison}
+\end{figure}
+
+固定Stream数を1--5へ変えた結果を図\ref{fig:stream-sensitivity}に示す。Image Processingは
+78.232 msから4 Streamの63.451 msへ18.9\%短縮し、Deep Learningは234.645 msから
+127.522 msへ45.7\%短縮した。一方、5 Streamではそれぞれ71.972 ms、135.390 msへ悪化した。
+したがって「Stream数を増やせば単調に短くなる」という仮説は棄却される。Stream追加で得られる
+並列性より、1 Stream当たりSM数の減少、分岐負荷の不均衡、Context管理コストが大きくなる点が
+原因候補である。
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=.88\linewidth]{image_deep_stream_sensitivity.png}
+  \caption[ストリーム数の影響]{固定ストリーム数に対するGPU makespan感度。両入力とも4ストリームで標本平均が最小となり、
+  5ストリームでは増加した。}
+  \label{fig:stream-sensitivity}
+\end{figure}
+
+\subsection{SMスケーリング特性と時間モデル}
+図\ref{fig:sm-scaling}は64 SM時を1としたベンチマーク全体のslowdownである。Black--Scholesは
+8 SMで約7.45倍、Image Processingは約2.09倍となる一方、Vector SquareとHITSは8--64 SMで
+ほとんど変化しない。したがって、SMを追加したときの限界効果は入力ごとに大きく異なる。
+均等配分はこの異質性を無視し、重要度だけに基づく配分も「追加SMが実際に時間を短縮するか」を
+表現できない。Stage 4がカーネル別$\widehat p_i(x)$を必要とする根拠はこの差にある。
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=.94\linewidth]{kesco_benchmark_sm_slowdown.png}
+  \caption[SM数と実行時間の関係]{KESCO由来入力のSMスケーリング。縦軸は64 SM時に対する実行時間比。}
+  \label{fig:sm-scaling}
+\end{figure}
+
+図\ref{fig:model-fit}は、Stage 4で使う改訂カーネルモデルと同じ測定系列を比較したものである。
+両者の一致は補間実装の整合性を示すが、独立データに対する予測精度の証明ではない。
+また、単独カーネル測定の一致は、複数Stream同時実行時の帯域・キャッシュ競合まで予測できることを
+意味しない。この区別が、Image Processingの予測48.87 msに対し実測が約64.32 msとなる差を
+解釈する上で重要である。
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=.98\linewidth]{stage4_revised_prediction_vs_measured.png}
+  \caption[SM時間モデルと測定値]{カーネル別SM時間モデルと測定系列の一致。モデル構築に用いた系列上の整合性であり、
+  同時実行makespanに対する外部検証ではない。}
+  \label{fig:model-fit}
+\end{figure}
+
+\subsection{予測構成と実測の対応}
+Stage 4が選んだ代表的構成は、Image Processingが4 Stream・$[10,64,24,16]$ SM、
+Deep Learningが2 Stream・$[34,80]$ SM、Black--Scholesが4 Stream・$[34,32,24,24]$ SMである。
+予測makespanはそれぞれ48.869、119.063、1.578 msであるのに対し、実測平均は64.317、
+131.243、2.177 msであった。予測誤差を
+\begin{equation}
+\varepsilon=100\frac{C_{\mathrm{measured}}-\widehat C}{C_{\mathrm{measured}}}
+\end{equation}
+と定義すると、それぞれ24.0\%、9.3\%、27.5\%の過小予測である。候補間の順位付けには
+利用できても、$\widehat C$を実測時間そのものとして報告してはならない。
+
+\subsection{アブレーション}
+Full、No importance、No SM allocation、No Stream placementを同じ入力と測定境界で比較した。
+図\ref{fig:ablation-absolute}に絶対時間、図\ref{fig:ablation-relative}にFull比の変化率を示す。
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=.94\linewidth]{application_ablation_execution_time.png}
+  \caption[アブレーション結果]{実アプリケーション由来STGに対するアブレーション：GPU makespan。}
+  \label{fig:ablation-absolute}
+\end{figure}
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=.94\linewidth]{application_ablation_relative_change.png}
+  \caption[アブレーションの相対変化]{Fullに対する各除去構成の相対変化。正値はFullより遅いことを表す。}
+  \label{fig:ablation-relative}
+\end{figure}
+
+No Stream placementはBlack--Scholesで34.2\%、Deep Learningで71.7\%、HITSで89.7\%、
+Image Processingで21.3\%、Vector Squareで46.6\%悪化した。Machine Learningだけは0.19\%であり、
+Stream配置の寄与がほぼない。したがって、5入力の観測結果はH1と整合するが、全入力では成立しない。
+
+No importanceはImage Processingを3.48\%、Black--Scholesを2.88\%悪化させる一方、
+Deep LearningではFullより1.90\%短い。No SM allocationはImage Processingを2.83\%、
+Machine Learningを2.00\%悪化させる一方、Deep LearningではFullより7.60\%短い。
+したがってH2とH3に整合する結果は一部入力に限られ、ボトムレベルと非均等SM配分の追加効果は一様でない。
+提案手法の主要効果を「重要タスクへSMを集中したため」と単独要因で説明することはできない。
+
+\subsection{SM使用率とmakespan}
+図\ref{fig:sm-active-measurement-window}に、カーネルの投入からGPU上での実行までの流れとSM使用率の集計区間を示す。
+CPUがCUDA Streamへカーネルを投入すると、GPUは先行処理の完了や実行資源の空きを待ってblockをSMへ割り当てる。
+SM上のwarpは、データの読出し、演算、結果の書込みなどの命令を実行する。
+Nsight Systemsの\texttt{SMs Active}は、SM上に実行途中のwarpが1つ以上存在したサイクルの割合を示す。
+warpがメモリ応答を待つサイクルも、そのwarpがSM上に残っていれば含まれる。
+本実験では、最初の対象カーネルのGPU上での開始から最後の対象カーネルの終了までに得られた
+\texttt{SMs Active}のサンプルを算術平均する。
+最初のカーネル開始前のCPUからの投入やキュー待ちはこの区間の外にあり、
+対象カーネル間にSMが空く時間は集計に含まれる。
+同じ区間の長さがGPU makespanである。
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=.96\linewidth]{sm_active_measurement_window.png}
+  \caption[実行の流れとSM使用率の集計区間]{CPUからのカーネル投入、SM上でのwarp実行、SM使用率の集計区間（模式図）。}
+  \label{fig:sm-active-measurement-window}
+\end{figure}
+
+図\ref{fig:sm-util-app}と図\ref{fig:sm-util-syn}に平均\texttt{SMs Active [\%]}を示す。
+Image ProcessingではExistingの使用率65.37\%がProposedの44.15\%より高いにもかかわらず、
+Proposedのmakespanが短い。Vector SquareでもExisting 75.45\%、Proposed 61.56\%であり、
+少なくとも本評価入力では、使用率最大の方式と実行時間の標本平均が最小の方式は一致しない場合がある。
+Sequential Chainでは全方式が55.7--55.9\%と
+ほぼ等しい一方、ProposedはSequentialより6.4\%短い。以上の観測はH5と整合し、時間平均の利用率だけでは
+重要経路の進行や合流待ちを説明できないことを示す。
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=.94\linewidth]{kesco_sm_active_comparison.png}
+  \caption[実アプリケーションのSM使用率]{実アプリケーション由来STGの平均SM使用率。}
+  \label{fig:sm-util-app}
+\end{figure}
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=.94\linewidth]{stg_sm_active_comparison.png}
+  \caption[合成STGのSM使用率]{合成STGの平均SM使用率。高使用率と短いmakespanは同値ではない。}
+  \label{fig:sm-util-syn}
+\end{figure}
+
+\subsection{スケジューリングオーバーヘッド}
+スケジューリング時間はBlack--Scholes 0.139 ms、Deep Learning 0.129 ms、HITS 0.210 ms、
+Image Processing 0.145 ms、Machine Learning 0.129 ms、Vector Square 0.120 msであった。
+GPU実行時間に対する比率は長時間入力で0.03--0.22\%だが、短いBlack--Scholesでは6.41\%となる。
+したがって、静的スケジュールを反復利用できる長時間STGでは償却しやすいが、短時間・単発実行では
+構成探索自体が性能上無視できない。
+
+\section{考察}
+\subsection{結果を説明する三つの条件}
+入力による効果の違いを解釈するため、DAG構造、カーネル別のSM時間プロファイル、および
+合流待ちに着目する。以下の三条件は観測結果を説明するための観点であり、各条件や共有資源競合の
+寄与を独立に測定したものではない。
+\begin{enumerate}
+  \item \textbf{構造的並列性：}同時にreadyとなる独立タスクが存在し、$W/CP$と最大幅が1より十分大きい。
+  \item \textbf{SM感度：}$\widehat p_i(x)$が$x$に対して十分変化し、SMを移すことに実時間上の利益がある。
+  \item \textbf{経路整合性：}追加SMを与えるStreamが、実際にmakespanを支配する経路または合流待ちを短縮する。
+\end{enumerate}
+構造的並列性がなければStreamを増やしても同時実行できない。SM感度がなければSM再配分は
+処理時間を変えない。両者があっても、短縮したStreamが完了時刻を決める経路に影響しなければmakespanは変わらない。
+
+Image Processingは$W/CP=1.257$、根数3、最大幅3で分岐を分散でき、SM削減時のslowdownも大きいため、
+三条件が比較的そろう。Deep Learningは$W/CP=1.126$で並列余地が狭く、長い2分岐の合流待ちが支配する。
+Stream配置自体は大きく効くが、非均等SM配分を外した方が7.60\%短いことから、現在の二段階モデルが
+分岐間の実競合を正しく順位付けできていない可能性がある。
+
+Black--ScholesはSMスケーリングが強いにもかかわらずProposedがExistingより18.6\%遅い。
+したがって、SM感度が高い条件でも、提案手法が選んだ構成でGPU実行時間が短くなるとは限らない。
+Context間の同期・起動に伴う費用は差の要因として考えられるが、この比較では寄与量を分離していない。
+別途測ったCPU側のスケジューリング時間は0.139 msで、提案手法のGPU実行時間の6.41\%に相当する。
+この値は短時間・単発実行における構成作成費用の目安である。
+Vector SquareとHITSはSM数を減らしてもほぼ時間が変わらないため、SM配分探索の自由度が性能差へ
+結び付きにくい。
+
+\subsection{仮説に対する結論}
+H1（ストリーム配置）と整合する実行時間増加が、アブレーションにおいて6入力中5入力で観測された。
+H2（ボトムレベル優先）およびH3（非均等SM配分）は一部入力では改善方向の差を示したが、
+Deep Learningでは除去構成の方が短く、入力に依存しない効果は確認できなかった。H4（構造依存性）は、
+Sequential Chainと並列DAGの改善率差、およびストリーム数に対する非単調な変化と整合する。
+H5（利用率非同値性）については、Image Processing、Vector Square、およびSequential Chainで、
+平均SM使用率の順位と実行時間の順位が一致しない例を確認した。これらは記述的観測であり、
+入力母集団に対する統計的な一般化ではない。
+
+また、Stage 3はSM数を考慮せずに配置し、Stage 4では配置を固定する。この分離は探索を小さくする一方、
+最終SM配分に適した別の配置を見逃す可能性がある。GPU適応HEFT/PEFT/CPOPとの比較では、提案法の
+探索時間が全入力で短い一方、Vector Squareでは3方式すべてより有意に遅く、このトレードオフが
+実測でも現れた。今後は追加適応方式、配置とSM配分の同時最適解、小規模DAGに対する
+整数計画または全探索解との比較が必要である。
+
+\section{妥当性への脅威と限界}
+\begin{itemize}
+  \item SMプロファイルは対象GPU、固定入力、固定grid構成に依存する。
+  \item 64 SM以上を飽和とするモデルはすべてのGPU・カーネルへ一般化できない。
+  \item 同時実行時のキャッシュ、帯域、占有率競合を予測モデルが完全には表現しない。
+  \item 最大5 Streamという探索範囲は実装上の設定であり、一般的最適値ではない。
+  \item HEFT/PEFT/CPOP比較は本稿で定義した単一GPU適応版であり、通信を伴う原来の異種
+        分散プロセッサ環境における原法の性能を表さない。また、すべての公表方式を網羅していない。
+  \item CPR-GPUの追加比較は単一のH100 PCIeと6入力に限られる。Stream単位でSMを移す局所探索と
+        HEFTによる再配置を組み合わせたGPU適応版を評価しており、探索予算を揃えた比較や、
+        CPR原法の分散環境での性能評価には追加の実験を要する。
+  \item 対応あり$t$検定はブロック差の独立性と近似的正規性を仮定し、6入力以外への一般化を保証しない。
+\end{itemize}
+
+\chapter{おわりに}
+\label{chap:conclusion}
+\section{本研究の概要と成果}
+本研究の新規性は、ボトムレベルと挿入型EFTによるCUDAストリーム配置を、実測したカーネル別のSM数--実行時間モデルによる配分探索およびCUDA Green Contextによる実行に接続した点にある。
+本評価では、提案法はHEFT・PEFT・CPOPのGPU適応版より全6入力で構成探索が短く、入力および比較相手によってはGPU実行時間も短縮した。
+
+第2章で設定した三つの研究課題に対する回答は以下の通りである。
+\begin{enumerate}
+  \item ストリーム配置を外すと実アプリケーション6入力中5入力でGPU実行時間が増加した。
+        基本4方式の比較では、提案法の平均GPU実行時間が合成5入力すべてと実アプリケーション6入力中2入力で最短だった。
+  \item 非均等SM配分の効果は入力に依存した。配分を外すとImage ProcessingとMachine LearningではGPU実行時間が増加し、
+        Deep Learningでは短縮した。
+  \item 提案法はMachine LearningでHEFT・PEFT、Image ProcessingでCPOP・CPRのGPU適応版より有意に短いGPU実行時間を示した。
+        Vector SquareではHEFT・PEFT・CPOPより有意に長かった。CPR-GPUの構成探索は提案法より全6入力で短かった。
+\end{enumerate}
+構成探索とGPU実行の平均値から、同じ構成を反復利用する場合の時間の境界を見積もった
+（第\ref{sec:relative-advantage}節）。DAGの並列余地が大きい入力にも提案法が遅い例があり、
+GPU実行時間で優位になる一般条件の検証は今後の課題である。
+
+\section{今後の課題}
+類似手法に対してGPU makespanが短くなる条件を検証するには、同一のカーネル群と起動構成を用い、
+依存辺だけを変更して直列から分岐・合流までの並列性を段階的に変える対照実験が必要である。
+各DAGで提案法とHEFT・PEFT・CPOP・CPRのGPU適応版を同一ブロック内で交互に実行し、
+対応のあるGPU makespan差を比較する。さらに、DAGを固定してSM時間曲線の異なるカーネル群でも
+比較することで、DAGの並列性とカーネルのSM感度がそれぞれ優位性に与える影響を検証する。
+
+本研究の時間モデルはタスクの処理時間を割当SM数の関数として近似しており、メモリ資源を独立した
+制約・配分対象として扱っていない。このため、今後はカーネルごとのメモリアクセス量やアクセス特性を
+計測し、同時実行カーネル間のDRAM帯域競合およびL2キャッシュ競合を反映する時間モデルへ拡張する
+必要がある。SM数だけでなくメモリ帯域やキャッシュの影響も含めて候補構成を評価し、単独実行時の
+プロファイルから同時実行時の性能をどの程度予測できるかを検証する。
+
+さらに、タスクの入出力データ量とバッファの生存期間をDAGに対応付け、実行中に必要となるGPU
+メモリ容量を見積もることが課題である。中間データの保持・解放・再利用やホスト--デバイス間転送も
+考慮し、容量制約を満たす構成のみを候補とすることで、実行時間だけでなくメモリ不足や転送待ちを
+含む実運用上の実行可能性を評価できる。これらのメモリ特性とSM配分・Stream配置を同時に扱う
+モデルを構築し、メモリ帯域や容量の異なるGPUと、メモリ負荷の異なるアプリケーションで評価する
+ことを今後の課題とする。
+
+\begin{thebibliography}{99}
+\bibitem{graham-list}
+R.~L.~Graham,
+``Bounds on Multiprocessing Timing Anomalies,''
+\emph{SIAM Journal on Applied Mathematics}, 17(2), pp.~416--429, 1969.
+
+\bibitem{heft}
+H.~Topcuoglu, S.~Hariri, and M.-Y.~Wu,
+``Performance-Effective and Low-Complexity Task Scheduling for Heterogeneous Computing,''
+\emph{IEEE Transactions on Parallel and Distributed Systems}, 13(3), pp.~260--274, 2002.
+
+\bibitem{peft}
+H.~Arabnejad and J.~G.~Barbosa,
+``List Scheduling Algorithm for Heterogeneous Systems by an Optimistic Cost Table,''
+\emph{IEEE Transactions on Parallel and Distributed Systems}, 25(3), pp.~682--694, 2014.
+
+\bibitem{cpr}
+A.~R\u{a}dulescu, C.~Nicolescu, A.~J.~C.~van Gemund, and P.~P.~Jonker,
+“CPR: Mixed Task and Data Parallel Scheduling for Distributed Systems,”
+\emph{Proc. 15th International Parallel and Distributed Processing Symposium (IPDPS)}, 2001.
+\url{https://doi.org/10.1109/IPDPS.2001.924977}.
+
+\bibitem{linux-sched}
+Linux man-pages project, \texttt{sched(7)},
+\url{https://man7.org/linux/man-pages/man7/sched.7.html}.
+
+\bibitem{linux-eevdf}
+Linux kernel documentation, \emph{EEVDF Scheduler},
+\url{https://kernel.org/doc/html/latest/scheduler/sched-eevdf.html}.
+
+\bibitem{nginx-upstream}
+NGINX, \emph{Module ngx\_http\_upstream\_module},
+\url{https://nginx.org/en/docs/http/ngx_http_upstream_module.html}.
+
+\bibitem{gpu-maestro}
+J. J. K. Park, Y. Park, and S. Mahlke,
+\emph{Dynamic Resource Management for Efficient Utilization of Multitasking GPUs},
+Proc. ASPLOS, 2017, \url{https://doi.org/10.1145/3037697.3037707}.
+
+\bibitem{cuda-guide}
+NVIDIA,
+``Programming GPUs in CUDA,'' \emph{CUDA Programming Guide},
+\url{https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html},
+accessed November 7, 2026.
+
+\bibitem{cuda-best-practices-occupancy}
+NVIDIA, \emph{CUDA C++ Best Practices Guide}, Sec.\ 11.1, Occupancy,
+\url{https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#occupancy}.
+
+\bibitem{green-context}
+NVIDIA,
+``Green Contexts,'' \emph{CUDA Programming Guide},
+\url{https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/green-contexts.html},
+accessed December 3, 2026.
+
+\bibitem{cuda-12-4-announcement}
+NVIDIA, \emph{CUDA Toolkit 12.4 Enhances Support for NVIDIA Grace Hopper and Confidential Computing},
+March 6, 2024,
+\url{https://developer.nvidia.com/blog/cuda-toolkit-12-4-enhances-support-for-nvidia-grace-hopper-and-confidential-computing/}.
+
+\bibitem{cuda-13-1-announcement}
+NVIDIA, \emph{NVIDIA CUDA 13.1 Powers Next-Gen GPU Programming with NVIDIA CUDA Tile and Performance Gains},
+December 4, 2025,
+\url{https://developer.nvidia.com/blog/nvidia-cuda-13-1-powers-next-gen-gpu-programming-with-nvidia-cuda-tile-and-performance-gains/}.
+
+\bibitem{mps}
+NVIDIA,
+``When to Use MPS,'' \emph{Multi-Process Service Documentation},
+\url{https://docs.nvidia.com/deploy/mps/when-to-use-mps.html},
+accessed November 7, 2026.
+
+\bibitem{mps-architecture}
+NVIDIA,
+\textquotedblleft Architecture,\textquotedblright\ \emph{Multi-Process Service Documentation},
+\url{https://docs.nvidia.com/deploy/mps/latest/architecture.html},
+accessed December 5, 2026.
+
+\bibitem{mig}
+NVIDIA,
+``Introduction,'' \emph{NVIDIA Multi-Instance GPU User Guide},
+\url{https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/introduction.html},
+accessed November 7, 2026.
+
+\bibitem{taskflow}
+T.-W.~Huang, D.-L.~Lin, C.-X.~Lin, and Y.~Lin,
+``Taskflow: A Lightweight Parallel and Heterogeneous Task Graph Computing System,''
+\emph{IEEE Transactions on Parallel and Distributed Systems}, 33(6), pp.~1303--1320, 2022.
+
+\bibitem{kesco}
+Z.~Lin, Z.~Mo, X.~Huang, X.~Zhang, and Y.~Lu,
+``KeSCo: Compiler-based Kernel Scheduling for Multi-task GPU Applications,''
+\emph{IEEE International Conference on Computer Design}, 2023.
+\end{thebibliography}
+
+\end{document}

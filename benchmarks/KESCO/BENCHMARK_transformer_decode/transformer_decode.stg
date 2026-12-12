@@ -1,0 +1,564 @@
+562  # synthetic-weight 13B-class Transformer decode DAG
+# 40 decoder layers; one-token decode attends to the cached context.
+0 100 0  # layer_0_query_projection
+1 100 0  # layer_0_key_projection
+2 100 0  # layer_0_value_projection
+3 5 2 0 1  # layer_0_rope
+4 40 1 3  # layer_0_attention_scores
+5 5 2 4 2  # layer_0_softmax
+6 40 1 5  # layer_0_attention_context
+7 100 1 6  # layer_0_attention_output_projection
+8 5 1 7  # layer_0_attention_residual_rmsnorm
+9 270 1 8  # layer_0_mlp_gate_projection
+10 270 1 8  # layer_0_mlp_up_projection
+11 10 2 9 10  # layer_0_swiglu
+12 270 1 11  # layer_0_mlp_down_projection
+13 5 1 12  # layer_0_mlp_residual_rmsnorm
+14 100 1 13  # layer_1_query_projection
+15 100 1 13  # layer_1_key_projection
+16 100 1 13  # layer_1_value_projection
+17 5 2 14 15  # layer_1_rope
+18 40 1 17  # layer_1_attention_scores
+19 5 2 18 16  # layer_1_softmax
+20 40 1 19  # layer_1_attention_context
+21 100 1 20  # layer_1_attention_output_projection
+22 5 1 21  # layer_1_attention_residual_rmsnorm
+23 270 1 22  # layer_1_mlp_gate_projection
+24 270 1 22  # layer_1_mlp_up_projection
+25 10 2 23 24  # layer_1_swiglu
+26 270 1 25  # layer_1_mlp_down_projection
+27 5 2 26 13  # layer_1_mlp_residual_rmsnorm
+28 100 1 27  # layer_2_query_projection
+29 100 1 27  # layer_2_key_projection
+30 100 1 27  # layer_2_value_projection
+31 5 2 28 29  # layer_2_rope
+32 40 1 31  # layer_2_attention_scores
+33 5 2 32 30  # layer_2_softmax
+34 40 1 33  # layer_2_attention_context
+35 100 1 34  # layer_2_attention_output_projection
+36 5 1 35  # layer_2_attention_residual_rmsnorm
+37 270 1 36  # layer_2_mlp_gate_projection
+38 270 1 36  # layer_2_mlp_up_projection
+39 10 2 37 38  # layer_2_swiglu
+40 270 1 39  # layer_2_mlp_down_projection
+41 5 2 40 27  # layer_2_mlp_residual_rmsnorm
+42 100 1 41  # layer_3_query_projection
+43 100 1 41  # layer_3_key_projection
+44 100 1 41  # layer_3_value_projection
+45 5 2 42 43  # layer_3_rope
+46 40 1 45  # layer_3_attention_scores
+47 5 2 46 44  # layer_3_softmax
+48 40 1 47  # layer_3_attention_context
+49 100 1 48  # layer_3_attention_output_projection
+50 5 1 49  # layer_3_attention_residual_rmsnorm
+51 270 1 50  # layer_3_mlp_gate_projection
+52 270 1 50  # layer_3_mlp_up_projection
+53 10 2 51 52  # layer_3_swiglu
+54 270 1 53  # layer_3_mlp_down_projection
+55 5 2 54 41  # layer_3_mlp_residual_rmsnorm
+56 100 1 55  # layer_4_query_projection
+57 100 1 55  # layer_4_key_projection
+58 100 1 55  # layer_4_value_projection
+59 5 2 56 57  # layer_4_rope
+60 40 1 59  # layer_4_attention_scores
+61 5 2 60 58  # layer_4_softmax
+62 40 1 61  # layer_4_attention_context
+63 100 1 62  # layer_4_attention_output_projection
+64 5 1 63  # layer_4_attention_residual_rmsnorm
+65 270 1 64  # layer_4_mlp_gate_projection
+66 270 1 64  # layer_4_mlp_up_projection
+67 10 2 65 66  # layer_4_swiglu
+68 270 1 67  # layer_4_mlp_down_projection
+69 5 2 68 55  # layer_4_mlp_residual_rmsnorm
+70 100 1 69  # layer_5_query_projection
+71 100 1 69  # layer_5_key_projection
+72 100 1 69  # layer_5_value_projection
+73 5 2 70 71  # layer_5_rope
+74 40 1 73  # layer_5_attention_scores
+75 5 2 74 72  # layer_5_softmax
+76 40 1 75  # layer_5_attention_context
+77 100 1 76  # layer_5_attention_output_projection
+78 5 1 77  # layer_5_attention_residual_rmsnorm
+79 270 1 78  # layer_5_mlp_gate_projection
+80 270 1 78  # layer_5_mlp_up_projection
+81 10 2 79 80  # layer_5_swiglu
+82 270 1 81  # layer_5_mlp_down_projection
+83 5 2 82 69  # layer_5_mlp_residual_rmsnorm
+84 100 1 83  # layer_6_query_projection
+85 100 1 83  # layer_6_key_projection
+86 100 1 83  # layer_6_value_projection
+87 5 2 84 85  # layer_6_rope
+88 40 1 87  # layer_6_attention_scores
+89 5 2 88 86  # layer_6_softmax
+90 40 1 89  # layer_6_attention_context
+91 100 1 90  # layer_6_attention_output_projection
+92 5 1 91  # layer_6_attention_residual_rmsnorm
+93 270 1 92  # layer_6_mlp_gate_projection
+94 270 1 92  # layer_6_mlp_up_projection
+95 10 2 93 94  # layer_6_swiglu
+96 270 1 95  # layer_6_mlp_down_projection
+97 5 2 96 83  # layer_6_mlp_residual_rmsnorm
+98 100 1 97  # layer_7_query_projection
+99 100 1 97  # layer_7_key_projection
+100 100 1 97  # layer_7_value_projection
+101 5 2 98 99  # layer_7_rope
+102 40 1 101  # layer_7_attention_scores
+103 5 2 102 100  # layer_7_softmax
+104 40 1 103  # layer_7_attention_context
+105 100 1 104  # layer_7_attention_output_projection
+106 5 1 105  # layer_7_attention_residual_rmsnorm
+107 270 1 106  # layer_7_mlp_gate_projection
+108 270 1 106  # layer_7_mlp_up_projection
+109 10 2 107 108  # layer_7_swiglu
+110 270 1 109  # layer_7_mlp_down_projection
+111 5 2 110 97  # layer_7_mlp_residual_rmsnorm
+112 100 1 111  # layer_8_query_projection
+113 100 1 111  # layer_8_key_projection
+114 100 1 111  # layer_8_value_projection
+115 5 2 112 113  # layer_8_rope
+116 40 1 115  # layer_8_attention_scores
+117 5 2 116 114  # layer_8_softmax
+118 40 1 117  # layer_8_attention_context
+119 100 1 118  # layer_8_attention_output_projection
+120 5 1 119  # layer_8_attention_residual_rmsnorm
+121 270 1 120  # layer_8_mlp_gate_projection
+122 270 1 120  # layer_8_mlp_up_projection
+123 10 2 121 122  # layer_8_swiglu
+124 270 1 123  # layer_8_mlp_down_projection
+125 5 2 124 111  # layer_8_mlp_residual_rmsnorm
+126 100 1 125  # layer_9_query_projection
+127 100 1 125  # layer_9_key_projection
+128 100 1 125  # layer_9_value_projection
+129 5 2 126 127  # layer_9_rope
+130 40 1 129  # layer_9_attention_scores
+131 5 2 130 128  # layer_9_softmax
+132 40 1 131  # layer_9_attention_context
+133 100 1 132  # layer_9_attention_output_projection
+134 5 1 133  # layer_9_attention_residual_rmsnorm
+135 270 1 134  # layer_9_mlp_gate_projection
+136 270 1 134  # layer_9_mlp_up_projection
+137 10 2 135 136  # layer_9_swiglu
+138 270 1 137  # layer_9_mlp_down_projection
+139 5 2 138 125  # layer_9_mlp_residual_rmsnorm
+140 100 1 139  # layer_10_query_projection
+141 100 1 139  # layer_10_key_projection
+142 100 1 139  # layer_10_value_projection
+143 5 2 140 141  # layer_10_rope
+144 40 1 143  # layer_10_attention_scores
+145 5 2 144 142  # layer_10_softmax
+146 40 1 145  # layer_10_attention_context
+147 100 1 146  # layer_10_attention_output_projection
+148 5 1 147  # layer_10_attention_residual_rmsnorm
+149 270 1 148  # layer_10_mlp_gate_projection
+150 270 1 148  # layer_10_mlp_up_projection
+151 10 2 149 150  # layer_10_swiglu
+152 270 1 151  # layer_10_mlp_down_projection
+153 5 2 152 139  # layer_10_mlp_residual_rmsnorm
+154 100 1 153  # layer_11_query_projection
+155 100 1 153  # layer_11_key_projection
+156 100 1 153  # layer_11_value_projection
+157 5 2 154 155  # layer_11_rope
+158 40 1 157  # layer_11_attention_scores
+159 5 2 158 156  # layer_11_softmax
+160 40 1 159  # layer_11_attention_context
+161 100 1 160  # layer_11_attention_output_projection
+162 5 1 161  # layer_11_attention_residual_rmsnorm
+163 270 1 162  # layer_11_mlp_gate_projection
+164 270 1 162  # layer_11_mlp_up_projection
+165 10 2 163 164  # layer_11_swiglu
+166 270 1 165  # layer_11_mlp_down_projection
+167 5 2 166 153  # layer_11_mlp_residual_rmsnorm
+168 100 1 167  # layer_12_query_projection
+169 100 1 167  # layer_12_key_projection
+170 100 1 167  # layer_12_value_projection
+171 5 2 168 169  # layer_12_rope
+172 40 1 171  # layer_12_attention_scores
+173 5 2 172 170  # layer_12_softmax
+174 40 1 173  # layer_12_attention_context
+175 100 1 174  # layer_12_attention_output_projection
+176 5 1 175  # layer_12_attention_residual_rmsnorm
+177 270 1 176  # layer_12_mlp_gate_projection
+178 270 1 176  # layer_12_mlp_up_projection
+179 10 2 177 178  # layer_12_swiglu
+180 270 1 179  # layer_12_mlp_down_projection
+181 5 2 180 167  # layer_12_mlp_residual_rmsnorm
+182 100 1 181  # layer_13_query_projection
+183 100 1 181  # layer_13_key_projection
+184 100 1 181  # layer_13_value_projection
+185 5 2 182 183  # layer_13_rope
+186 40 1 185  # layer_13_attention_scores
+187 5 2 186 184  # layer_13_softmax
+188 40 1 187  # layer_13_attention_context
+189 100 1 188  # layer_13_attention_output_projection
+190 5 1 189  # layer_13_attention_residual_rmsnorm
+191 270 1 190  # layer_13_mlp_gate_projection
+192 270 1 190  # layer_13_mlp_up_projection
+193 10 2 191 192  # layer_13_swiglu
+194 270 1 193  # layer_13_mlp_down_projection
+195 5 2 194 181  # layer_13_mlp_residual_rmsnorm
+196 100 1 195  # layer_14_query_projection
+197 100 1 195  # layer_14_key_projection
+198 100 1 195  # layer_14_value_projection
+199 5 2 196 197  # layer_14_rope
+200 40 1 199  # layer_14_attention_scores
+201 5 2 200 198  # layer_14_softmax
+202 40 1 201  # layer_14_attention_context
+203 100 1 202  # layer_14_attention_output_projection
+204 5 1 203  # layer_14_attention_residual_rmsnorm
+205 270 1 204  # layer_14_mlp_gate_projection
+206 270 1 204  # layer_14_mlp_up_projection
+207 10 2 205 206  # layer_14_swiglu
+208 270 1 207  # layer_14_mlp_down_projection
+209 5 2 208 195  # layer_14_mlp_residual_rmsnorm
+210 100 1 209  # layer_15_query_projection
+211 100 1 209  # layer_15_key_projection
+212 100 1 209  # layer_15_value_projection
+213 5 2 210 211  # layer_15_rope
+214 40 1 213  # layer_15_attention_scores
+215 5 2 214 212  # layer_15_softmax
+216 40 1 215  # layer_15_attention_context
+217 100 1 216  # layer_15_attention_output_projection
+218 5 1 217  # layer_15_attention_residual_rmsnorm
+219 270 1 218  # layer_15_mlp_gate_projection
+220 270 1 218  # layer_15_mlp_up_projection
+221 10 2 219 220  # layer_15_swiglu
+222 270 1 221  # layer_15_mlp_down_projection
+223 5 2 222 209  # layer_15_mlp_residual_rmsnorm
+224 100 1 223  # layer_16_query_projection
+225 100 1 223  # layer_16_key_projection
+226 100 1 223  # layer_16_value_projection
+227 5 2 224 225  # layer_16_rope
+228 40 1 227  # layer_16_attention_scores
+229 5 2 228 226  # layer_16_softmax
+230 40 1 229  # layer_16_attention_context
+231 100 1 230  # layer_16_attention_output_projection
+232 5 1 231  # layer_16_attention_residual_rmsnorm
+233 270 1 232  # layer_16_mlp_gate_projection
+234 270 1 232  # layer_16_mlp_up_projection
+235 10 2 233 234  # layer_16_swiglu
+236 270 1 235  # layer_16_mlp_down_projection
+237 5 2 236 223  # layer_16_mlp_residual_rmsnorm
+238 100 1 237  # layer_17_query_projection
+239 100 1 237  # layer_17_key_projection
+240 100 1 237  # layer_17_value_projection
+241 5 2 238 239  # layer_17_rope
+242 40 1 241  # layer_17_attention_scores
+243 5 2 242 240  # layer_17_softmax
+244 40 1 243  # layer_17_attention_context
+245 100 1 244  # layer_17_attention_output_projection
+246 5 1 245  # layer_17_attention_residual_rmsnorm
+247 270 1 246  # layer_17_mlp_gate_projection
+248 270 1 246  # layer_17_mlp_up_projection
+249 10 2 247 248  # layer_17_swiglu
+250 270 1 249  # layer_17_mlp_down_projection
+251 5 2 250 237  # layer_17_mlp_residual_rmsnorm
+252 100 1 251  # layer_18_query_projection
+253 100 1 251  # layer_18_key_projection
+254 100 1 251  # layer_18_value_projection
+255 5 2 252 253  # layer_18_rope
+256 40 1 255  # layer_18_attention_scores
+257 5 2 256 254  # layer_18_softmax
+258 40 1 257  # layer_18_attention_context
+259 100 1 258  # layer_18_attention_output_projection
+260 5 1 259  # layer_18_attention_residual_rmsnorm
+261 270 1 260  # layer_18_mlp_gate_projection
+262 270 1 260  # layer_18_mlp_up_projection
+263 10 2 261 262  # layer_18_swiglu
+264 270 1 263  # layer_18_mlp_down_projection
+265 5 2 264 251  # layer_18_mlp_residual_rmsnorm
+266 100 1 265  # layer_19_query_projection
+267 100 1 265  # layer_19_key_projection
+268 100 1 265  # layer_19_value_projection
+269 5 2 266 267  # layer_19_rope
+270 40 1 269  # layer_19_attention_scores
+271 5 2 270 268  # layer_19_softmax
+272 40 1 271  # layer_19_attention_context
+273 100 1 272  # layer_19_attention_output_projection
+274 5 1 273  # layer_19_attention_residual_rmsnorm
+275 270 1 274  # layer_19_mlp_gate_projection
+276 270 1 274  # layer_19_mlp_up_projection
+277 10 2 275 276  # layer_19_swiglu
+278 270 1 277  # layer_19_mlp_down_projection
+279 5 2 278 265  # layer_19_mlp_residual_rmsnorm
+280 100 1 279  # layer_20_query_projection
+281 100 1 279  # layer_20_key_projection
+282 100 1 279  # layer_20_value_projection
+283 5 2 280 281  # layer_20_rope
+284 40 1 283  # layer_20_attention_scores
+285 5 2 284 282  # layer_20_softmax
+286 40 1 285  # layer_20_attention_context
+287 100 1 286  # layer_20_attention_output_projection
+288 5 1 287  # layer_20_attention_residual_rmsnorm
+289 270 1 288  # layer_20_mlp_gate_projection
+290 270 1 288  # layer_20_mlp_up_projection
+291 10 2 289 290  # layer_20_swiglu
+292 270 1 291  # layer_20_mlp_down_projection
+293 5 2 292 279  # layer_20_mlp_residual_rmsnorm
+294 100 1 293  # layer_21_query_projection
+295 100 1 293  # layer_21_key_projection
+296 100 1 293  # layer_21_value_projection
+297 5 2 294 295  # layer_21_rope
+298 40 1 297  # layer_21_attention_scores
+299 5 2 298 296  # layer_21_softmax
+300 40 1 299  # layer_21_attention_context
+301 100 1 300  # layer_21_attention_output_projection
+302 5 1 301  # layer_21_attention_residual_rmsnorm
+303 270 1 302  # layer_21_mlp_gate_projection
+304 270 1 302  # layer_21_mlp_up_projection
+305 10 2 303 304  # layer_21_swiglu
+306 270 1 305  # layer_21_mlp_down_projection
+307 5 2 306 293  # layer_21_mlp_residual_rmsnorm
+308 100 1 307  # layer_22_query_projection
+309 100 1 307  # layer_22_key_projection
+310 100 1 307  # layer_22_value_projection
+311 5 2 308 309  # layer_22_rope
+312 40 1 311  # layer_22_attention_scores
+313 5 2 312 310  # layer_22_softmax
+314 40 1 313  # layer_22_attention_context
+315 100 1 314  # layer_22_attention_output_projection
+316 5 1 315  # layer_22_attention_residual_rmsnorm
+317 270 1 316  # layer_22_mlp_gate_projection
+318 270 1 316  # layer_22_mlp_up_projection
+319 10 2 317 318  # layer_22_swiglu
+320 270 1 319  # layer_22_mlp_down_projection
+321 5 2 320 307  # layer_22_mlp_residual_rmsnorm
+322 100 1 321  # layer_23_query_projection
+323 100 1 321  # layer_23_key_projection
+324 100 1 321  # layer_23_value_projection
+325 5 2 322 323  # layer_23_rope
+326 40 1 325  # layer_23_attention_scores
+327 5 2 326 324  # layer_23_softmax
+328 40 1 327  # layer_23_attention_context
+329 100 1 328  # layer_23_attention_output_projection
+330 5 1 329  # layer_23_attention_residual_rmsnorm
+331 270 1 330  # layer_23_mlp_gate_projection
+332 270 1 330  # layer_23_mlp_up_projection
+333 10 2 331 332  # layer_23_swiglu
+334 270 1 333  # layer_23_mlp_down_projection
+335 5 2 334 321  # layer_23_mlp_residual_rmsnorm
+336 100 1 335  # layer_24_query_projection
+337 100 1 335  # layer_24_key_projection
+338 100 1 335  # layer_24_value_projection
+339 5 2 336 337  # layer_24_rope
+340 40 1 339  # layer_24_attention_scores
+341 5 2 340 338  # layer_24_softmax
+342 40 1 341  # layer_24_attention_context
+343 100 1 342  # layer_24_attention_output_projection
+344 5 1 343  # layer_24_attention_residual_rmsnorm
+345 270 1 344  # layer_24_mlp_gate_projection
+346 270 1 344  # layer_24_mlp_up_projection
+347 10 2 345 346  # layer_24_swiglu
+348 270 1 347  # layer_24_mlp_down_projection
+349 5 2 348 335  # layer_24_mlp_residual_rmsnorm
+350 100 1 349  # layer_25_query_projection
+351 100 1 349  # layer_25_key_projection
+352 100 1 349  # layer_25_value_projection
+353 5 2 350 351  # layer_25_rope
+354 40 1 353  # layer_25_attention_scores
+355 5 2 354 352  # layer_25_softmax
+356 40 1 355  # layer_25_attention_context
+357 100 1 356  # layer_25_attention_output_projection
+358 5 1 357  # layer_25_attention_residual_rmsnorm
+359 270 1 358  # layer_25_mlp_gate_projection
+360 270 1 358  # layer_25_mlp_up_projection
+361 10 2 359 360  # layer_25_swiglu
+362 270 1 361  # layer_25_mlp_down_projection
+363 5 2 362 349  # layer_25_mlp_residual_rmsnorm
+364 100 1 363  # layer_26_query_projection
+365 100 1 363  # layer_26_key_projection
+366 100 1 363  # layer_26_value_projection
+367 5 2 364 365  # layer_26_rope
+368 40 1 367  # layer_26_attention_scores
+369 5 2 368 366  # layer_26_softmax
+370 40 1 369  # layer_26_attention_context
+371 100 1 370  # layer_26_attention_output_projection
+372 5 1 371  # layer_26_attention_residual_rmsnorm
+373 270 1 372  # layer_26_mlp_gate_projection
+374 270 1 372  # layer_26_mlp_up_projection
+375 10 2 373 374  # layer_26_swiglu
+376 270 1 375  # layer_26_mlp_down_projection
+377 5 2 376 363  # layer_26_mlp_residual_rmsnorm
+378 100 1 377  # layer_27_query_projection
+379 100 1 377  # layer_27_key_projection
+380 100 1 377  # layer_27_value_projection
+381 5 2 378 379  # layer_27_rope
+382 40 1 381  # layer_27_attention_scores
+383 5 2 382 380  # layer_27_softmax
+384 40 1 383  # layer_27_attention_context
+385 100 1 384  # layer_27_attention_output_projection
+386 5 1 385  # layer_27_attention_residual_rmsnorm
+387 270 1 386  # layer_27_mlp_gate_projection
+388 270 1 386  # layer_27_mlp_up_projection
+389 10 2 387 388  # layer_27_swiglu
+390 270 1 389  # layer_27_mlp_down_projection
+391 5 2 390 377  # layer_27_mlp_residual_rmsnorm
+392 100 1 391  # layer_28_query_projection
+393 100 1 391  # layer_28_key_projection
+394 100 1 391  # layer_28_value_projection
+395 5 2 392 393  # layer_28_rope
+396 40 1 395  # layer_28_attention_scores
+397 5 2 396 394  # layer_28_softmax
+398 40 1 397  # layer_28_attention_context
+399 100 1 398  # layer_28_attention_output_projection
+400 5 1 399  # layer_28_attention_residual_rmsnorm
+401 270 1 400  # layer_28_mlp_gate_projection
+402 270 1 400  # layer_28_mlp_up_projection
+403 10 2 401 402  # layer_28_swiglu
+404 270 1 403  # layer_28_mlp_down_projection
+405 5 2 404 391  # layer_28_mlp_residual_rmsnorm
+406 100 1 405  # layer_29_query_projection
+407 100 1 405  # layer_29_key_projection
+408 100 1 405  # layer_29_value_projection
+409 5 2 406 407  # layer_29_rope
+410 40 1 409  # layer_29_attention_scores
+411 5 2 410 408  # layer_29_softmax
+412 40 1 411  # layer_29_attention_context
+413 100 1 412  # layer_29_attention_output_projection
+414 5 1 413  # layer_29_attention_residual_rmsnorm
+415 270 1 414  # layer_29_mlp_gate_projection
+416 270 1 414  # layer_29_mlp_up_projection
+417 10 2 415 416  # layer_29_swiglu
+418 270 1 417  # layer_29_mlp_down_projection
+419 5 2 418 405  # layer_29_mlp_residual_rmsnorm
+420 100 1 419  # layer_30_query_projection
+421 100 1 419  # layer_30_key_projection
+422 100 1 419  # layer_30_value_projection
+423 5 2 420 421  # layer_30_rope
+424 40 1 423  # layer_30_attention_scores
+425 5 2 424 422  # layer_30_softmax
+426 40 1 425  # layer_30_attention_context
+427 100 1 426  # layer_30_attention_output_projection
+428 5 1 427  # layer_30_attention_residual_rmsnorm
+429 270 1 428  # layer_30_mlp_gate_projection
+430 270 1 428  # layer_30_mlp_up_projection
+431 10 2 429 430  # layer_30_swiglu
+432 270 1 431  # layer_30_mlp_down_projection
+433 5 2 432 419  # layer_30_mlp_residual_rmsnorm
+434 100 1 433  # layer_31_query_projection
+435 100 1 433  # layer_31_key_projection
+436 100 1 433  # layer_31_value_projection
+437 5 2 434 435  # layer_31_rope
+438 40 1 437  # layer_31_attention_scores
+439 5 2 438 436  # layer_31_softmax
+440 40 1 439  # layer_31_attention_context
+441 100 1 440  # layer_31_attention_output_projection
+442 5 1 441  # layer_31_attention_residual_rmsnorm
+443 270 1 442  # layer_31_mlp_gate_projection
+444 270 1 442  # layer_31_mlp_up_projection
+445 10 2 443 444  # layer_31_swiglu
+446 270 1 445  # layer_31_mlp_down_projection
+447 5 2 446 433  # layer_31_mlp_residual_rmsnorm
+448 100 1 447  # layer_32_query_projection
+449 100 1 447  # layer_32_key_projection
+450 100 1 447  # layer_32_value_projection
+451 5 2 448 449  # layer_32_rope
+452 40 1 451  # layer_32_attention_scores
+453 5 2 452 450  # layer_32_softmax
+454 40 1 453  # layer_32_attention_context
+455 100 1 454  # layer_32_attention_output_projection
+456 5 1 455  # layer_32_attention_residual_rmsnorm
+457 270 1 456  # layer_32_mlp_gate_projection
+458 270 1 456  # layer_32_mlp_up_projection
+459 10 2 457 458  # layer_32_swiglu
+460 270 1 459  # layer_32_mlp_down_projection
+461 5 2 460 447  # layer_32_mlp_residual_rmsnorm
+462 100 1 461  # layer_33_query_projection
+463 100 1 461  # layer_33_key_projection
+464 100 1 461  # layer_33_value_projection
+465 5 2 462 463  # layer_33_rope
+466 40 1 465  # layer_33_attention_scores
+467 5 2 466 464  # layer_33_softmax
+468 40 1 467  # layer_33_attention_context
+469 100 1 468  # layer_33_attention_output_projection
+470 5 1 469  # layer_33_attention_residual_rmsnorm
+471 270 1 470  # layer_33_mlp_gate_projection
+472 270 1 470  # layer_33_mlp_up_projection
+473 10 2 471 472  # layer_33_swiglu
+474 270 1 473  # layer_33_mlp_down_projection
+475 5 2 474 461  # layer_33_mlp_residual_rmsnorm
+476 100 1 475  # layer_34_query_projection
+477 100 1 475  # layer_34_key_projection
+478 100 1 475  # layer_34_value_projection
+479 5 2 476 477  # layer_34_rope
+480 40 1 479  # layer_34_attention_scores
+481 5 2 480 478  # layer_34_softmax
+482 40 1 481  # layer_34_attention_context
+483 100 1 482  # layer_34_attention_output_projection
+484 5 1 483  # layer_34_attention_residual_rmsnorm
+485 270 1 484  # layer_34_mlp_gate_projection
+486 270 1 484  # layer_34_mlp_up_projection
+487 10 2 485 486  # layer_34_swiglu
+488 270 1 487  # layer_34_mlp_down_projection
+489 5 2 488 475  # layer_34_mlp_residual_rmsnorm
+490 100 1 489  # layer_35_query_projection
+491 100 1 489  # layer_35_key_projection
+492 100 1 489  # layer_35_value_projection
+493 5 2 490 491  # layer_35_rope
+494 40 1 493  # layer_35_attention_scores
+495 5 2 494 492  # layer_35_softmax
+496 40 1 495  # layer_35_attention_context
+497 100 1 496  # layer_35_attention_output_projection
+498 5 1 497  # layer_35_attention_residual_rmsnorm
+499 270 1 498  # layer_35_mlp_gate_projection
+500 270 1 498  # layer_35_mlp_up_projection
+501 10 2 499 500  # layer_35_swiglu
+502 270 1 501  # layer_35_mlp_down_projection
+503 5 2 502 489  # layer_35_mlp_residual_rmsnorm
+504 100 1 503  # layer_36_query_projection
+505 100 1 503  # layer_36_key_projection
+506 100 1 503  # layer_36_value_projection
+507 5 2 504 505  # layer_36_rope
+508 40 1 507  # layer_36_attention_scores
+509 5 2 508 506  # layer_36_softmax
+510 40 1 509  # layer_36_attention_context
+511 100 1 510  # layer_36_attention_output_projection
+512 5 1 511  # layer_36_attention_residual_rmsnorm
+513 270 1 512  # layer_36_mlp_gate_projection
+514 270 1 512  # layer_36_mlp_up_projection
+515 10 2 513 514  # layer_36_swiglu
+516 270 1 515  # layer_36_mlp_down_projection
+517 5 2 516 503  # layer_36_mlp_residual_rmsnorm
+518 100 1 517  # layer_37_query_projection
+519 100 1 517  # layer_37_key_projection
+520 100 1 517  # layer_37_value_projection
+521 5 2 518 519  # layer_37_rope
+522 40 1 521  # layer_37_attention_scores
+523 5 2 522 520  # layer_37_softmax
+524 40 1 523  # layer_37_attention_context
+525 100 1 524  # layer_37_attention_output_projection
+526 5 1 525  # layer_37_attention_residual_rmsnorm
+527 270 1 526  # layer_37_mlp_gate_projection
+528 270 1 526  # layer_37_mlp_up_projection
+529 10 2 527 528  # layer_37_swiglu
+530 270 1 529  # layer_37_mlp_down_projection
+531 5 2 530 517  # layer_37_mlp_residual_rmsnorm
+532 100 1 531  # layer_38_query_projection
+533 100 1 531  # layer_38_key_projection
+534 100 1 531  # layer_38_value_projection
+535 5 2 532 533  # layer_38_rope
+536 40 1 535  # layer_38_attention_scores
+537 5 2 536 534  # layer_38_softmax
+538 40 1 537  # layer_38_attention_context
+539 100 1 538  # layer_38_attention_output_projection
+540 5 1 539  # layer_38_attention_residual_rmsnorm
+541 270 1 540  # layer_38_mlp_gate_projection
+542 270 1 540  # layer_38_mlp_up_projection
+543 10 2 541 542  # layer_38_swiglu
+544 270 1 543  # layer_38_mlp_down_projection
+545 5 2 544 531  # layer_38_mlp_residual_rmsnorm
+546 100 1 545  # layer_39_query_projection
+547 100 1 545  # layer_39_key_projection
+548 100 1 545  # layer_39_value_projection
+549 5 2 546 547  # layer_39_rope
+550 40 1 549  # layer_39_attention_scores
+551 5 2 550 548  # layer_39_softmax
+552 40 1 551  # layer_39_attention_context
+553 100 1 552  # layer_39_attention_output_projection
+554 5 1 553  # layer_39_attention_residual_rmsnorm
+555 270 1 554  # layer_39_mlp_gate_projection
+556 270 1 554  # layer_39_mlp_up_projection
+557 10 2 555 556  # layer_39_swiglu
+558 270 1 557  # layer_39_mlp_down_projection
+559 5 2 558 545  # layer_39_mlp_residual_rmsnorm
+560 650 1 559  # vocabulary_projection
+561 5 1 560  # argmax_next_token

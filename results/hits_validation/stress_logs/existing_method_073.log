@@ -1,0 +1,24 @@
+===== STG summary =====
+num_tasks     : 35
+light_tasks   : 25
+heavy_tasks   : 10
+sum_proc_time : 4855
+workload       : KESCO B7 HITS
+task_grid     : 64 blocks
+task_SM_limit : 64 SM
+[normal stream setup] 2 streams, no Green Context
+validation_status: PASS
+validation_checks: 22
+validation_max_abs_error: 8.34465e-06
+validation_detail: deterministic reference samples and pipeline invariants
+validation_failure_count: 0
+mode: existing_method
+========== Bench Result ==========
+total_ms:                  561.455 ms
+task DFG construction:     0.02333 ms
+task levelization:         0.01571 ms
+task assignment:           0.02983 ms
+resource allocation:       0.122279 ms
+gpu_submit_wait_ms:        285.97 ms
+gpu_kernel_ms:             285.852 ms
+==================================

@@ -1,0 +1,15 @@
+[normal stream mode] no Green Context
+verified_ms,0,3.950432062,3.950720072,3.949088097,3.950367928,3.948895931,3.948512077,3.948479891,3.950880051,3.94934392,3.949696064,3.95075202,3.949664116,3.94934392,3.94934392,3.949728012,3.948159933,3.953984022,3.949503899,3.949440002,3.952287912,3.949248075,3.949023962,3.948704004,3.950720072,3.949728012,3.95104003,3.949088097,3.950367928,3.949023962,3.949951887
+Collecting data...
+Generating '/tmp/nsys-report-7493.qdstrm'
+
+[1/1] [0%                          ] Google-nogc-0.nsys-rep
+[1/1] [0%                          ] Google-nogc-0.nsys-rep
+[1/1] [=====32%                    ] Google-nogc-0.nsys-rep
+[1/1] [=============60%            ] Google-nogc-0.nsys-rep
+[1/1] [=====================89%    ] Google-nogc-0.nsys-rep
+[1/1] [======================90%   ] Google-nogc-0.nsys-rep
+[1/1] [========================100%] Google-nogc-0.nsys-rep
+[1/1] [========================100%] Google-nogc-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/web_priority/trace/Google-nogc-0.nsys-rep

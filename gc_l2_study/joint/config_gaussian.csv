@@ -1,0 +1,13 @@
+policy,width,sm,rule,model_score,adjacent,cross,selected,best_multi,loads
+one,1,shared,reuse,96,72,0,0,0,96
+shared2,2,shared,reuse,68.3414,72,0,0,0,52/44
+joint2,2,66/48,reuse,68.3414,72,0,0,0,52/44
+shared3,3,shared,reuse,57.6719,70,2,0,0,37/33/26
+joint3,3,48/40/26,reuse,57.6719,70,2,0,0,37/33/26
+shared4,4,shared,reuse,50.6459,69,3,0,0,30/26/23/17
+joint4,4,40/32/26/16,reuse,50.6459,69,3,0,0,30/26/23/17
+shared5,5,shared,reuse,43.589,72,0,0,0,20/20/20/20/16
+joint5,5,24/24/24/24/18,reuse,43.589,72,0,1,1,20/20/20/20/16
+height_equal,5,24/24/24/24/18,fixed,56.3603,0,72,0,0,20/19/19/19/19
+edge_equal,5,24/24/24/24/18,fixed,43.589,72,0,0,0,20/20/20/20/16
+edge_two,2,58/56,fixed,68.4857,72,0,0,0,48/48

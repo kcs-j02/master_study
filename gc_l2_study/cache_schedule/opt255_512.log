@@ -1,0 +1,9 @@
+max_blocks_per_SM=3 L2_bytes=52428800 device=NVIDIA H100 PCIe
+mean=5.27001 file=5.27001 max_loss_error=1.15187e-06
+cache verified
+equal verified
+off verified
+offeq verified
+prop verified
+serial verified
+waves verified

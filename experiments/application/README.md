@@ -17,6 +17,12 @@ Each condition uses the same STG and input data. The default is 33 runs with
 ./experiments/application/run_application_ablation.sh
 ```
 
+Pass benchmark names to run a subset, for example:
+
+```bash
+./experiments/application/run_application_ablation.sh hits image_processing
+```
+
 Smoke test:
 
 ```bash

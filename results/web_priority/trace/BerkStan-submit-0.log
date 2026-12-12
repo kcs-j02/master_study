@@ -1,0 +1,15 @@
+[GC setup] selected SM allocation: 66 / 48
+verified_ms,0,3.350303888,3.349600077,3.348767996,3.349951982,3.351808071,3.351232052,3.349375963,3.34812808,3.350048065,3.351648092,3.349535942,3.350496054,3.362560034,3.350752115,3.348160028,3.349503994,3.349920034,3.349983931,3.349344015,3.440351963,3.350687981,3.351840019,3.349792004,3.350687981,3.350624084,3.351072073,3.348511934,3.350111961,3.350528002,3.350528002
+Collecting data...
+Generating '/tmp/nsys-report-6995.qdstrm'
+
+[1/1] [0%                          ] BerkStan-submit-0.nsys-rep
+[1/1] [0%                          ] BerkStan-submit-0.nsys-rep
+[1/1] [=====32%                    ] BerkStan-submit-0.nsys-rep
+[1/1] [==============61%           ] BerkStan-submit-0.nsys-rep
+[1/1] [=====================89%    ] BerkStan-submit-0.nsys-rep
+[1/1] [======================90%   ] BerkStan-submit-0.nsys-rep
+[1/1] [========================100%] BerkStan-submit-0.nsys-rep
+[1/1] [========================100%] BerkStan-submit-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/web_priority/trace/BerkStan-submit-0.nsys-rep

@@ -1,0 +1,100 @@
+===== STG summary =====
+num_tasks     : 11
+light_tasks   : 6
+heavy_tasks   : 5
+sum_proc_time : 481966
+workload       : KESCO B8 Image Processing
+task_grid     : 64 blocks
+task_SM_limit : 64 SM
+
+===== Task importance =====
+task 0 : importance=105917
+task 1 : importance=300958
+task 2 : importance=203797
+task 3 : importance=79264
+task 4 : importance=247462
+task 5 : importance=228255
+task 6 : importance=228250
+task 7 : importance=176765
+task 8 : importance=177097
+task 9 : importance=120136
+task 10 : importance=60055
+===========================
+
+===== All SM allocation candidates =====
+smaller estimated makespan is better
+Stream=1 SM=           [114] estimated_makespan=481.967  <-- BEST FOR 1 STREAM
+Stream=2 SM=         [82,32] estimated_makespan=312.673  <-- BEST FOR 2 STREAM
+Stream=3 SM=      [34,32,48] estimated_makespan=324.772  <-- BEST FOR 3 STREAM
+Stream=4 SM=   [66,16,16,16] estimated_makespan=300.958  <-- BEST FOR 4 STREAM
+Stream=5 SM=  [66,16,8,8,16] estimated_makespan=300.958  <-- BEST FOR 5 STREAM
+
+===== Best result for each Stream count =====
+Stream=1 SM=           [114] estimated_makespan=481.967
+Stream=2 SM=         [82,32] estimated_makespan=312.673
+Stream=3 SM=      [34,32,48] estimated_makespan=324.772
+Stream=4 SM=   [66,16,16,16] estimated_makespan=300.958  <-- SELECTED
+Stream=5 SM=  [66,16,8,8,16] estimated_makespan=300.958
+=============================================
+
+===== Proposed configuration =====
+max_stream_count   : 5
+stream_count       : 4
+selected SM        : [66,16,16,16]
+prediction unit    : ms (offline profile)
+estimated makespan : 300.958
+sequential estimate: 481.967
+estimated speedup  : 1.60144 x
+estimated reduction: 37.5562 %
+[GC setup] selected SM allocation: 66 / 16 / 16 / 16
+
+===== Runtime Resource State: initial =====
+stream[0] [normal] SM=66, stream=0x5640477fce40, green_ctx=0
+stream[1] [GC] SM=16, stream=0x5640477fcec0, green_ctx=0x5640477fd920
+stream[2] [GC] SM=16, stream=0x5640477fcf00, green_ctx=0x56404780b4c0
+stream[3] [GC] SM=16, stream=0x5640477fcea0, green_ctx=0x564047818f80
+=============================================
+[GC released] stream[1], returned SM=16, current normal SM=82
+[GC released] stream[2], returned SM=16, current normal SM=98
+[GC released] stream[3], returned SM=16, current normal SM=114
+
+===== Runtime Resource State: after dynamic GC release =====
+stream[0] [normal] SM=114, stream=0x5640477fce40, green_ctx=0
+stream[1] [GC] SM=0, stream=0, green_ctx=0
+stream[2] [GC] SM=0, stream=0, green_ctx=0
+stream[3] [GC] SM=0, stream=0, green_ctx=0
+=============================================
+[CHECK] all GC streams released
+[CHECK] final normal SM=114
+validation_status: PASS
+validation_checks: 24
+validation_max_abs_error: 1.19209e-07
+validation_detail: deterministic reference samples and pipeline invariants
+validation_failure_count: 0
+stream comparison CSV: stream_plots/image_processing_stream_makespan.csv
+mode: proposed
+===== Proposed Method Stage Times [seconds] =====
+stage_1_stg_analysis_seconds: 0.000093331 s
+stage_2_task_importance_seconds: 0.000008990 s
+stage_3_stream_placement_seconds: 0.000039380 s
+stage_4_sm_allocation_seconds: 0.000819286 s
+stage_5_green_context_execution_seconds: 0.474890301 s
+=================================================
+========== Bench Result ==========
+total_ms:                  879.333 ms
+stage 1 STG analysis:      0.093331 ms
+stage 2 task importance:   0.00899 ms
+stage 3 stream placement:  0.03938 ms
+stage 4 SM allocation:     0.819286 ms
+stage 5 GC execution:      474.89 ms
+gpu_submit_wait_ms:        455.342 ms
+gpu_kernel_ms:             454.964 ms
+==================================
+Collecting data...
+Generating '/tmp/nsys-report-0d61.qdstrm'
+[1/2] [0%                          ] proposed-02.nsys-rep[1/2] [0%                          ] proposed-02.nsys-rep[1/2] [==19%                       ] proposed-02.nsys-rep[1/2] [============55%             ] proposed-02.nsys-rep[1/2] [======================91%   ] proposed-02.nsys-rep[1/2] [======================92%   ] proposed-02.nsys-rep[1/2] [=======================93%  ] proposed-02.nsys-rep[1/2] [========================100%] proposed-02.nsys-rep[1/2] [========================100%] proposed-02.nsys-rep
+[2/2] [0%                          ] proposed-02.sqlite[2KProcessing 965 events: 
+[2/2] [1%                          ] proposed-02.sqlite[2/2] [2%                          ] proposed-02.sqlite[2/2] [3%                          ] proposed-02.sqlite[2/2] [4%                          ] proposed-02.sqlite[2/2] [5%                          ] proposed-02.sqlite[2/2] [6%                          ] proposed-02.sqlite[2/2] [7%                          ] proposed-02.sqlite[2/2] [8%                          ] proposed-02.sqlite[2/2] [9%                          ] proposed-02.sqlite[2/2] [10%                         ] proposed-02.sqlite[2/2] [11%                         ] proposed-02.sqlite[2/2] [12%                         ] proposed-02.sqlite[2/2] [13%                         ] proposed-02.sqlite[2/2] [14%                         ] proposed-02.sqlite[2/2] [=15%                        ] proposed-02.sqlite[2/2] [=16%                        ] proposed-02.sqlite[2/2] [=17%                        ] proposed-02.sqlite[2/2] [==18%                       ] proposed-02.sqlite[2/2] [==19%                       ] proposed-02.sqlite[2/2] [==20%                       ] proposed-02.sqlite[2/2] [==21%                       ] proposed-02.sqlite[2/2] [===22%                      ] proposed-02.sqlite[2/2] [===23%                      ] proposed-02.sqlite[2/2] [===24%                      ] proposed-02.sqlite[2/2] [====25%                     ] proposed-02.sqlite[2/2] [====26%                     ] proposed-02.sqlite[2/2] [====27%                     ] proposed-02.sqlite[2/2] [====28%                     ] proposed-02.sqlite[2/2] [=====29%                    ] proposed-02.sqlite[2/2] [=====30%                    ] proposed-02.sqlite[2/2] [=====31%                    ] proposed-02.sqlite[2/2] [=====32%                    ] proposed-02.sqlite[2/2] [======33%                   ] proposed-02.sqlite[2/2] [======34%                   ] proposed-02.sqlite[2/2] [======35%                   ] proposed-02.sqlite[2/2] [=======36%                  ] proposed-02.sqlite[2/2] [=======37%                  ] proposed-02.sqlite[2/2] [=======38%                  ] proposed-02.sqlite[2/2] [=======39%                  ] proposed-02.sqlite[2/2] [========40%                 ] proposed-02.sqlite[2/2] [========41%                 ] proposed-02.sqlite[2/2] [========42%                 ] proposed-02.sqlite[2/2] [=========43%                ] proposed-02.sqlite[2/2] [=========44%                ] proposed-02.sqlite[2/2] [=========45%                ] proposed-02.sqlite[2/2] [=========46%                ] proposed-02.sqlite[2/2] [==========47%               ] proposed-02.sqlite[2/2] [==========48%               ] proposed-02.sqlite[2/2] [==========49%               ] proposed-02.sqlite[2/2] [===========50%              ] proposed-02.sqlite[2/2] [===========51%              ] proposed-02.sqlite[2/2] [===========52%              ] proposed-02.sqlite[2/2] [===========53%              ] proposed-02.sqlite[2/2] [============54%             ] proposed-02.sqlite[2/2] [============55%             ] proposed-02.sqlite[2/2] [============56%             ] proposed-02.sqlite[2/2] [============57%             ] proposed-02.sqlite[2/2] [=============58%            ] proposed-02.sqlite[2/2] [=============59%            ] proposed-02.sqlite[2/2] [=============60%            ] proposed-02.sqlite[2/2] [==============61%           ] proposed-02.sqlite[2/2] [==============62%           ] proposed-02.sqlite[2/2] [==============63%           ] proposed-02.sqlite[2/2] [==============64%           ] proposed-02.sqlite[2/2] [===============65%          ] proposed-02.sqlite[2/2] [===============66%          ] proposed-02.sqlite[2/2] [===============67%          ] proposed-02.sqlite[2/2] [================68%         ] proposed-02.sqlite[2/2] [================69%         ] proposed-02.sqlite[2/2] [================70%         ] proposed-02.sqlite[2/2] [================71%         ] proposed-02.sqlite[2/2] [=================72%        ] proposed-02.sqlite[2/2] [=================73%        ] proposed-02.sqlite[2/2] [=================74%        ] proposed-02.sqlite[2/2] [==================75%       ] proposed-02.sqlite[2/2] [==================76%       ] proposed-02.sqlite[2/2] [==================77%       ] proposed-02.sqlite[2/2] [==================78%       ] proposed-02.sqlite[2/2] [===================79%      ] proposed-02.sqlite[2/2] [===================80%      ] proposed-02.sqlite[2/2] [===================81%      ] proposed-02.sqlite[2/2] [===================82%      ] proposed-02.sqlite[2/2] [====================83%     ] proposed-02.sqlite[2/2] [====================84%     ] proposed-02.sqlite[2/2] [====================85%     ] proposed-02.sqlite[2/2] [=====================86%    ] proposed-02.sqlite[2/2] [=====================87%    ] proposed-02.sqlite[2/2] [=====================88%    ] proposed-02.sqlite[2/2] [=====================89%    ] proposed-02.sqlite[2/2] [======================90%   ] proposed-02.sqlite[2/2] [======================91%   ] proposed-02.sqlite[2/2] [======================92%   ] proposed-02.sqlite[2/2] [=======================93%  ] proposed-02.sqlite[2/2] [=======================94%  ] proposed-02.sqlite[2/2] [=======================95%  ] proposed-02.sqlite[2/2] [=======================96%  ] proposed-02.sqlite[2/2] [========================97% ] proposed-02.sqlite[2/2] [========================98% ] proposed-02.sqlite[2/2] [========================99% ] proposed-02.sqlite[2/2] [========================100%] proposed-02.sqlite[2/2] [========================100%] proposed-02.sqlite
+Generated:
+	/home/kobayashi/main/master_study/results/scheduler_comparison_image_profile/proposed-02.nsys-rep
+	/home/kobayashi/main/master_study/results/scheduler_comparison_image_profile/proposed-02.sqlite

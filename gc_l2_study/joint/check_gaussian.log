@@ -1,0 +1,13 @@
+gaussian selected=24/24/24/24/18 best_multi=24/24/24/24/18 cpu_search_and_log_ms=16.010
+gaussian one verified
+gaussian shared2 verified
+gaussian joint2 verified
+gaussian shared3 verified
+gaussian joint3 verified
+gaussian shared4 verified
+gaussian joint4 verified
+gaussian shared5 verified
+gaussian joint5 verified
+gaussian height_equal verified
+gaussian edge_equal verified
+gaussian edge_two verified

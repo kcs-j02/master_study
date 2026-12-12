@@ -1,0 +1,15 @@
+[GC setup] selected SM allocation: 66 / 48
+verified_ms,0,3.82515192,3.825248003,3.824383974,3.824255943,3.824768066,3.823551893,3.823967934,3.823679924,3.824480057,3.824287891,3.823616028,3.824032068,3.824928045,3.824480057,3.823328018,3.823136091,3.823839903,3.824800014,3.823359966,3.824800014,3.824415922,3.824768066,3.824703932,3.82358408,3.825472116,3.825407982,3.823776007,3.823935986,3.823679924,3.825376034
+Collecting data...
+Generating '/tmp/nsys-report-14ad.qdstrm'
+
+[1/1] [0%                          ] Google-rank-0.nsys-rep
+[1/1] [0%                          ] Google-rank-0.nsys-rep
+[1/1] [=====32%                    ] Google-rank-0.nsys-rep
+[1/1] [==============61%           ] Google-rank-0.nsys-rep
+[1/1] [=====================89%    ] Google-rank-0.nsys-rep
+[1/1] [======================90%   ] Google-rank-0.nsys-rep
+[1/1] [========================100%] Google-rank-0.nsys-rep
+[1/1] [========================100%] Google-rank-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/web_priority/trace/Google-rank-0.nsys-rep

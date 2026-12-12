@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#466174"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans CJK JP", "Yu Gothic", sans-serif; fill: #183044; }
+      .label { font-size: 19px; font-weight: 700; }
+      .small { font-size: 16px; }
+      .task { font-size: 17px; font-weight: 700; fill: #ffffff; }
+    </style>
+  </defs>
+  <rect x="8" y="8" width="1184" height="150" rx="14" fill="#f3f7fa" stroke="#cfdae2" stroke-width="2"/>
+  <text x="34" y="39" class="label">依存関係：DはBとCの両方が終わるまで開始できない</text>
+  <g fill="none" stroke="#466174" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M245 88 C320 88 340 66 430 66"/>
+    <path d="M245 88 C320 88 340 118 430 118"/>
+    <path d="M590 66 C690 66 720 88 820 88"/>
+    <path d="M590 118 C690 118 720 88 820 88"/>
+  </g>
+  <g stroke-width="2">
+    <rect x="95" y="61" width="150" height="54" rx="12" fill="#087f8c" stroke="#087f8c"/>
+    <rect x="430" y="39" width="160" height="54" rx="12" fill="#d87922" stroke="#d87922"/>
+    <rect x="430" y="91" width="160" height="54" rx="12" fill="#4778a8" stroke="#4778a8"/>
+    <rect x="820" y="61" width="150" height="54" rx="12" fill="#334e68" stroke="#334e68"/>
+  </g>
+  <g text-anchor="middle" class="task">
+    <text x="170" y="94">A（3 ms）</text>
+    <text x="510" y="72">B（6 ms）</text>
+    <text x="510" y="124">C（4 ms）</text>
+    <text x="895" y="94">D（2 ms）</text>
+  </g>
+
+  <rect x="8" y="174" width="1184" height="188" rx="14" fill="#f3faf6" stroke="#c9e2d2" stroke-width="2"/>
+  <text x="34" y="207" class="label">通常：BとCが並行し、Dは遅い方の終了を待つ → 全体 11 ms</text>
+  <g stroke="#d4dee5" stroke-width="1">
+    <path d="M220 224 V333"/><path d="M415 224 V333"/><path d="M675 224 V333"/>
+    <path d="M805 224 V333"/><path d="M935 224 V333"/><path d="M1065 224 V333"/>
+  </g>
+  <g class="small" text-anchor="end">
+    <text x="195" y="246">A</text><text x="195" y="273">B</text>
+    <text x="195" y="300">C</text><text x="195" y="327">D</text>
+  </g>
+  <g>
+    <rect x="220" y="230" width="195" height="20" rx="5" fill="#087f8c"/>
+    <rect x="415" y="257" width="390" height="20" rx="5" fill="#d87922"/>
+    <rect x="415" y="284" width="260" height="20" rx="5" fill="#4778a8"/>
+    <rect x="805" y="311" width="130" height="20" rx="5" fill="#334e68"/>
+  </g>
+  <path d="M935 220 V336" stroke="#087f8c" stroke-width="3" stroke-dasharray="7 6"/>
+  <text x="935" y="218" class="small" text-anchor="middle" fill="#087f8c">完了 11 ms</text>
+  <path d="M220 340 H1080" stroke="#778b99" stroke-width="2"/>
+  <g class="small" text-anchor="middle">
+    <text x="220" y="357">0</text><text x="415" y="357">3</text><text x="675" y="357">7</text>
+    <text x="805" y="357">9</text><text x="935" y="357">11</text><text x="1065" y="357">13 ms</text>
+  </g>
+
+  <rect x="8" y="378" width="1184" height="200" rx="14" fill="#fff7f2" stroke="#f0d2bd" stroke-width="2"/>
+  <text x="34" y="411" class="label">GPU資源の競合でBが2 ms遅れる → Dも遅れ、全体 13 ms</text>
+  <g stroke="#e4d8d0" stroke-width="1">
+    <path d="M220 428 V545"/><path d="M415 428 V545"/><path d="M675 428 V545"/>
+    <path d="M805 428 V545"/><path d="M935 428 V545"/><path d="M1065 428 V545"/>
+  </g>
+  <g class="small" text-anchor="end">
+    <text x="195" y="450">A</text><text x="195" y="477">B</text>
+    <text x="195" y="504">C</text><text x="195" y="531">D</text>
+  </g>
+  <g>
+    <rect x="220" y="434" width="195" height="20" rx="5" fill="#087f8c"/>
+    <rect x="415" y="461" width="520" height="20" rx="5" fill="#c65336"/>
+    <rect x="415" y="488" width="260" height="20" rx="5" fill="#4778a8"/>
+    <rect x="935" y="515" width="130" height="20" rx="5" fill="#334e68"/>
+  </g>
+  <path d="M1065 424 V548" stroke="#c65336" stroke-width="3" stroke-dasharray="7 6"/>
+  <text x="1065" y="422" class="small" text-anchor="middle" fill="#c65336">完了 13 ms</text>
+  <path d="M220 552 H1080" stroke="#778b99" stroke-width="2"/>
+  <g class="small" text-anchor="middle">
+    <text x="220" y="571">0</text><text x="415" y="571">3</text><text x="675" y="571">7</text>
+    <text x="805" y="571">9</text><text x="935" y="571">11</text><text x="1065" y="571">13 ms</text>
+  </g>
+</svg>

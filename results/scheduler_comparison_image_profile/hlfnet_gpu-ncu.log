@@ -1,0 +1,33 @@
+[GC setup] selected SM allocation: 66 / 32 / 16
+
+===== Runtime Resource State: initial =====
+stream[0] [normal] SM=66, stream=0x564e83e40bf0, green_ctx=0
+stream[1] [GC] SM=32, stream=0x564e83e96600, green_ctx=0x564e83e95340
+stream[2] [GC] SM=16, stream=0x564e83e36d40, green_ctx=0x564e83e36e20
+=============================================
+[GC released] stream[1], returned SM=32, current normal SM=98
+[GC released] stream[2], returned SM=16, current normal SM=114
+
+===== Runtime Resource State: after dynamic GC release =====
+stream[0] [normal] SM=114, stream=0x564e83e40bf0, green_ctx=0
+stream[1] [GC] SM=0, stream=0, green_ctx=0
+stream[2] [GC] SM=0, stream=0, green_ctx=0
+=============================================
+[CHECK] all GC streams released
+[CHECK] final normal SM=114
+validation_status: PASS
+validation_checks: 24
+validation_max_abs_error: 1.19209e-07
+validation_detail: deterministic reference samples and pipeline invariants
+validation_failure_count: 0
+scheduler_algorithm: hlfnet_gpu
+scheduler_adaptation: single_gpu_zero_communication
+scheduler_search_space: dag_width_unit_slot_assignment_structural_sm_allocation
+scheduler_evaluated_configurations: 1
+selected_stream_count: 3
+selected_sm_counts: [66,32,16]
+estimated_makespan: not_computed
+scheduler_search_ms: 0.016851
+gpu_submit_wait_ms: 4268.48152
+gpu_kernel_ms: 4268.16084772
+total_ms: 4825.791003

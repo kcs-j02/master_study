@@ -1,0 +1,5 @@
+dct,serial,all pixels match upstream
+dct,height_shared,all pixels match upstream
+dct,edge_shared,all pixels match upstream
+dct,height_gc,all pixels match upstream
+dct,edge_gc,all pixels match upstream

@@ -11,6 +11,20 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "paper/evidence_figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
+METHOD_COLORS = {
+    "sequential_method": "#9A9A9A",
+    "existing_method": "#4477AA",
+    "existing_method_green_context": "#EE7733",
+    "proposed_method": "#CC6677",
+}
+
+VARIANT_COLORS = {
+    "full": "#CC6677",
+    "no_importance": "#4477AA",
+    "no_sm_allocation": "#EE7733",
+    "no_stream_placement": "#228833",
+}
+
 
 def read_csv(path):
     with path.open(newline="", encoding="utf-8") as handle:
@@ -65,6 +79,9 @@ def synthetic_comparison():
             yerr=[ci[(benchmark, method)] for benchmark in benchmarks],
             capsize=3,
             label=label,
+            color=METHOD_COLORS[method],
+            edgecolor="black",
+            linewidth=0.35,
         )
     axis.set_xticks(x)
     axis.set_xticklabels(labels)
@@ -97,6 +114,9 @@ def sm_utilization():
             [values[(benchmark, method)] for benchmark in benchmarks],
             width,
             label=label,
+            color=METHOD_COLORS[method],
+            edgecolor="black",
+            linewidth=0.35,
         )
     axis.set_xticks(x)
     axis.set_xticklabels(benchmarks, rotation=25, ha="right")
@@ -156,6 +176,9 @@ def application_comparison():
             yerr=[ci[(benchmark, variant)] for benchmark in benchmarks],
             capsize=3,
             label=label,
+            color=VARIANT_COLORS[variant],
+            edgecolor="#333333",
+            linewidth=0.35,
         )
     axis.set_xticks(x)
     axis.set_xticklabels(labels)
@@ -177,7 +200,6 @@ def real_application_four_methods():
         "deep_learning",
     ]
     methods = [
-        ("sequential_method", "Sequential"),
         ("existing_method", "Existing"),
         ("existing_method_green_context", "Existing + GC"),
         ("proposed_method", "Proposed"),
@@ -185,12 +207,6 @@ def real_application_four_methods():
     means = {
         (row["benchmark"], row["method"]):
         float(row["mean_gpu_kernel_ms"])
-        for row in rows
-        if row["benchmark"] in benchmarks
-    }
-    ci = {
-        (row["benchmark"], row["method"]):
-        float(row["ci95_gpu_kernel_ms"])
         for row in rows
         if row["benchmark"] in benchmarks
     }
@@ -204,23 +220,26 @@ def real_application_four_methods():
     ]
     fig, axis = plt.subplots(figsize=(12, 6.5))
     x = list(range(len(benchmarks)))
-    width = 0.19
+    width = 0.24
+    baseline = "existing_method"
     for index, (method, label) in enumerate(methods):
-        offset = (index - 1.5) * width
+        offset = (index - 1.0) * width
         axis.bar(
             [value + offset for value in x],
-            [means[(benchmark, method)] for benchmark in benchmarks],
+            [means[(benchmark, baseline)] / means[(benchmark, method)] for benchmark in benchmarks],
             width,
-            yerr=[ci[(benchmark, method)] for benchmark in benchmarks],
-            capsize=3,
             label=label,
+            color=METHOD_COLORS[method],
+            edgecolor="black",
+            linewidth=0.35,
         )
     axis.set_xticks(x)
     axis.set_xticklabels(labels)
-    axis.set_ylabel("gpu_kernel_ms (ms)")
-    axis.set_title("Real application comparison")
-    axis.grid(axis="y", alpha=0.25)
-    axis.legend()
+    axis.set_ylabel("Speedup vs. Existing (×)")
+    axis.axhline(1.0, color="#555555", linestyle="--", linewidth=1)
+    axis.grid(axis="y", color="#D9D9D9", linewidth=0.7)
+    axis.set_axisbelow(True)
+    axis.legend(ncol=3, loc="upper center", frameon=False)
     save(fig, "real_application_four_methods.png")
 
 

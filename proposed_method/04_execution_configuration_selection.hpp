@@ -32,8 +32,9 @@
  * median時間を使用する。測定点の間は線形補間し、64 SM以上は
  * 64 SMの値で飽和させる。
  *
- * 合成STGには対応する実測プロファイルがないため、従来どおり
- * proc_timeとblock-pass倍率を使用する。
+ * 合成STGとTransformer decodeにはカーネル別実測プロファイルがないため、
+ * proc_timeとblock-pass倍率を使用する。Transformer decodeのproc_timeは
+ * 演算規模から設定した初期推定値であり、H100上の測定値ではない。
  */
 inline double estimate_task_proc_time_on_stream(
     const TaskSpec& task,

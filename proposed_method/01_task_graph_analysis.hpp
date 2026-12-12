@@ -205,7 +205,10 @@ inline StgAnalysisResult analyze_stg(const std::string& path) {
   result.tasks = stg::make_task_specs_from_stg_common<TaskSpec>(
       result.graph,
       [](TaskSpec& spec, const StgTask& task, int threshold) {
-        spec.parallel_sm_limit = kTaskParallelSmLimit;
+        spec.parallel_sm_limit =
+            spec.benchmark_kind == stg::BenchmarkKind::TRANSFORMER_DECODE
+                ? kSchedulingReferenceSmCount
+                : kTaskParallelSmLimit;
 
         if (task.proc_time > threshold) {
           spec.kind = KernelKind::HEAVY;

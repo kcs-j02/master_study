@@ -1,0 +1,8 @@
+short_first 2 8 0 nimble 2 2 000111111110
+short_first 2 8 0 critical 2 0 100111111111
+long_first 8 2 0 nimble 2 0 000000000110
+long_first 8 2 0 critical 2 0 000000000110
+balanced 5 5 0 nimble 2 2 000000111110
+balanced 5 5 0 critical 2 2 000000111110
+heavy_short 2 8 1 nimble 2 2 000111111110
+heavy_short 2 8 1 critical 2 0 100111111111

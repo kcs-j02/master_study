@@ -2,7 +2,7 @@ benchmark,method,status,runs,warmup_runs,validation_status,validation_runs,valid
 vector_square,existing_method_green_context,ok,33,3,PASS,33,12,0,68.691063,68.595800,68.859100,68.681900,0.057955,0.021641,shared task-graph benchmark input
 black_scholes,existing_method_green_context,ok,33,3,PASS,33,60,2.77556e-17,2.394394,2.235040,2.673730,2.363055,0.108227,0.040413,shared task-graph benchmark input
 machine_learning,existing_method_green_context,ok,33,3,PASS,33,138,1.56462e-07,475.772833,472.355000,479.890000,475.725000,1.993962,0.744557,shared task-graph benchmark input
-hits,existing_method_green_context,ok,33,3,PASS,33,20,8.76188e-06,294.275000,287.078000,308.271000,292.157000,6.420814,2.397569,shared task-graph benchmark input
+hits,existing_method_green_context,ok,33,3,PASS,33,22,8.52346e-06,286.474600,285.534000,306.888000,285.782500,3.857912,1.440566,shared task-graph benchmark input
 image_processing,existing_method_green_context,ok,33,3,PASS,33,24,3.72529e-09,72.579067,63.769700,79.932000,72.920600,3.708286,1.384695,shared task-graph benchmark input
 deep_learning,existing_method_green_context,ok,33,3,PASS,33,13,0,133.791700,120.431000,199.298000,120.903000,29.520384,11.023080,shared task-graph benchmark input
 synthetic_fully_parallel,existing_method_green_context,ok,33,3,NOT_APPLICABLE,33,0,0,528.624733,528.101000,529.718000,528.581500,0.396790,0.148164,shared task-graph benchmark input

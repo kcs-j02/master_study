@@ -1,0 +1,282 @@
+{
+  "binary_sha256": "aa92d10aace4be3690522e003c8bb114ef5b32ac994f9a0957477df758643ee0",
+  "calibration_seed": 0,
+  "plans": [
+    {
+      "graph": "pair",
+      "blocks": 512,
+      "policy": "rank",
+      "order": [
+        {
+          "task": "A",
+          "id": 0,
+          "rank": 1,
+          "stream": 0
+        },
+        {
+          "task": "B",
+          "id": 1,
+          "rank": 1,
+          "stream": 1
+        }
+      ],
+      "initial": 56,
+      "candidates": [
+        0,
+        104,
+        96,
+        88,
+        80,
+        72,
+        64,
+        56,
+        48,
+        40,
+        32,
+        24,
+        16,
+        8
+      ],
+      "sm": 32,
+      "setup_seconds": 8.43875791458413
+    },
+    {
+      "graph": "pair",
+      "blocks": 8192,
+      "policy": "rank",
+      "order": [
+        {
+          "task": "A",
+          "id": 0,
+          "rank": 1,
+          "stream": 0
+        },
+        {
+          "task": "B",
+          "id": 1,
+          "rank": 1,
+          "stream": 1
+        }
+      ],
+      "initial": 56,
+      "candidates": [
+        0,
+        104,
+        96,
+        88,
+        80,
+        72,
+        64,
+        56,
+        48,
+        40,
+        32,
+        24,
+        16,
+        8
+      ],
+      "sm": 64,
+      "setup_seconds": 8.221796998288482
+    },
+    {
+      "graph": "dag",
+      "blocks": 512,
+      "policy": "rank",
+      "order": [
+        {
+          "task": "A",
+          "id": 1,
+          "rank": 3,
+          "stream": 0
+        },
+        {
+          "task": "B",
+          "id": 0,
+          "rank": 2,
+          "stream": 1
+        },
+        {
+          "task": "C",
+          "id": 2,
+          "rank": 2,
+          "stream": 0
+        },
+        {
+          "task": "D",
+          "id": 3,
+          "rank": 1,
+          "stream": 1
+        }
+      ],
+      "initial": 40,
+      "candidates": [
+        0,
+        104,
+        96,
+        88,
+        80,
+        72,
+        64,
+        56,
+        48,
+        40,
+        32,
+        24,
+        16,
+        8
+      ],
+      "sm": 48,
+      "setup_seconds": 6.1438322979956865
+    },
+    {
+      "graph": "dag",
+      "blocks": 512,
+      "policy": "id",
+      "order": [
+        {
+          "task": "B",
+          "id": 0,
+          "rank": 2,
+          "stream": 0
+        },
+        {
+          "task": "A",
+          "id": 1,
+          "rank": 3,
+          "stream": 1
+        },
+        {
+          "task": "C",
+          "id": 2,
+          "rank": 2,
+          "stream": 0
+        },
+        {
+          "task": "D",
+          "id": 3,
+          "rank": 1,
+          "stream": 1
+        }
+      ],
+      "initial": 56,
+      "candidates": [
+        0,
+        104,
+        96,
+        88,
+        80,
+        72,
+        64,
+        56,
+        48,
+        40,
+        32,
+        24,
+        16,
+        8
+      ],
+      "sm": 48,
+      "setup_seconds": 6.216377810109407
+    },
+    {
+      "graph": "dag",
+      "blocks": 8192,
+      "policy": "rank",
+      "order": [
+        {
+          "task": "A",
+          "id": 1,
+          "rank": 3,
+          "stream": 0
+        },
+        {
+          "task": "B",
+          "id": 0,
+          "rank": 2,
+          "stream": 1
+        },
+        {
+          "task": "C",
+          "id": 2,
+          "rank": 2,
+          "stream": 0
+        },
+        {
+          "task": "D",
+          "id": 3,
+          "rank": 1,
+          "stream": 1
+        }
+      ],
+      "initial": 40,
+      "candidates": [
+        0,
+        104,
+        96,
+        88,
+        80,
+        72,
+        64,
+        56,
+        48,
+        40,
+        32,
+        24,
+        16,
+        8
+      ],
+      "sm": 64,
+      "setup_seconds": 6.092101937159896
+    },
+    {
+      "graph": "dag",
+      "blocks": 8192,
+      "policy": "id",
+      "order": [
+        {
+          "task": "B",
+          "id": 0,
+          "rank": 2,
+          "stream": 0
+        },
+        {
+          "task": "A",
+          "id": 1,
+          "rank": 3,
+          "stream": 1
+        },
+        {
+          "task": "C",
+          "id": 2,
+          "rank": 2,
+          "stream": 0
+        },
+        {
+          "task": "D",
+          "id": 3,
+          "rank": 1,
+          "stream": 1
+        }
+      ],
+      "initial": 56,
+      "candidates": [
+        0,
+        104,
+        96,
+        88,
+        80,
+        72,
+        64,
+        56,
+        48,
+        40,
+        32,
+        24,
+        16,
+        8
+      ],
+      "sm": 88,
+      "setup_seconds": 6.071262464858592
+    }
+  ]
+}

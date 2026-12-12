@@ -1,0 +1,15 @@
+[GC setup] selected SM allocation: 66 / 48
+verified_ms,0,12.83577633,12.83059216,12.83212757,12.83254433,12.83180809,12.83551979,12.83318424,12.83462429,12.83471966,12.8320961,12.83075237,12.83507156,12.83398438,12.83267212,12.83094406,12.83420753,12.83248043,12.82982445,12.83337593,12.83347225,12.83267212,12.83267212,12.83337593,12.83279991,12.83555222,12.83279991,12.83062363,12.83238411,12.83315182,12.83244801
+Collecting data...
+Generating '/tmp/nsys-report-8afa.qdstrm'
+
+[1/1] [0%                          ] G3_circuit-id-0.nsys-rep
+[1/1] [0%                          ] G3_circuit-id-0.nsys-rep
+[1/1] [======34%                   ] G3_circuit-id-0.nsys-rep
+[1/1] [==============61%           ] G3_circuit-id-0.nsys-rep
+[1/1] [=====================88%    ] G3_circuit-id-0.nsys-rep
+[1/1] [=====================89%    ] G3_circuit-id-0.nsys-rep
+[1/1] [========================100%] G3_circuit-id-0.nsys-rep
+[1/1] [========================100%] G3_circuit-id-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/numeric_priority/trace/G3_circuit-id-0.nsys-rep

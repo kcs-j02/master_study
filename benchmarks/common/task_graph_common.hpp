@@ -41,8 +41,11 @@ enum class BenchmarkKind {
   MACHINE_LEARNING,
   HITS,
   IMAGE_PROCESSING,
-  DEEP_LEARNING
+  DEEP_LEARNING,
+  TRANSFORMER_DECODE
 };
+
+inline constexpr int kH100SmCount = 114;
 
 inline const char* benchmark_kind_name(BenchmarkKind kind) {
   switch (kind) {
@@ -52,6 +55,8 @@ inline const char* benchmark_kind_name(BenchmarkKind kind) {
     case BenchmarkKind::HITS: return "KESCO B7 HITS";
     case BenchmarkKind::IMAGE_PROCESSING: return "KESCO B8 Image Processing";
     case BenchmarkKind::DEEP_LEARNING: return "KESCO B10 Deep Learning";
+    case BenchmarkKind::TRANSFORMER_DECODE:
+      return "LLM-style Transformer Decode (synthetic weights)";
     case BenchmarkKind::SYNTHETIC: return "synthetic LIGHT/HEAVY";
   }
   return "unknown";
@@ -72,6 +77,9 @@ inline BenchmarkKind benchmark_kind_from_path(const std::string& path) {
   }
   if (path.find("deep_learning") != std::string::npos) {
     return BenchmarkKind::DEEP_LEARNING;
+  }
+  if (path.find("transformer_decode") != std::string::npos) {
+    return BenchmarkKind::TRANSFORMER_DECODE;
   }
   if (path.find("BENCHMARK_hits") != std::string::npos ||
       path.find("/hits.stg") != std::string::npos) {

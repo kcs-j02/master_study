@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="450" viewBox="0 0 1500 450">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#466273"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans CJK JP", "Yu Gothic", sans-serif; fill: #183044; }
+      .input { fill: #f1f3f5; stroke: #71808a; stroke-width: 3; rx: 16; }
+      .blur { fill: #eaf5f6; stroke: #087f8c; stroke-width: 3; rx: 16; }
+      .edge { fill: #fff1e8; stroke: #c65d21; stroke-width: 3; rx: 16; }
+      .adjust { fill: #eef0fb; stroke: #6669a7; stroke-width: 3; rx: 16; }
+      .combine { fill: #eaf4e9; stroke: #4a8250; stroke-width: 3; rx: 16; }
+      .arrow { fill: none; stroke: #466273; stroke-width: 4; marker-end: url(#arrow); }
+      .label { font-size: 21px; font-weight: 600; text-anchor: middle; }
+      .small { font-size: 17px; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect x="20" y="180" width="150" height="78" class="input"/>
+  <text x="95" y="212" class="label">入力画像</text>
+  <text x="95" y="239" class="small">合成データ</text>
+
+  <rect x="230" y="45" width="210" height="78" class="blur"/>
+  <text x="335" y="77" class="label">0 Gaussian Blur</text>
+  <text x="335" y="104" class="small">small / 3×3</text>
+  <rect x="230" y="180" width="210" height="78" class="blur"/>
+  <text x="335" y="212" class="label">1 Gaussian Blur</text>
+  <text x="335" y="239" class="small">large / 5×5</text>
+  <rect x="230" y="315" width="210" height="78" class="blur"/>
+  <text x="335" y="347" class="label">2 Gaussian Blur</text>
+  <text x="335" y="374" class="small">unsharp / 3×3</text>
+
+  <rect x="500" y="45" width="200" height="78" class="edge"/>
+  <text x="600" y="77" class="label">3 Sobel</text>
+  <text x="600" y="104" class="small">small側のエッジ</text>
+  <rect x="500" y="180" width="200" height="78" class="edge"/>
+  <text x="600" y="212" class="label">4 Sobel</text>
+  <text x="600" y="239" class="small">large側のエッジ</text>
+  <rect x="500" y="315" width="200" height="78" class="adjust"/>
+  <text x="600" y="347" class="label">8 Unsharp mask</text>
+  <text x="600" y="374" class="small">輪郭を強調</text>
+
+  <rect x="755" y="145" width="115" height="65" class="adjust"/>
+  <text x="812" y="184" class="label">5 Max</text>
+  <rect x="755" y="230" width="115" height="65" class="adjust"/>
+  <text x="812" y="269" class="label">6 Min</text>
+  <rect x="920" y="180" width="150" height="78" class="adjust"/>
+  <text x="995" y="212" class="label">7 Extend</text>
+  <text x="995" y="239" class="small">コントラスト調整</text>
+
+  <rect x="1100" y="270" width="175" height="78" class="combine"/>
+  <text x="1187" y="302" class="label">9 Combine</text>
+  <text x="1187" y="329" class="small">中間画像を合成</text>
+  <rect x="1285" y="95" width="195" height="88" class="combine"/>
+  <text x="1382" y="130" class="label">10 Combine</text>
+  <text x="1382" y="159" class="small">最終合成画像</text>
+
+  <path d="M170 219 H195 V84 H230" class="arrow"/>
+  <path d="M170 219 H230" class="arrow"/>
+  <path d="M170 219 H195 V354 H230" class="arrow"/>
+  <path d="M440 84 H500" class="arrow"/>
+  <path d="M440 219 H500" class="arrow"/>
+  <path d="M440 354 H500" class="arrow"/>
+  <path d="M700 219 H730 V177 H755" class="arrow"/>
+  <path d="M700 219 H730 V262 H755" class="arrow"/>
+  <path d="M870 177 H900 V219 H920" class="arrow"/>
+  <path d="M870 262 H900 V219 H920" class="arrow"/>
+  <path d="M1070 219 H1085 V309 H1100" class="arrow"/>
+  <path d="M700 354 H1055 V309 H1100" class="arrow"/>
+  <path d="M700 84 H760 V35 H1250 V139 H1285" class="arrow"/>
+  <path d="M1275 309 H1285 V163" class="arrow"/>
+</svg>

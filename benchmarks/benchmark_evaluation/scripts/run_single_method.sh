@@ -63,6 +63,9 @@ if (( $# > 0 )); then
   benchmarks=("$@")
 else
   benchmarks=("${ALL_BENCHMARKS[@]}")
+  if [[ "${STG_INCLUDE_TRANSFORMER_DECODE:-0}" == 1 ]]; then
+    benchmarks+=("${OPTIONAL_BENCHMARKS[@]}")
+  fi
 fi
 
 for benchmark in "${benchmarks[@]}"; do

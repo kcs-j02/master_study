@@ -1,0 +1,9 @@
+benchmark,method,status,runs,warmup_runs,validation_status,validation_runs,validation_checks_per_run,max_validation_abs_error,mean_gpu_kernel_ms,min_gpu_kernel_ms,max_gpu_kernel_ms,median_gpu_kernel_ms,stddev_gpu_kernel_ms,ci95_gpu_kernel_ms,note
+hits,sequential_method,ok,33,3,PASS,33,22,9.41753e-06,644.423700,644.199000,644.577000,644.451000,0.100406,0.037492,shared task-graph benchmark input
+image_processing,sequential_method,ok,33,3,PASS,33,24,1.19209e-07,497.727900,492.655000,502.115000,498.431500,2.572856,0.960719,shared task-graph benchmark input
+hits,existing_method,ok,33,3,PASS,33,22,9.41753e-06,582.859300,581.235000,625.080000,581.411000,7.974508,2.977727,shared task-graph benchmark input
+image_processing,existing_method,ok,33,3,PASS,33,24,1.19209e-07,443.336767,382.646000,479.307000,447.035500,25.371079,9.473706,shared task-graph benchmark input
+hits,existing_method_green_context,ok,33,3,PASS,33,22,9.41753e-06,582.876167,579.891000,622.604000,580.039500,10.796731,4.031561,shared task-graph benchmark input
+image_processing,existing_method_green_context,ok,33,3,PASS,33,24,1.19209e-07,453.092367,406.639000,505.558000,458.314500,24.262882,9.059899,shared task-graph benchmark input
+hits,proposed_method,ok,33,3,PASS,33,22,9.41753e-06,334.436500,328.365000,371.210000,328.568000,12.979619,4.846664,shared task-graph benchmark input
+image_processing,proposed_method,ok,33,3,PASS,33,24,1.19209e-07,438.820500,400.019000,485.733000,449.566000,23.700431,8.849876,shared task-graph benchmark input

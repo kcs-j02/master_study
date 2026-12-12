@@ -1,0 +1,15 @@
+[normal stream mode] no Green Context
+verified_ms,0,0.2260800004,0.227008,0.2264000028,0.2274239957,0.2263360023,0.2273280025,0.2273920029,0.2274239957,0.2267840058,0.2259840071,0.2259519994,0.2270720005,0.226879999,0.2261119932,0.2262720019,0.227008,0.2262399942,0.2262720019,0.2270399928,0.2264959961,0.2262080014,0.2263679951,0.2272959948,0.2268159986,0.2261440009,0.227264002,0.2273599952,0.2267200053,0.2264640033,0.2260800004
+Collecting data...
+Generating '/tmp/nsys-report-0bec.qdstrm'
+
+[1/1] [0%                          ] movie-nogc-0.nsys-rep
+[1/1] [0%                          ] movie-nogc-0.nsys-rep
+[1/1] [=====32%                    ] movie-nogc-0.nsys-rep
+[1/1] [==============61%           ] movie-nogc-0.nsys-rep
+[1/1] [=====================89%    ] movie-nogc-0.nsys-rep
+[1/1] [======================90%   ] movie-nogc-0.nsys-rep
+[1/1] [========================100%] movie-nogc-0.nsys-rep
+[1/1] [========================100%] movie-nogc-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/public_priority/controls/trace/movie-nogc-0.nsys-rep

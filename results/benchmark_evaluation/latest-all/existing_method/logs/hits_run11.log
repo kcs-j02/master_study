@@ -8,16 +8,17 @@ task_grid     : 64 blocks
 task_SM_limit : 64 SM
 [normal stream setup] 2 streams, no Green Context
 validation_status: PASS
-validation_checks: 20
-validation_max_abs_error: 8.46386e-06
+validation_checks: 22
+validation_max_abs_error: 8.64267e-06
 validation_detail: deterministic reference samples and pipeline invariants
+validation_failure_count: 0
 mode: existing_method
 ========== Bench Result ==========
-total_ms:                  587.203 ms
-task DFG construction:     0.01945 ms
-task levelization:         0.01007 ms
-task assignment:           0.03312 ms
-resource allocation:       0.13039 ms
-gpu_submit_wait_ms:        291.091 ms
-gpu_kernel_ms:             290.96 ms
+total_ms:                  621.491 ms
+task DFG construction:     0.00964 ms
+task levelization:         0.00551 ms
+task assignment:           0.01208 ms
+resource allocation:       0.123481 ms
+gpu_submit_wait_ms:        307.397 ms
+gpu_kernel_ms:             307.271 ms
 ==================================

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="230" viewBox="0 0 1120 230" font-family="Noto Sans CJK JP, sans-serif">
+  <defs>
+    <marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#385669"/></marker>
+  </defs>
+  <rect x="0" y="4" width="1120" height="102" rx="10" fill="#edf4f7"/>
+  <rect x="0" y="124" width="1120" height="102" rx="10" fill="#fff1e6"/>
+  <g text-anchor="middle" font-size="21" font-weight="bold" fill="#123047">
+    <text x="100" y="48">Stream 0</text><text x="100" y="77" font-size="17">通常</text>
+    <text x="100" y="168" fill="#9e4616">Stream 1</text><text x="100" y="197" font-size="17" fill="#9e4616">SM配分の対象</text>
+    <rect x="205" y="17" width="237" height="76" rx="8" fill="#087f8c"/>
+    <rect x="525" y="17" width="237" height="76" rx="8" fill="#087f8c"/>
+    <rect x="205" y="137" width="237" height="76" rx="8" fill="#a64b1b"/>
+    <rect x="845" y="137" width="237" height="76" rx="8" fill="#a64b1b"/>
+    <g fill="white">
+      <text x="323" y="50">A　履歴の集約</text><text x="643" y="50">C　負の値を0に</text>
+      <text x="323" y="170">B　履歴の集約</text><text x="963" y="170">D　内積を計算</text>
+      <g font-size="17" font-weight="normal">
+        <text x="323" y="78">重要度 3</text><text x="643" y="78">重要度 2</text>
+        <text x="323" y="198">重要度 2</text><text x="963" y="198">重要度 1</text>
+      </g>
+    </g>
+  </g>
+  <g stroke="#385669" stroke-width="3" fill="none" marker-end="url(#end)">
+    <path d="M442 55H518"/><path d="M442 175H837"/><path d="M762 55H963V130"/>
+  </g>
+  <text x="979" y="88" font-size="17" fill="#385669">Cの完了待ち</text>
+</svg>

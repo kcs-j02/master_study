@@ -1,0 +1,163 @@
+===== STG summary =====
+num_tasks     : 35
+light_tasks   : 25
+heavy_tasks   : 10
+sum_proc_time : 4855
+workload       : KESCO B7 HITS
+task_grid     : 64 blocks
+task_SM_limit : 64 SM
+
+===== Task importance =====
+task 0 : importance=2435
+task 1 : importance=2433
+task 2 : importance=2007
+task 3 : importance=2007
+task 4 : importance=1956
+task 5 : importance=1956
+task 6 : importance=1949
+task 7 : importance=1948
+task 8 : importance=1946
+task 9 : importance=1520
+task 10 : importance=1520
+task 11 : importance=1469
+task 12 : importance=1469
+task 13 : importance=1462
+task 14 : importance=1461
+task 15 : importance=1459
+task 16 : importance=1033
+task 17 : importance=1033
+task 18 : importance=982
+task 19 : importance=982
+task 20 : importance=975
+task 21 : importance=974
+task 22 : importance=972
+task 23 : importance=546
+task 24 : importance=546
+task 25 : importance=495
+task 26 : importance=495
+task 27 : importance=488
+task 28 : importance=487
+task 29 : importance=485
+task 30 : importance=59
+task 31 : importance=59
+task 32 : importance=8
+task 33 : importance=8
+task 34 : importance=1
+===========================
+
+===== All SM allocation candidates =====
+smaller estimated makespan is better
+Stream=1 SM=           [114] estimated_makespan=317.717  <-- BEST FOR 1 STREAM
+Stream=2 SM=         [34,80] estimated_makespan=158.828  <-- BEST FOR 2 STREAM
+Stream=3 SM=      [18,16,80] estimated_makespan=157.393  <-- BEST FOR 3 STREAM
+Stream=4 SM=   [18,16,40,40] estimated_makespan=157.393  <-- BEST FOR 4 STREAM
+Stream=5 SM=[18,16,24,24,32] estimated_makespan=157.393  <-- BEST FOR 5 STREAM
+
+===== Best result for each Stream count =====
+Stream=1 SM=           [114] estimated_makespan=317.717
+Stream=2 SM=         [34,80] estimated_makespan=158.828
+Stream=3 SM=      [18,16,80] estimated_makespan=157.393  <-- SELECTED
+Stream=4 SM=   [18,16,40,40] estimated_makespan=157.393
+Stream=5 SM=[18,16,24,24,32] estimated_makespan=157.393
+=============================================
+
+===== Proposed configuration =====
+max_stream_count   : 5
+stream_count       : 3
+selected SM        : [18,16,80]
+prediction unit    : ms (offline profile)
+estimated makespan : 157.393
+sequential estimate: 317.717
+estimated speedup  : 2.01862 x
+estimated reduction: 50.4613 %
+[GC setup] selected SM allocation: 18 / 16 / 80
+
+===== Runtime Resource State: initial =====
+stream[0] [normal] SM=18, stream=0x5599fb9f9df0, green_ctx=0
+stream[1] [GC] SM=16, stream=0x5599fb9de380, green_ctx=0x5599fb9de930
+stream[2] [GC] SM=80, stream=0x5599fb9f6dc0, green_ctx=0x5599fb9ec3c0
+=============================================
+[GC released] stream[2], returned SM=80, current normal SM=98
+[GC released] stream[1], returned SM=16, current normal SM=114
+
+===== Runtime Resource State: after dynamic GC release =====
+stream[0] [normal] SM=114, stream=0x5599fb9f9df0, green_ctx=0
+stream[1] [GC] SM=0, stream=0, green_ctx=0
+stream[2] [GC] SM=0, stream=0, green_ctx=0
+=============================================
+[CHECK] all GC streams released
+[CHECK] final normal SM=114
+validation_status: PASS
+validation_checks: 62
+validation_max_abs_error: 3.98123e-07
+validation_detail: deterministic reference samples and pipeline invariants
+validation_failure_count: 0
+validation_diagnostic: hits_authority_sum=9.999998808e-01
+validation_diagnostic: hits_hub_sum=9.999997020e-01
+validation_diagnostic: hits_invalid_element_count=0
+validation_diagnostic: hits_max_authority_hub_abs_diff=2.910383046e-11
+validation_diagnostic: hits_sample[0] authority=1.260245772e-04 hub=1.260245772e-04
+validation_diagnostic: hits_sample[1] authority=1.229605841e-04 hub=1.229605841e-04
+validation_diagnostic: hits_sample[96] authority=1.226110180e-04 hub=1.226110035e-04
+validation_diagnostic: hits_sample[97] authority=1.182720662e-04 hub=1.182720589e-04
+validation_diagnostic: hits_sample[4096] authority=1.186422232e-04 hub=1.186422014e-04
+validation_diagnostic: hits_sample[8191] authority=1.184262874e-04 hub=1.184262874e-04
+validation_diagnostic: hits_iteration_1_authority_invalid_count=0
+validation_diagnostic: hits_iteration_1_authority_sum=1.000000001e+00
+validation_diagnostic: hits_iteration_1_authority_cpu_max_abs_error=7.252579559e-12
+validation_diagnostic: hits_iteration_1_authority_cpu_max_rel_error=5.255031011e-08
+validation_diagnostic: hits_iteration_1_hub_invalid_count=0
+validation_diagnostic: hits_iteration_1_hub_sum=1.000000001e+00
+validation_diagnostic: hits_iteration_1_hub_cpu_max_abs_error=7.252579559e-12
+validation_diagnostic: hits_iteration_1_hub_cpu_max_rel_error=5.255031011e-08
+validation_diagnostic: hits_iteration_2_authority_invalid_count=0
+validation_diagnostic: hits_iteration_2_authority_sum=9.999998429e-01
+validation_diagnostic: hits_iteration_2_authority_cpu_max_abs_error=4.334945177e-11
+validation_diagnostic: hits_iteration_2_authority_cpu_max_rel_error=2.619928810e-07
+validation_diagnostic: hits_iteration_2_hub_invalid_count=0
+validation_diagnostic: hits_iteration_2_hub_sum=9.999999230e-01
+validation_diagnostic: hits_iteration_2_hub_cpu_max_abs_error=2.879753654e-11
+validation_diagnostic: hits_iteration_2_hub_cpu_max_rel_error=1.852385534e-07
+validation_diagnostic: hits_iteration_3_authority_invalid_count=0
+validation_diagnostic: hits_iteration_3_authority_sum=1.000000155e+00
+validation_diagnostic: hits_iteration_3_authority_cpu_max_abs_error=4.150454644e-11
+validation_diagnostic: hits_iteration_3_authority_cpu_max_rel_error=3.106096206e-07
+validation_diagnostic: hits_iteration_3_hub_invalid_count=0
+validation_diagnostic: hits_iteration_3_hub_sum=9.999997659e-01
+validation_diagnostic: hits_iteration_3_hub_cpu_max_abs_error=5.163437446e-11
+validation_diagnostic: hits_iteration_3_hub_cpu_max_rel_error=3.981234437e-07
+validation_diagnostic: hits_iteration_4_authority_invalid_count=0
+validation_diagnostic: hits_iteration_4_authority_sum=1.000000002e+00
+validation_diagnostic: hits_iteration_4_authority_cpu_max_abs_error=2.437311553e-11
+validation_diagnostic: hits_iteration_4_authority_cpu_max_rel_error=1.884939659e-07
+validation_diagnostic: hits_iteration_4_hub_invalid_count=0
+validation_diagnostic: hits_iteration_4_hub_sum=9.999999179e-01
+validation_diagnostic: hits_iteration_4_hub_cpu_max_abs_error=3.210083848e-11
+validation_diagnostic: hits_iteration_4_hub_cpu_max_rel_error=2.425865752e-07
+validation_diagnostic: hits_iteration_5_authority_invalid_count=0
+validation_diagnostic: hits_iteration_5_authority_sum=9.999999984e-01
+validation_diagnostic: hits_iteration_5_authority_cpu_max_abs_error=2.214417590e-11
+validation_diagnostic: hits_iteration_5_authority_cpu_max_rel_error=1.799261577e-07
+validation_diagnostic: hits_iteration_5_hub_invalid_count=0
+validation_diagnostic: hits_iteration_5_hub_sum=9.999999229e-01
+validation_diagnostic: hits_iteration_5_hub_cpu_max_abs_error=3.315532313e-11
+validation_diagnostic: hits_iteration_5_hub_cpu_max_rel_error=2.621664342e-07
+stream comparison CSV: stream_plots/hits_stream_makespan.csv
+mode: proposed
+===== Proposed Method Stage Times [seconds] =====
+stage_1_stg_analysis_seconds: 0.000107438 s
+stage_2_task_importance_seconds: 0.000018550 s
+stage_3_stream_placement_seconds: 0.000095869 s
+stage_4_sm_allocation_seconds: 0.002319508 s
+stage_5_green_context_execution_seconds: 0.005220167 s
+=================================================
+========== Bench Result ==========
+total_ms:                  266.764 ms
+stage 1 STG analysis:      0.107438 ms
+stage 2 task importance:   0.01855 ms
+stage 3 stream placement:  0.095869 ms
+stage 4 SM allocation:     2.31951 ms
+stage 5 GC execution:      5.22017 ms
+gpu_submit_wait_ms:        1.23875 ms
+gpu_kernel_ms:             1.09318 ms
+==================================

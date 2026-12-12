@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="470" viewBox="0 0 1450 470">
+  <style>
+    text { font-family: "Noto Sans CJK JP", "Yu Gothic", sans-serif; fill: #183044; }
+    .axis { stroke: #8a9aa5; stroke-width: 2; }
+    .grid { stroke: #d7dfe4; stroke-width: 1.5; }
+    .baseline { stroke: #c65d21; stroke-width: 3; stroke-dasharray: 9 7; }
+    .existing { fill: #607786; }
+    .green { fill: #087f8c; }
+    .proposed { fill: #c65d21; }
+    .group { font-size: 24px; font-weight: 700; }
+    .method { font-size: 19px; font-weight: 700; }
+    .description { font-size: 14px; fill: #526879; }
+    .value { font-size: 19px; font-weight: 700; }
+    .tick { font-size: 16px; text-anchor: middle; fill: #526879; }
+    .note { font-size: 17px; fill: #a64b18; }
+  </style>
+
+  <text x="1005" y="31" class="note">破線：Sequential = 1.0×</text>
+
+  <line x1="635" y1="55" x2="635" y2="430" class="axis"/>
+  <line x1="635" y1="430" x2="1375" y2="430" class="axis"/>
+  <line x1="820" y1="55" x2="820" y2="430" class="grid"/>
+  <line x1="1005" y1="55" x2="1005" y2="430" class="baseline"/>
+  <line x1="1190" y1="55" x2="1190" y2="430" class="grid"/>
+  <line x1="1375" y1="55" x2="1375" y2="430" class="grid"/>
+
+  <text x="30" y="77" class="group">HITS</text>
+  <text x="30" y="111" class="method">Existing</text>
+  <text x="30" y="132" class="description">根をRound-robin配置、後続は先行Streamを継承（時間を配置判断に使わない）</text>
+  <rect x="635" y="96" width="406" height="26" rx="5" class="existing"/>
+  <text x="1052" y="115" class="value">1.10×</text>
+  <text x="30" y="159" class="method">Existing + GC</text>
+  <text x="30" y="180" class="description">Existingと同じStream配置 + Green ContextでSM資源を分割</text>
+  <rect x="635" y="144" width="410" height="26" rx="5" class="green"/>
+  <text x="1056" y="163" class="value">1.11×</text>
+  <text x="30" y="207" class="method">Proposed</text>
+  <text x="30" y="228" class="description">事前実測モデルから処理時間を推定し、bottom level優先・最小EFTへ配置</text>
+  <rect x="635" y="192" width="718" height="26" rx="5" class="proposed"/>
+  <text x="1364" y="211" class="value">1.94×</text>
+
+  <text x="30" y="263" class="group">Image Processing</text>
+  <text x="30" y="297" class="method">Existing</text>
+  <text x="30" y="318" class="description">根をRound-robin配置、後続は先行Streamを継承（時間を配置判断に使わない）</text>
+  <rect x="635" y="282" width="405" height="26" rx="5" class="existing"/>
+  <text x="1051" y="301" class="value">1.10×</text>
+  <text x="30" y="345" class="method">Existing + GC</text>
+  <text x="30" y="366" class="description">Existingと同じStream配置 + Green ContextでSM資源を分割</text>
+  <rect x="635" y="330" width="397" height="26" rx="5" class="green"/>
+  <text x="1043" y="349" class="value">1.07×</text>
+  <text x="30" y="393" class="method">Proposed</text>
+  <text x="30" y="414" class="description">事前実測モデルから処理時間を推定し、bottom level優先・最小EFTへ配置</text>
+  <rect x="635" y="378" width="448" height="26" rx="5" class="proposed"/>
+  <text x="1094" y="397" class="value">1.21×</text>
+
+  <text x="635" y="455" class="tick">0.0×</text>
+  <text x="820" y="455" class="tick">0.5×</text>
+  <text x="1005" y="455" class="tick">1.0×</text>
+  <text x="1190" y="455" class="tick">1.5×</text>
+  <text x="1375" y="455" class="tick">2.0×</text>
+</svg>

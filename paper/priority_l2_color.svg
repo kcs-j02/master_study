@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="300" viewBox="0 0 1140 300" font-family="Noto Sans CJK JP, sans-serif">
+<rect x="28" y="6" width="20" height="20" rx="3" fill="#087f8c"/>
+<text x="58" y="23" font-size="17" fill="#183044" text-anchor="start" font-weight="500">A　画像1の色変換</text>
+<rect x="262" y="6" width="20" height="20" rx="3" fill="#ad4d19"/>
+<text x="292" y="23" font-size="17" fill="#183044" text-anchor="start" font-weight="500">B　画像2の色変換</text>
+<rect x="500" y="6" width="20" height="20" rx="3" fill="#415f9b"/>
+<text x="530" y="23" font-size="17" fill="#183044" text-anchor="start" font-weight="500">C　階調圧縮</text>
+<rect x="727" y="6" width="20" height="20" rx="3" fill="#6c4d89"/>
+<text x="757" y="23" font-size="17" fill="#183044" text-anchor="start" font-weight="500">D　合成</text>
+<path d="M192.0,41 V263" stroke="#c9d8df" stroke-width="1.5"/>
+<text x="192.0" y="286" font-size="16" fill="#183044" text-anchor="middle" font-weight="500">0.0</text>
+<path d="M318.0,41 V263" stroke="#c9d8df" stroke-width="1.5"/>
+<text x="318.0" y="286" font-size="16" fill="#183044" text-anchor="middle" font-weight="500">0.5</text>
+<path d="M444.0,41 V263" stroke="#c9d8df" stroke-width="1.5"/>
+<text x="444.0" y="286" font-size="16" fill="#183044" text-anchor="middle" font-weight="500">1.0</text>
+<path d="M570.0,41 V263" stroke="#c9d8df" stroke-width="1.5"/>
+<text x="570.0" y="286" font-size="16" fill="#183044" text-anchor="middle" font-weight="500">1.5</text>
+<path d="M696.0,41 V263" stroke="#c9d8df" stroke-width="1.5"/>
+<text x="696.0" y="286" font-size="16" fill="#183044" text-anchor="middle" font-weight="500">2.0</text>
+<path d="M822.0,41 V263" stroke="#c9d8df" stroke-width="1.5"/>
+<text x="822.0" y="286" font-size="16" fill="#183044" text-anchor="middle" font-weight="500">2.5</text>
+<path d="M948.0,41 V263" stroke="#c9d8df" stroke-width="1.5"/>
+<text x="948.0" y="286" font-size="16" fill="#183044" text-anchor="middle" font-weight="500">3.0</text>
+<text x="1015" y="286" font-size="16" fill="#183044" text-anchor="start" font-weight="500">経過時間（ms）</text>
+<text x="10" y="100" font-size="23" fill="#183044" text-anchor="start" font-weight="700">B先</text>
+<text x="174" y="78" font-size="17" fill="#183044" text-anchor="end" font-weight="500">Stream 0</text>
+<rect x="192.0" y="55" width="810" height="32" rx="3" fill="#ebf1f5"/>
+<text x="174" y="118" font-size="17" fill="#183044" text-anchor="end" font-weight="500">Stream 1</text>
+<rect x="192.0" y="95" width="810" height="32" rx="3" fill="#ebf1f5"/>
+<rect x="194.7245736" y="55" width="668.4923448" height="32" rx="3" fill="#087f8c"/>
+<text x="528.970746" y="78" font-size="18" fill="white" text-anchor="middle" font-weight="700">A</text>
+<rect x="192.0" y="95" width="727.5503676" height="32" rx="3" fill="#ad4d19"/>
+<text x="555.7751837999999" y="118" font-size="18" fill="white" text-anchor="middle" font-weight="700">B</text>
+<rect x="864.0424115999999" y="55" width="39.16909080000005" height="32" rx="3" fill="#415f9b"/>
+<text x="883.626957" y="78" font-size="18" fill="white" text-anchor="middle" font-weight="700">C</text>
+<rect x="920.3005968" y="95" width="53.17693079999992" height="32" rx="3" fill="#6c4d89"/>
+<text x="946.8890621999999" y="118" font-size="18" fill="white" text-anchor="middle" font-weight="700">D</text>
+<text x="1015" y="100" font-size="19" fill="#183044" text-anchor="start" font-weight="700">3.101 ms</text>
+<path d="M973.4775275999999,50 V132" stroke="#455967" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="10" y="212" font-size="23" fill="#183044" text-anchor="start" font-weight="700">A先</text>
+<text x="174" y="190" font-size="17" fill="#183044" text-anchor="end" font-weight="500">Stream 0</text>
+<rect x="192.0" y="167" width="810" height="32" rx="3" fill="#ebf1f5"/>
+<text x="174" y="230" font-size="17" fill="#183044" text-anchor="end" font-weight="500">Stream 1</text>
+<rect x="192.0" y="207" width="810" height="32" rx="3" fill="#ebf1f5"/>
+<rect x="192.0" y="167" width="244.2535284" height="32" rx="3" fill="#087f8c"/>
+<text x="314.1267642" y="190" font-size="18" fill="white" text-anchor="middle" font-weight="700">A</text>
+<rect x="195.3213516" y="207" width="476.4966107999999" height="32" rx="3" fill="#ad4d19"/>
+<text x="433.569657" y="230" font-size="18" fill="white" text-anchor="middle" font-weight="700">B</text>
+<rect x="437.2104564" y="167" width="67.53846120000003" height="32" rx="3" fill="#415f9b"/>
+<text x="470.979687" y="190" font-size="18" fill="white" text-anchor="middle" font-weight="700">C</text>
+<rect x="672.5679227999999" y="207" width="50.512778400000116" height="32" rx="3" fill="#6c4d89"/>
+<text x="697.824312" y="230" font-size="18" fill="white" text-anchor="middle" font-weight="700">D</text>
+<text x="1015" y="212" font-size="19" fill="#183044" text-anchor="start" font-weight="700">2.107 ms</text>
+<path d="M723.0807012,162 V244" stroke="#455967" stroke-width="2" stroke-dasharray="4 3"/>
+</svg>

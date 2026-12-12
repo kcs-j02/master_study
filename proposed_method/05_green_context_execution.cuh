@@ -1,12 +1,14 @@
 #pragma once
 
 #include <cuda_runtime.h>
+#include <nvtx3/nvtx3.hpp>
 #include <taskflow/taskflow.hpp>
 
 #include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <cstddef>
+#include <cstdlib>
 #include <iostream>
 #include <limits>
 #include <mutex>
@@ -79,6 +81,9 @@ struct GreenContextExecutionOptions {
       kSchedulingReferenceSmCount;
 
   bool release_completed_contexts_during_execution = false;
+#ifdef STG_IMAGE_DIAGNOSTIC
+  int first_blur = -1;
+#endif
 };
 
 
@@ -88,6 +93,9 @@ struct GreenContextExecutionResult {
   double gpu_submit_wait_ms = 0.0;
 
   double gpu_kernel_ms = 0.0;
+#ifdef STG_IMAGE_DIAGNOSTIC
+  std::unordered_map<int, double> task_end_ms;
+#endif
 };
 
 
@@ -1781,6 +1789,15 @@ inline void launch_configured_task_kernel(
     if (kesco_workspace == nullptr) {
       throw std::invalid_argument("KESCO task requires a benchmark workspace");
     }
+    static const bool profile_image_tasks =
+        std::getenv("STG_PROFILE_IMAGE_TASKS") != nullptr;
+    if (profile_image_tasks &&
+        task.benchmark_kind == stg::BenchmarkKind::IMAGE_PROCESSING) {
+      const std::string label = "stg-image-task-" + std::to_string(task.id);
+      const nvtx3::scoped_range range{label.c_str()};
+      stg::kesco::launch(task, *kesco_workspace, stream);
+      return;
+    }
     stg::kesco::launch(task, *kesco_workspace, stream);
     return;
   }
@@ -2950,6 +2967,12 @@ execute_with_green_context(
           stream_task_order,
           task_nodes
       );
+#ifdef STG_IMAGE_DIAGNOSTIC
+  // Order CPU submissions only. No extra GPU wait is created here.
+  if (options.first_blur > 0) {
+    task_nodes.at(options.first_blur).precede(task_nodes.at(3 - options.first_blur));
+  }
+#endif
 
 
   /*
@@ -3047,6 +3070,9 @@ execute_with_green_context(
     );
 
 
+#ifdef STG_IMAGE_DIAGNOSTIC
+    result.task_end_ms.emplace(task.id, stop_ms);
+#endif
     first_kernel_start_ms =
         std::min(
             first_kernel_start_ms,

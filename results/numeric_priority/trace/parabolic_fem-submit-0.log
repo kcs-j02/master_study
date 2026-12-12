@@ -1,0 +1,15 @@
+[GC setup] selected SM allocation: 66 / 48
+verified_ms,0,2.68521595,2.681983948,2.683135986,2.681184053,2.680927992,2.682751894,2.681983948,2.681119919,2.682784081,2.683392048,2.680991888,2.681632042,2.681632042,2.682048082,2.684607983,2.681344032,2.680032015,2.680799961,2.68137598,2.686847925,2.680896044,2.681024075,2.68166399,2.681056023,2.681312084,2.681279898,2.6805439,2.681440115,2.681344032,2.681440115
+Collecting data...
+Generating '/tmp/nsys-report-a953.qdstrm'
+
+[1/1] [0%                          ] parabolic_fem-submit-0.nsys-rep
+[1/1] [0%                          ] parabolic_fem-submit-0.nsys-rep
+[1/1] [=====30%                    ] parabolic_fem-submit-0.nsys-rep
+[1/1] [=============60%            ] parabolic_fem-submit-0.nsys-rep
+[1/1] [======================90%   ] parabolic_fem-submit-0.nsys-rep
+[1/1] [======================91%   ] parabolic_fem-submit-0.nsys-rep
+[1/1] [========================100%] parabolic_fem-submit-0.nsys-rep
+[1/1] [========================100%] parabolic_fem-submit-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/numeric_priority/trace/parabolic_fem-submit-0.nsys-rep

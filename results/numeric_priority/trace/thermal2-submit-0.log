@@ -1,0 +1,15 @@
+[GC setup] selected SM allocation: 66 / 48
+verified_ms,0,6.181183815,6.179743767,6.179488182,6.179840088,6.172128201,6.172255993,6.171072006,6.170368195,6.169919968,6.169216156,6.171423912,6.172192097,6.171584129,6.170944214,6.170207977,6.1707201,6.171648026,6.170591831,6.171040058,6.170783997,6.173215866,6.171775818,6.17145586,6.170815945,6.174335957,6.175231934,6.171520233,6.171616077,6.170944214,6.171616077
+Collecting data...
+Generating '/tmp/nsys-report-f58b.qdstrm'
+
+[1/1] [0%                          ] thermal2-submit-0.nsys-rep
+[1/1] [0%                          ] thermal2-submit-0.nsys-rep
+[1/1] [=====32%                    ] thermal2-submit-0.nsys-rep
+[1/1] [==============61%           ] thermal2-submit-0.nsys-rep
+[1/1] [=====================89%    ] thermal2-submit-0.nsys-rep
+[1/1] [======================90%   ] thermal2-submit-0.nsys-rep
+[1/1] [========================100%] thermal2-submit-0.nsys-rep
+[1/1] [========================100%] thermal2-submit-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/numeric_priority/trace/thermal2-submit-0.nsys-rep

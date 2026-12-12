@@ -17,6 +17,12 @@ FIGURES = OUTPUT / "figures"
 TABLES = OUTPUT / "tables"
 
 VARIANTS = ["full", "no_importance", "no_sm_allocation", "no_stream_placement"]
+VARIANT_COLORS = {
+    "full": "#CC6677",
+    "no_importance": "#4477AA",
+    "no_sm_allocation": "#EE7733",
+    "no_stream_placement": "#228833",
+}
 LABELS = {
     "full": "Full",
     "no_importance": "No importance",
@@ -61,6 +67,9 @@ def plot_application_times(rows):
             yerr=errors,
             capsize=3,
             label=LABELS[variant],
+            color=VARIANT_COLORS[variant],
+            edgecolor="#333333",
+            linewidth=0.35,
         )
     axis.set_xticks(x)
     axis.set_xticklabels(benchmarks, rotation=25, ha="right")
@@ -97,6 +106,9 @@ def plot_relative_change(rows):
             changes,
             0.25,
             label=LABELS[variant],
+            color=VARIANT_COLORS[variant],
+            edgecolor="#333333",
+            linewidth=0.35,
         )
     axis.axhline(0, color="black", linewidth=0.8)
     axis.set_xticks(x)

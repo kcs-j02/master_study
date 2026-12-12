@@ -1,0 +1,16 @@
+[normal stream mode] no Green Context
+verified_ms,0,8.890432358,8.889439583,8.888319969,8.890720367,8.889120102,8.888192177,8.889951706,8.889183998,8.889856339,8.886624336,8.887871742,8.886688232,8.889280319,8.887519836,8.887871742,8.887424469,8.886367798,8.885951996,8.888095856,8.888735771,8.899071693,8.900383949,8.902303696,8.900223732,8.899488449,8.900256157,8.900447845,8.900192261,8.90048027,8.899776459
+Collecting data...
+Generating '/tmp/nsys-report-9256.qdstrm'
+
+[1/1] [0%                          ] G3_circuit-nogc-0.nsys-rep
+[1/1] [0%                          ] G3_circuit-nogc-0.nsys-rep
+[1/1] [=====31%                    ] G3_circuit-nogc-0.nsys-rep
+[1/1] [=============60%            ] G3_circuit-nogc-0.nsys-rep
+[1/1] [=====================88%    ] G3_circuit-nogc-0.nsys-rep
+[1/1] [=====================89%    ] G3_circuit-nogc-0.nsys-rep
+[1/1] [======================90%   ] G3_circuit-nogc-0.nsys-rep
+[1/1] [========================100%] G3_circuit-nogc-0.nsys-rep
+[1/1] [========================100%] G3_circuit-nogc-0.nsys-rep
+Generated:
+	/home/kobayashi/main/master_study/results/numeric_priority/trace/G3_circuit-nogc-0.nsys-rep

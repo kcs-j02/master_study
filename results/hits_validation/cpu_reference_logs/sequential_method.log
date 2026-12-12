@@ -1,0 +1,73 @@
+===== STG summary =====
+num_tasks     : 35
+light_tasks   : 25
+heavy_tasks   : 10
+sum_proc_time : 4855
+workload       : KESCO B7 HITS
+task_grid      : 64 blocks
+task_SM_limit  : 64 SM
+validation_status: PASS
+validation_checks: 62
+validation_max_abs_error: 2.85405e-07
+validation_detail: deterministic reference samples and pipeline invariants
+validation_failure_count: 0
+validation_diagnostic: hits_authority_sum=9.999998808e-01
+validation_diagnostic: hits_hub_sum=9.999997616e-01
+validation_diagnostic: hits_invalid_element_count=0
+validation_diagnostic: hits_max_authority_hub_abs_diff=1.455191523e-11
+validation_diagnostic: hits_sample[0] authority=1.260245772e-04 hub=1.260245772e-04
+validation_diagnostic: hits_sample[1] authority=1.229605841e-04 hub=1.229605841e-04
+validation_diagnostic: hits_sample[96] authority=1.226110180e-04 hub=1.226110035e-04
+validation_diagnostic: hits_sample[97] authority=1.182720662e-04 hub=1.182720589e-04
+validation_diagnostic: hits_sample[4096] authority=1.186422087e-04 hub=1.186422014e-04
+validation_diagnostic: hits_sample[8191] authority=1.184262874e-04 hub=1.184262801e-04
+validation_diagnostic: hits_iteration_1_authority_invalid_count=0
+validation_diagnostic: hits_iteration_1_authority_sum=1.000000001e+00
+validation_diagnostic: hits_iteration_1_authority_cpu_max_abs_error=7.252579559e-12
+validation_diagnostic: hits_iteration_1_authority_cpu_max_rel_error=5.255031011e-08
+validation_diagnostic: hits_iteration_1_hub_invalid_count=0
+validation_diagnostic: hits_iteration_1_hub_sum=1.000000001e+00
+validation_diagnostic: hits_iteration_1_hub_cpu_max_abs_error=7.252579559e-12
+validation_diagnostic: hits_iteration_1_hub_cpu_max_rel_error=5.255031011e-08
+validation_diagnostic: hits_iteration_2_authority_invalid_count=0
+validation_diagnostic: hits_iteration_2_authority_sum=1.000000004e+00
+validation_diagnostic: hits_iteration_2_authority_cpu_max_abs_error=1.539100431e-11
+validation_diagnostic: hits_iteration_2_authority_cpu_max_rel_error=1.087101284e-07
+validation_diagnostic: hits_iteration_2_hub_invalid_count=0
+validation_diagnostic: hits_iteration_2_hub_sum=1.000000004e+00
+validation_diagnostic: hits_iteration_2_hub_cpu_max_abs_error=1.539100431e-11
+validation_diagnostic: hits_iteration_2_hub_cpu_max_rel_error=1.087101284e-07
+validation_diagnostic: hits_iteration_3_authority_invalid_count=0
+validation_diagnostic: hits_iteration_3_authority_sum=1.000000009e+00
+validation_diagnostic: hits_iteration_3_authority_cpu_max_abs_error=2.174457958e-11
+validation_diagnostic: hits_iteration_3_authority_cpu_max_rel_error=1.708971189e-07
+validation_diagnostic: hits_iteration_3_hub_invalid_count=0
+validation_diagnostic: hits_iteration_3_hub_sum=1.000000009e+00
+validation_diagnostic: hits_iteration_3_hub_cpu_max_abs_error=2.174457958e-11
+validation_diagnostic: hits_iteration_3_hub_cpu_max_rel_error=1.708971189e-07
+validation_diagnostic: hits_iteration_4_authority_invalid_count=0
+validation_diagnostic: hits_iteration_4_authority_sum=1.000000090e+00
+validation_diagnostic: hits_iteration_4_authority_cpu_max_abs_error=3.605895815e-11
+validation_diagnostic: hits_iteration_4_authority_cpu_max_rel_error=2.854045585e-07
+validation_diagnostic: hits_iteration_4_hub_invalid_count=0
+validation_diagnostic: hits_iteration_4_hub_sum=1.000000090e+00
+validation_diagnostic: hits_iteration_4_hub_cpu_max_abs_error=3.605895815e-11
+validation_diagnostic: hits_iteration_4_hub_cpu_max_rel_error=2.854045585e-07
+validation_diagnostic: hits_iteration_5_authority_invalid_count=0
+validation_diagnostic: hits_iteration_5_authority_sum=1.000000011e+00
+validation_diagnostic: hits_iteration_5_authority_cpu_max_abs_error=2.210569466e-11
+validation_diagnostic: hits_iteration_5_authority_cpu_max_rel_error=1.741775197e-07
+validation_diagnostic: hits_iteration_5_hub_invalid_count=0
+validation_diagnostic: hits_iteration_5_hub_sum=9.999999317e-01
+validation_diagnostic: hits_iteration_5_hub_cpu_max_abs_error=3.020868004e-11
+validation_diagnostic: hits_iteration_5_hub_cpu_max_rel_error=2.417360664e-07
+mode: sequential
+========== Bench Result ==========
+total_ms:                  339.175 ms
+task DFG construction:     0 ms
+task levelization:         0.007109 ms
+task assignment:           0 ms
+resource allocation:       337.76 ms
+gpu_submit_wait_ms:        0.230627 ms
+gpu_kernel_ms:             0.219552 ms
+==================================

@@ -1,0 +1,5 @@
+method,runs,pass,fail,max_validation_abs_error,mean_gpu_kernel_ms
+sequential_method,100,100,0,8.52346e-06,317.412010
+existing_method,100,100,0,8.70228e-06,288.712570
+existing_method_green_context,100,100,0,8.58307e-06,288.017230
+proposed_method,100,100,0,8.70228e-06,164.364820
