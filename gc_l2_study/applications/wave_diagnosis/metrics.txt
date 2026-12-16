@@ -1,0 +1,15 @@
+lts__t_sectors_lookup_hit.sum
+lts__t_sectors_lookup_miss.sum
+dram__bytes_read.sum
+dram__bytes_write.sum
+lts__t_sectors_op_read_lookup_hit.sum
+lts__t_sectors_op_read_lookup_miss.sum
+lts__t_sectors_op_write_lookup_hit.sum
+lts__t_sectors_op_write_lookup_miss.sum
+sm__cycles_active.sum
+sm__cycles_elapsed.sum
+sm__inst_executed.sum
+sm__warps_active.sum
+smsp__warps_eligible.sum
+smsp__warps_issue_stalled_long_scoreboard.sum
+sm__ctas_launched.sum

@@ -24,7 +24,7 @@ def stats(job,key):
     if not raw:return dict(ncu=0,l2='',read_MB='')
     a,b=zip(*raw)
     return dict(ncu=len(raw),l2=round(st.median(a),4),read_MB=round(st.median(b),5))
-def validate(row):
+def validate(row, vocab=50257):
     lanes=split(row['lanes'])
     k=max(lanes)+1
     rows=split(row['rows'])
@@ -45,9 +45,9 @@ def validate(row):
         slots=sm[j]*b
         waves.append([min(slots,rows[i]-l) for i in g for l in range(0,rows[i],slots)])
     r=max(map(len,waves))
-    demands=[sum(w[t] for w in waves if len(w)>t)*50257*8 for t in range(r)]
+    demands=[sum(w[t] for w in waves if len(w)>t)*vocab*8 for t in range(r)]
     assert r==int(row['rounds']) and max(demands)==int(row['wave_peak'])
-    assert sum(max(w) for w in waves)*50257*8==int(row['peak_bytes'])
+    assert sum(max(w) for w in waves)*vocab*8==int(row['peak_bytes'])
     C=52428800
     score=sum(max(1,d/C) for d in demands)+max(0,max(demands)/C-1)
     assert abs(score-float(row['score']))<0.0001

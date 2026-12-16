@@ -1,0 +1,6 @@
+mean=5.27001 file=5.27001 max_loss_error=1.15187e-06
+verified,opt255_512,serial0
+verified,opt255_512,hlf0
+verified,opt255_512,hlf48
+verified,opt255_512,hlf56
+verified,opt255_512,hlf64

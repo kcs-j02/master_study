@@ -1,0 +1,64 @@
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_a,serial0
+verified,wh_a,parent0
+verified,wh_a,parent56
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_b,serial0
+verified,wh_b,parent0
+verified,wh_b,parent56
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_c,serial0
+verified,wh_c,parent0
+verified,wh_c,parent56
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_d,serial0
+verified,wh_d,parent0
+verified,wh_d,parent56
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_e,serial0
+verified,wh_e,parent0
+verified,wh_e,parent56
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_f,serial0
+verified,wh_f,parent0
+verified,wh_f,parent56
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_g,serial0
+verified,wh_g,parent0
+verified,wh_g,parent56
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_h,serial0
+verified,wh_h,parent0
+verified,wh_h,parent56
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_i,serial0
+verified,wh_i,parent0
+verified,wh_i,parent56
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_j,serial0
+verified,wh_j,parent0
+verified,wh_j,parent56
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_k,serial0
+verified,wh_k,parent0
+verified,wh_k,parent56
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_l,serial0
+verified,wh_l,parent0
+verified,wh_l,parent56
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_m,serial0
+verified,wh_m,parent0
+verified,wh_m,parent56
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_n,serial0
+verified,wh_n,parent0
+verified,wh_n,parent56
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_o,serial0
+verified,wh_o,parent0
+verified,wh_o,parent56
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_p,serial0
+verified,wh_p,parent0
+verified,wh_p,parent56

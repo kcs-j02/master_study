@@ -1,0 +1,11 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+transformers==4.49.0
+tokenizers==0.21.4
+safetensors==0.8.0
+sentencepiece==0.2.3
+sacremoses==0.2.0
+soundfile==0.14.0
+scipy==1.15.3
+numpy==1.26.4
+pyarrow==19.0.1

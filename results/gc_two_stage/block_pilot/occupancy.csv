@@ -1,0 +1,13 @@
+app,kernel,threads,dynamic_shared_bytes,max_blocks_per_sm
+llm,softmax_forward_kernel4,1024,128,2
+llm,crossentropy_forward_kernel1,256,0,8
+ct,score,256,0,8
+ct,cunn_SoftMaxForward,1024,4096,2
+ncc,correlations,256,0,8
+ncc,statsILb0,256,0,8
+ncc,statsILb1,256,0,8
+ncc,smoothILi128E,256,0,8
+ncc,smoothILi1E,256,0,8
+ncc,inverse,256,0,8
+ncc,sharpen,256,0,8
+ncc,normalize,256,0,8

@@ -1,4 +1,15 @@
 {
+  "workbench.editorAssociations": {
+    "gc_research_draft.pdf": "pdf.view",
+    "gc_proposal_p7_12.pdf": "pdf.view",
+    "gc_rounds_comparison.pdf": "pdf.view",
+    "gc_summary.pdf": "pdf.view",
+    "gc_summary_slides.pdf": "pdf.view",
+    "gc_half_applications.pdf": "pdf.view",
+    "gc_wave_validation.pdf": "pdf.view",
+    "gc_static_pair.pdf": "pdf.view",
+    "gc_wave_diagnosis.pdf": "pdf.view"
+  },
   "markdown.marp.browser": "chrome",
   "markdown.marp.browserPath": "/home/kobayashi/.cache/marp-browser/chrome/linux-157.0.8103.38/chrome-linux64/chrome",
   "markdown.marp.breaks": "on",

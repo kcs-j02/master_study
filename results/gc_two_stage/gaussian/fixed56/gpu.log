@@ -1,0 +1,5 @@
+name, driver_version, utilization.gpu [%], memory.used [MiB]
+NVIDIA H100 PCIe, 610.43.02, 0 %, 0 MiB
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2025 NVIDIA Corporation
+Version 2025.4.1.0 (build 37053803) (public-release)

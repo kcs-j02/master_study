@@ -1,0 +1,15 @@
+dram__bytes                                                                                 Counter         byte            # of bytes accessed in DRAM                                           
+dram__bytes_read                                                                            Counter         byte            # of bytes read from DRAM                                             
+dram__bytes_write                                                                           Counter         byte            # of bytes written to DRAM                                            
+dram__cycles_active                                                                         Counter         cycle           # of cycles where DRAM was active                                     
+dram__cycles_active_read                                                                    Counter         cycle           # of cycles where DRAM was active for reads                           
+dram__cycles_active_write                                                                   Counter         cycle           # of cycles where DRAM was active for writes                          
+dram__cycles_elapsed                                                                        Counter         cycle           # of elapsed DRAM memory clock cycles                                 
+dram__cycles_in_frame                                                                       Counter         cycle           # of cycles in user-defined frame                                     
+dram__cycles_in_region                                                                      Counter         cycle           # of cycles in user-defined region                                    
+dram__sectors                                                                               Counter         sector          # of sectors accessed in DRAM                                         
+dram__sectors_read                                                                          Counter         sector          # of sectors read from DRAM                                           
+dram__sectors_write                                                                         Counter         sector          # of sectors written to DRAM                                          
+dram__throughput                                                                            Throughput      %               DRAM throughput                                                       
+lts__t_sectors_op_read_lookup_hit                                           Counter         sector          # of LTS sectors for reads that hit                                   
+lts__t_sectors_op_read_lookup_miss                                          Counter         sector          # of LTS sectors for reads that missed                                

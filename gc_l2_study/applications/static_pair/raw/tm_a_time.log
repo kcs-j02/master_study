@@ -1,0 +1,48 @@
+v=58101 block=1024 smem=4096 mean=1.10652 file=1.10652 max_error=1.01568e-06
+tm_a,base,verified
+tm_a,gc,verified
+v=58101 block=1024 smem=4096 mean=1.10652 file=1.10652 max_error=1.01568e-06
+tm_b,base,verified
+tm_b,gc,verified
+v=58101 block=1024 smem=4096 mean=1.10652 file=1.10652 max_error=1.01568e-06
+tm_c,base,verified
+tm_c,gc,verified
+v=58101 block=1024 smem=4096 mean=1.10652 file=1.10652 max_error=1.01568e-06
+tm_d,base,verified
+tm_d,gc,verified
+v=58101 block=1024 smem=4096 mean=1.10652 file=1.10652 max_error=1.01568e-06
+tm_e,base,verified
+tm_e,gc,verified
+v=58101 block=1024 smem=4096 mean=1.10652 file=1.10652 max_error=1.01568e-06
+tm_f,base,verified
+tm_f,gc,verified
+v=58101 block=1024 smem=4096 mean=1.10652 file=1.10652 max_error=1.01568e-06
+tm_g,base,verified
+tm_g,gc,verified
+v=58101 block=1024 smem=4096 mean=1.10652 file=1.10652 max_error=1.01568e-06
+tm_h,base,verified
+tm_h,gc,verified
+v=58101 block=1024 smem=4096 mean=1.10652 file=1.10652 max_error=1.01568e-06
+tm_i,base,verified
+tm_i,gc,verified
+v=58101 block=1024 smem=4096 mean=1.10652 file=1.10652 max_error=1.01568e-06
+tm_j,base,verified
+tm_j,gc,verified
+v=58101 block=1024 smem=4096 mean=1.10652 file=1.10652 max_error=1.01568e-06
+tm_k,base,verified
+tm_k,gc,verified
+v=58101 block=1024 smem=4096 mean=1.10652 file=1.10652 max_error=1.01568e-06
+tm_l,base,verified
+tm_l,gc,verified
+v=58101 block=1024 smem=4096 mean=1.10652 file=1.10652 max_error=1.01568e-06
+tm_m,base,verified
+tm_m,gc,verified
+v=58101 block=1024 smem=4096 mean=1.10652 file=1.10652 max_error=1.01568e-06
+tm_n,base,verified
+tm_n,gc,verified
+v=58101 block=1024 smem=4096 mean=1.10652 file=1.10652 max_error=1.01568e-06
+tm_o,base,verified
+tm_o,gc,verified
+v=58101 block=1024 smem=4096 mean=1.10652 file=1.10652 max_error=1.01568e-06
+tm_p,base,verified
+tm_p,gc,verified

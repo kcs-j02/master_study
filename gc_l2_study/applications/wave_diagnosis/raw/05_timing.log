@@ -1,0 +1,75 @@
+v=151936 block=1024 smem=128 active=2 mean=2.84807 file=2.84807 max_error=9.73772e-07
+qw_e,new,verified
+qw_e,half,verified
+qw_e,off,verified
+qw_e,pool,verified
+qw_e,old,verified
+qw_e,plus1,verified
+qw_e,minus1,verified
+qw_e,plus2,verified
+qw_e,minus2,verified
+qw_e,plus3,verified
+qw_e,minus3,verified
+qw_e,plus4,verified
+v=151936 block=1024 smem=128 active=2 mean=2.84807 file=2.84807 max_error=9.73772e-07
+qw_i,new,verified
+qw_i,half,verified
+qw_i,off,verified
+qw_i,old,verified
+qw_i,plus1,verified
+v=151936 block=1024 smem=128 active=2 mean=2.84807 file=2.84807 max_error=9.73772e-07
+qw_k,new,verified
+qw_k,half,verified
+qw_k,off,verified
+qw_k,old,verified
+qw_k,plus1,verified
+qw_k,minus1,verified
+v=151936 block=1024 smem=128 active=2 mean=2.84807 file=2.84807 max_error=9.73772e-07
+qw_l,new,verified
+qw_l,half,verified
+qw_l,off,verified
+qw_l,old,verified
+qw_l,plus1,verified
+qw_l,minus1,verified
+qw_l,plus2,verified
+qw_l,minus2,verified
+v=49152 block=1024 smem=4096 active=2 mean=3.20167 file=3.20167 max_error=1.12437e-06
+tl_d,new,verified
+tl_d,half,verified
+tl_d,off,verified
+tl_d,matched,verified
+tl_d,swap,verified
+tl_d,pool,verified
+tl_d,old,verified
+tl_d,plus1,verified
+tl_d,minus1,verified
+tl_d,plus2,verified
+tl_d,minus2,verified
+tl_d,plus3,verified
+tl_d,minus3,verified
+v=49152 block=1024 smem=4096 active=2 mean=3.20167 file=3.20167 max_error=1.12437e-06
+tl_e,new,verified
+tl_e,half,verified
+tl_e,off,verified
+tl_e,matched,verified
+tl_e,swap,verified
+tl_e,pool,verified
+tl_e,old,verified
+tl_e,plus1,verified
+tl_e,minus1,verified
+tl_e,plus2,verified
+tl_e,minus2,verified
+tl_e,plus3,verified
+tl_e,minus3,verified
+tl_e,plus4,verified
+v=49152 block=1024 smem=4096 active=2 mean=3.20167 file=3.20167 max_error=1.12437e-06
+tl_f,new,verified
+tl_f,half,verified
+tl_f,off,verified
+tl_f,pool,verified
+tl_f,plus1,verified
+tl_f,minus1,verified
+tl_f,plus2,verified
+tl_f,minus2,verified
+tl_f,plus3,verified
+tl_f,minus3,verified

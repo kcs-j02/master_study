@@ -1,0 +1,5 @@
+job,policy,direct_consecutive,chain_edges
+pipeline,hlf,0,16
+pipeline,proposed,16,16
+gaussian,hlf,0,72
+gaussian,proposed,72,72

@@ -1,0 +1,11 @@
+layout,policy,holdout_gap_pct,within_5_pct
+shared,even,2.197248349487446,48
+shared,smart,2.2505286361192756,48
+shared,rounds,2.515124169373917,48
+shared,rounds_local,2.5233679423099398,48
+shared,proposed,1.4123430637121626,56
+split,even,9.089415789816613,23
+split,smart,10.129131448504447,20
+split,rounds,8.956254555446286,25
+split,rounds_local,8.773371054898194,25
+split,proposed,9.87428340067562,24

@@ -1,0 +1,17 @@
+fb12be3220803071349cca45dc00a74eb982eddef9c031d63f5d988d4ff922e1  device.log
+c4126eb6b65a778113e482a352ed8297bfa54f4cad3b223f6f769e5332cf53cc  ncu.log
+330e7db9fb1a053222871274699d0d67188614278a6c3e205bdd6405e8767f27  counters.csv
+2433448830a699b1b8ffd2245731a07c82821d7cb4fad9877032845a5ac0dcc8  summary.csv
+035ba86a6c19194dde631404816fb4534c22f13bc23d81203d679c8b817923d8  ../block_compare/12/blocks.csv
+abbd6603f5ec666e0c656d6aa564e4f2e38ecd1ee0a45c905219acfce496329c  ../block_compare/14/blocks.csv
+d0644c1dbcf1265bfd225fe086c683bdfde56f343f972010bded0edd77c433cb  ../block_compare/16/blocks.csv
+529492c6f1a462b4d3626edc6d5cf8d7643bb09f53f69c72a4490011fca603d7  ../block_compare/20/blocks.csv
+a5a3f84377aaf3143004d86db23784aea623439e13d86e7c46f6e867131c8a9f  ../block_compare/24/blocks.csv
+dc88c9a7d55a3b102dad49873bf62acf434c82ccf8a8a4eed033eb1d3e2514af  ../block_compare/26/blocks.csv
+67ac1ada4e5621c60387c04d63b312c87e95f2bcc43f51b1d1b756aefe163d1f  ../block_compare/28/blocks.csv
+1c159af9ebdc4cda99850da5fde36dbb21c6142eacdd22ffbf6f352afabba0b0  ../block_compare/32/blocks.csv
+359e30a98fed61c6e7ed3950849db94e9ed278f11a7714c8888ef6a280db0621  ../block_compare/8/blocks.csv
+752e7d0eab15a67fdcb5b3646feebd9805c8ae7a0704e5ef9bb176b9a3a261d6  ../../../experiments/copy_interference/reuse.cu
+5d51ee3aaad59248c0238e2c7c74ab906175104e52de38f2d7c76a7f6a527e04  ../../../experiments/copy_interference/reuse_summary.py
+5fe78cfd81f3713b6566cfafddc07ed5bf192a6f831cb63e84f0062d2e3dbd56  ../../../experiments/copy_interference/copy.cu
+8eaed1dcab71878a987cc9b1b970c3236d84646cbdd5bcf72877aa780063efca  ../../../gc_l2_study/gc_streams.cuh

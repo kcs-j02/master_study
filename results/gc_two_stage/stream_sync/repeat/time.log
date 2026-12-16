@@ -1,0 +1,2 @@
+NVIDIA H100 PCIe GC=8 SM, input=16 MiB, blocks=4, threads=1024, resident=1
+verified all outputs for both placements, 400 pairs

@@ -1,0 +1,42 @@
+NVIDIA H100 PCIe physical_sm=114 gc_sm=8 L2=52428800 blocks=4 threads=1024 smem=131072 resident=1 mode=profile
+pair=0 slot=0 order=ABC
+pair=0 slot=1 order=ACB
+pair=1 slot=0 order=ACB
+pair=1 slot=1 order=ABC
+pair=2 slot=0 order=ABC
+pair=2 slot=1 order=ACB
+pair=3 slot=0 order=ACB
+pair=3 slot=1 order=ABC
+pair=4 slot=0 order=ABC
+pair=4 slot=1 order=ACB
+pair=5 slot=0 order=ACB
+pair=5 slot=1 order=ABC
+All outputs verified for both orders, 6 pairs.
+NVIDIA H100 PCIe physical_sm=114 gc_sm=8 L2=52428800 blocks=4 threads=1024 smem=131072 resident=1 mode=profile
+pair=0 slot=0 order=ABC
+pair=0 slot=1 order=ACB
+pair=1 slot=0 order=ACB
+pair=1 slot=1 order=ABC
+pair=2 slot=0 order=ABC
+pair=2 slot=1 order=ACB
+pair=3 slot=0 order=ACB
+pair=3 slot=1 order=ABC
+pair=4 slot=0 order=ABC
+pair=4 slot=1 order=ACB
+pair=5 slot=0 order=ACB
+pair=5 slot=1 order=ABC
+All outputs verified for both orders, 6 pairs.
+NVIDIA H100 PCIe physical_sm=114 gc_sm=8 L2=52428800 blocks=4 threads=1024 smem=131072 resident=1 mode=profile
+pair=0 slot=0 order=ABC
+pair=0 slot=1 order=ACB
+pair=1 slot=0 order=ACB
+pair=1 slot=1 order=ABC
+pair=2 slot=0 order=ABC
+pair=2 slot=1 order=ACB
+pair=3 slot=0 order=ACB
+pair=3 slot=1 order=ABC
+pair=4 slot=0 order=ABC
+pair=4 slot=1 order=ACB
+pair=5 slot=0 order=ACB
+pair=5 slot=1 order=ABC
+All outputs verified for both orders, 6 pairs.

@@ -1,0 +1,96 @@
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_a,serial0
+verified,wh_a,hlf0
+verified,wh_a,hlf48
+verified,wh_a,hlf56
+verified,wh_a,hlf64
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_b,serial0
+verified,wh_b,hlf0
+verified,wh_b,hlf48
+verified,wh_b,hlf56
+verified,wh_b,hlf64
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_c,serial0
+verified,wh_c,hlf0
+verified,wh_c,hlf48
+verified,wh_c,hlf56
+verified,wh_c,hlf64
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_d,serial0
+verified,wh_d,hlf0
+verified,wh_d,hlf48
+verified,wh_d,hlf56
+verified,wh_d,hlf64
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_e,serial0
+verified,wh_e,hlf0
+verified,wh_e,hlf48
+verified,wh_e,hlf56
+verified,wh_e,hlf64
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_f,serial0
+verified,wh_f,hlf0
+verified,wh_f,hlf48
+verified,wh_f,hlf56
+verified,wh_f,hlf64
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_g,serial0
+verified,wh_g,hlf0
+verified,wh_g,hlf48
+verified,wh_g,hlf56
+verified,wh_g,hlf64
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_h,serial0
+verified,wh_h,hlf0
+verified,wh_h,hlf48
+verified,wh_h,hlf56
+verified,wh_h,hlf64
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_i,serial0
+verified,wh_i,hlf0
+verified,wh_i,hlf48
+verified,wh_i,hlf56
+verified,wh_i,hlf64
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_j,serial0
+verified,wh_j,hlf0
+verified,wh_j,hlf48
+verified,wh_j,hlf56
+verified,wh_j,hlf64
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_k,serial0
+verified,wh_k,hlf0
+verified,wh_k,hlf48
+verified,wh_k,hlf56
+verified,wh_k,hlf64
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_l,serial0
+verified,wh_l,hlf0
+verified,wh_l,hlf48
+verified,wh_l,hlf56
+verified,wh_l,hlf64
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_m,serial0
+verified,wh_m,hlf0
+verified,wh_m,hlf48
+verified,wh_m,hlf56
+verified,wh_m,hlf64
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_n,serial0
+verified,wh_n,hlf0
+verified,wh_n,hlf48
+verified,wh_n,hlf56
+verified,wh_n,hlf64
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_o,serial0
+verified,wh_o,hlf0
+verified,wh_o,hlf48
+verified,wh_o,hlf56
+verified,wh_o,hlf64
+v=51864 block=1024 smem=4096 mean=0.679474 file=0.679475 max_error=9.35318e-07
+verified,wh_p,serial0
+verified,wh_p,hlf0
+verified,wh_p,hlf48
+verified,wh_p,hlf56
+verified,wh_p,hlf64

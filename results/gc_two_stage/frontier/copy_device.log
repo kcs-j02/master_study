@@ -1,0 +1,4 @@
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=56 B=58
+verified size=8 all four modes
+verified size=16 all four modes
+verified size=28 all four modes

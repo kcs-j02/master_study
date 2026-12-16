@@ -1,0 +1,38 @@
+﻿分類,処理・入力,設定,GCなし_ms,GCあり_ms,短縮率_pct,L2なし_pct,L2あり_pct,DRAM読出削減率_pct,比較元ファイル
+公開グラフ・疎行列,web-Google,重要度順・補助48 SM,3.747174,3.515018,6.20,89.54,91.64,26.17,results/web_priority/summary.csv
+公開グラフ・疎行列,web-BerkStan,重要度順・補助48 SM,3.201080,3.007071,6.06,76.78,81.19,28.26,results/web_priority/summary.csv
+公開グラフ・疎行列,atmosmodd（大気）,重要度順・補助48 SM,6.923441,6.607258,4.57,81.15,85.48,30.52,results/numeric_priority/general/summary.csv
+公開グラフ・疎行列,thermal2（熱伝導）,重要度順・補助48 SM,6.275701,5.932679,5.47,79.86,84.18,28.54,results/numeric_priority/summary.csv
+公開グラフ・疎行列,tmt_sym（電磁場）,重要度順・補助48 SM,3.947552,3.773751,4.40,78.97,83.93,31.03,results/numeric_priority/summary.csv
+公開グラフ・疎行列,G3_circuit（回路）,重要度順・補助48 SM,8.440810,8.058509,4.53,82.52,86.34,28.74,results/numeric_priority/summary.csv
+公開グラフ・疎行列,parabolic_fem（移流拡散反応）,重要度順・補助48 SM,2.703387,2.589335,4.22,82.59,86.71,29.99,results/numeric_priority/summary.csv
+公開モデルの出力処理,Whisper tiny.en / CT2,56 SM共有・15/16短縮,0.141078,0.130881,7.23,55.73,59.29,3.99,gc_l2_study/applications/static_pair/aggregate.csv
+公開モデルの出力処理,OPUS-MT / CT2,56 SM共有・16/16短縮,0.168361,0.154281,8.36,58.06,59.85,4.41,gc_l2_study/applications/static_pair/aggregate.csv
+公開モデルの出力処理,SmolLM2 / CT2,56 SM共有・15/16短縮,0.131547,0.121285,7.80,54.31,56.96,0.79,gc_l2_study/applications/static_pair/aggregate.csv
+公開モデルの出力処理,OPUS-MT / Marian 1024,56 SM共有・13/16短縮,0.252262,0.244672,3.01,61.84,65.74,11.74,gc_l2_study/applications/static_pair/aggregate.csv
+公開モデルの出力処理,GPT-2 / llm.c 版4,192＋64行・58/56 SM,0.230176,0.206432,10.32,48.83,70.11,49.16,gc_l2_study/additional_apps/comparison.csv
+公開モデルの出力処理,GPT-2 / llm.c 版7,255＋1行・58/56 SM,0.182272,0.162112,11.06,48.75,68.07,46.87,gc_l2_study/additional_apps/comparison.csv
+公開モデルの出力処理,GPT-2 / llm.c 版4,128/64/64行・82/32 SM,0.218496,0.192096,12.08,72.57,77.30,28.17,gc_l2_study/methods/gc_effect.csv
+公開モデルの出力処理,GPT-2 / llm.c 版4,255/1行・64/50 SM,0.252512,0.197984,21.59,46.62,71.13,54.53,gc_l2_study/methods/gc_effect.csv
+公開画像処理,boxFilter / Kodak,24枚・5列,1.933056,1.931584,0.08,90.19,90.62,0.02,gc_l2_study/additional_apps/comparison.csv
+公開画像処理,boxFilter / teapot1024,付属画像・5列,3.923552,3.903648,0.51,86.53,86.79,0.72,gc_l2_study/additional_apps/comparison.csv
+公開画像処理,recursiveGaussian / Kodak,24枚・5列,8.725056,8.574976,1.72,87.53,89.23,0.90,gc_l2_study/joint/summary.csv
+合成入力,正規化相互相関（NCC）,"16,384画素・56/58 SM",1.224608,0.862144,29.60,11.35,71.73,77.20,gc_l2_study/summary.csv
+合成入力,前処理＋NCC,"1,024枚・58/56 SM",0.913664,0.731136,19.98,26.48,70.65,68.27,gc_l2_study/edge/summary.csv
+合成入力,EmbeddingBag 2表,512ブロック・32 SM,1.261601,0.837195,33.64,44.57,63.67,43.79,results/gc_l2/confirm/summary.csv
+合成入力,EmbeddingBag 2表,長い履歴・32 SM,1.151703,0.793289,31.12,,,,results/gc_l2/confirm/summary.csv
+合成入力,EmbeddingBag 2表,"8,192ブロック・64 SM",0.722724,0.696924,3.57,71.01,71.65,3.14,results/gc_l2/confirm/summary.csv
+合成入力,並列ぼかし2本,同じ入力・NCU区間,83.674869,54.321328,35.08,72.55,85.79,66.60,results/scheduler_comparison_blur_profiler/independence/paired.csv
+合成入力,並列ぼかし2本,独立入力・NCU区間,77.874176,54.786896,29.65,75.64,85.78,56.07,results/scheduler_comparison_blur_profiler/independence/paired.csv
+条件依存,Image Processing,旧配置・通常＋40/32 SM,409.672894,395.550240,3.45,,,,results/scheduler_comparison_image_gc/paired_summary.csv
+条件依存,HITS,標準規模・既存配置＋均等,288.795867,286.474600,0.80,,,,results/benchmark_evaluation/latest-all/all_results.csv
+条件依存,HSOpticalFlow,探索時・90/8/8/8 SM,34.607456,33.812096,2.30,,,,gc_l2_study/joint/effects.csv
+条件依存,SmolLM2 / GGML,96/64/48/32/16行・64/50 SM,0.167712,0.137568,17.97,54.39,54.00,0.03,gc_l2_study/applications/effects.csv
+条件依存,SmolLM2 / GGML,64/64/64/64行・82/32 SM,0.133504,0.132672,0.62,53.30,53.40,0.06,gc_l2_study/applications/effects.csv
+条件依存,OPUS-MT / Marian 512,2列上限・分割E・16 SM,0.453088,0.450016,0.68,67.12,72.00,22.00,gc_l2_study/applications/paired/pairs.csv
+条件依存,web-Stanford,B先・補助48 SM,1.058245,1.050055,0.77,,,,results/sharing_priority/summary.csv
+条件依存,ASIC_680k（回路）,HLFNET・補助48 SM,3.401918,3.401319,0.02,,,,results/sharing_priority/summary.csv
+条件依存,DIV2K 局所分散,ID順・補助48 SM,25.039384,25.019528,0.08,,,,results/sharing_priority/summary.csv
+旧実験・探索,推薦の4タスク,512ブロック・事前選択48 SM,1.333435,0.929447,30.30,,,,results/importance_static/h100/summary.csv
+旧実験・探索,推薦の4タスク,8192ブロック・事前選択64 SM,0.816400,0.787183,3.58,,,,results/importance_static/h100/summary.csv
+旧実験・探索,cuBLAS 内積検索,"24 MiB・1件・1,024次元",0.698088,0.586024,16.05,,,,results/gc_l2/sweep-48.csv

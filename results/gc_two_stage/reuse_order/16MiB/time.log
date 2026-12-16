@@ -1,0 +1,2 @@
+NVIDIA H100 PCIe physical_sm=114 gc_sm=8 L2=52428800 blocks=4 threads=1024 smem=131072 resident=1 mode=time input_MiB=16
+All outputs verified for both orders, 200 pairs.

@@ -4,7 +4,7 @@
 
 **GCをどう使えばよいか。** 既存の並列計算分野からCPA・HEFT・LPTを移植し、キャッシュ容量を厳守する比較法も実装した。提案法は同時に処理するデータ量と処理の繰り返し回数を合わせて評価する。最も近い容量厳守法に対して、18条件中6条件で短縮、12条件で同じ配置となった。全条件の時間比の幾何平均から求めた短縮率は2.34%だった。
 
-[発表用5ページ](gc_scheduling.pdf) ／ [GCの有無](gc_effect.csv) ／ [手法別の比較](aggregate.csv) ／ [全計画と実測値](summary.csv) ／ [生カウンタ](profile.csv)
+[実験報告書11ページ](../../paper/gc_scheduling_report.pdf) ／ [発表用5ページ](gc_scheduling.pdf) ／ [GCの有無](gc_effect.csv) ／ [手法別の比較](aggregate.csv) ／ [全計画と実測値](summary.csv) ／ [生カウンタ](profile.csv)
 
 ## 1　どういうスケジューリング問題か
 
@@ -82,7 +82,7 @@ S = Σₜ max(1, Dₜ / C) + max(0, maxₜ Dₜ / C − 1)
 | 親ストリーム再利用 | 17 | 0 | 1 | 18.18% |
 | 提案と同じ配置でGCなし | 14 | 0 | 4 | 14.46% |
 | GC均等配分 | 17 | 0 | 1 | 13.24% |
-| GC行数比例 | 18 | 0 | 0 | 19.82% |
+| GC行数比例 | 18 | 0 | 0 | 19.81% |
 | CPA＋GC | 17 | 1 | 0 | 19.57% |
 | HEFT＋GC | 16 | 1 | 1 | 13.74% |
 | LPT＋GC | 15 | 0 | 3 | 8.08% |
@@ -126,4 +126,10 @@ bash reproduce.sh
 ```bash
 python3 report.py
 python3 figure.py
+```
+
+報告書は保存済みの計測記録を再集計し、集計済みCSVとの一致を確認して生成する。Pythonパッケージの `typst==0.15.2` と Noto Sans CJK JP が必要。本文の事例と数値は今回の測定に対応する。
+
+```bash
+python3 ../../paper/gc_report/build.py
 ```

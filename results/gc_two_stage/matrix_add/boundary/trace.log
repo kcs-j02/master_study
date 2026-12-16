@@ -1,0 +1,2 @@
+device=NVIDIA H100 PCIe sm=114 resident=8 traced=8 mode=trace
+verified all outputs for 13 settings

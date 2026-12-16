@@ -1,0 +1,5 @@
+flow,base,verified
+flow,gc,verified
+flow,priority,verified
+flow,both,verified
+Computing optical flow on GPU...

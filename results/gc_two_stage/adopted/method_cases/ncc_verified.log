@@ -1,0 +1,17 @@
+verified,pipeline,serial0
+verified,pipeline,hlf0
+verified,pipeline,hlf64
+verified,pipeline,parent0
+verified,pipeline,parent64
+verified,pipeline,nimble0
+verified,pipeline,nimble64
+verified,pipeline,scf0
+verified,pipeline,scf64
+verified,pipeline,rank0
+verified,pipeline,rank64
+verified,pipeline,cpop0
+verified,pipeline,cpop64
+verified,pipeline,rr0
+verified,pipeline,rr64
+verified,pipeline,edge0
+verified,pipeline,edge64

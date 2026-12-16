@@ -1,0 +1,12 @@
+NVIDIA H100 PCIe SM=114 L2=52428800 grid=16384 threads=256
+verified all outputs on all 14 GC partitions
+round 1 complete
+round 2 complete
+round 3 complete
+round 4 complete
+round 5 complete
+round 6 complete
+round 7 complete
+round 8 complete
+round 9 complete
+round 10 complete

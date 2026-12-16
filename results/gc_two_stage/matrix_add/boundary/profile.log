@@ -1,0 +1,4 @@
+device=NVIDIA H100 PCIe sm=114 resident=8 traced=8 mode=profile
+verified all outputs for 14 settings
+device=NVIDIA H100 PCIe sm=114 resident=8 traced=8 mode=profile
+verified all outputs for 14 settings

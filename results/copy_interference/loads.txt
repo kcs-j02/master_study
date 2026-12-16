@@ -1,0 +1,6 @@
+		Function : _Z4gatej
+		Function : _Z11reread_passPKjiPj
+        /*00e0*/                   LDG.E.STRONG.GPU R2, desc[UR6][R2.64] ;           /* 0x0000000602027981 */
+		Function : _Z9copy_passPKjPjii
+        /*0160*/                   LDG.E.STRONG.GPU R3, desc[UR6][R2.64] ;           /* 0x0000000602037981 */
+        /*01a0*/                   STG.E.STRONG.GPU desc[UR6][R4.64], R3 ;           /* 0x0000000304007986 */

@@ -1,0 +1,11 @@
+c139a7a1c73a5d63f3bf29b01a0437c99f3ab8f40f4dff34a8041b4b9dec6aea  blocks.csv
+92d609bdb54115d34c89236fd461b4558d570cd4f647096d4527ce9d05fdff65  summary.csv
+a292e266e57ead989518e5687721068c8b8d56bf731ae1664a9118c026bede32  timing.csv
+463f117035ff0e0ebdee1b5d2aa96294864aa2fffe2bdbac5e780858cd1d195f  device.log
+7286507b43706a8447e0b3a8c4a3d84503f5f74739e5808c8ce927afe883a2e8  ncu.log
+6619f416e49a1aeb4e342801bdcfd9b3d50bcb47a9d6349f3d7a1630f289474e  profile.log
+463f117035ff0e0ebdee1b5d2aa96294864aa2fffe2bdbac5e780858cd1d195f  trace.log
+564c497290fc4bd557675f9c825b92c1e49bc322165ec4676a06e3ff70ee45aa  ../../../experiments/copy_interference/tail.cu
+84af76de23ad48bb293abe3eb65f5d1835f22ca035f8a7bc42fb86f223f1b5f5  ../../../experiments/copy_interference/tail_summary.py
+5fe78cfd81f3713b6566cfafddc07ed5bf192a6f831cb63e84f0062d2e3dbd56  ../../../experiments/copy_interference/copy.cu
+8eaed1dcab71878a987cc9b1b970c3236d84646cbdd5bcf72877aa780063efca  ../../../gc_l2_study/gc_streams.cuh

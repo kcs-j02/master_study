@@ -1,0 +1,71 @@
+v=58101 block=512 smem=2048 active=4 mean=1.10652 file=1.10652 max_error=1.47761e-06
+mt_b,new,verified
+mt_b,half,verified
+mt_b,off,verified
+mt_b,matched,verified
+mt_b,swap,verified
+mt_b,old,verified
+mt_b,minus1,verified
+v=58101 block=512 smem=2048 active=4 mean=1.10652 file=1.10652 max_error=1.47761e-06
+mt_d,new,verified
+mt_d,half,verified
+mt_d,off,verified
+mt_d,matched,verified
+mt_d,swap,verified
+mt_d,pool,verified
+mt_d,old,verified
+mt_d,plus1,verified
+mt_d,minus1,verified
+mt_d,plus2,verified
+mt_d,minus2,verified
+mt_d,plus3,verified
+mt_d,minus3,verified
+v=58101 block=512 smem=2048 active=4 mean=1.10652 file=1.10652 max_error=1.47761e-06
+mt_e,new,verified
+mt_e,half,verified
+mt_e,off,verified
+mt_e,matched,verified
+mt_e,swap,verified
+mt_e,pool,verified
+mt_e,old,verified
+mt_e,plus1,verified
+mt_e,minus1,verified
+mt_e,plus2,verified
+mt_e,minus2,verified
+mt_e,plus3,verified
+mt_e,minus3,verified
+mt_e,plus4,verified
+v=58101 block=512 smem=2048 active=4 mean=1.10652 file=1.10652 max_error=1.47761e-06
+mt_g,new,verified
+mt_g,half,verified
+mt_g,off,verified
+mt_g,matched,verified
+mt_g,old,verified
+mt_g,plus1,verified
+mt_g,minus1,verified
+v=58101 block=512 smem=2048 active=4 mean=1.10652 file=1.10652 max_error=1.47761e-06
+mt_h,new,verified
+mt_h,half,verified
+mt_h,off,verified
+mt_h,matched,verified
+mt_h,swap,verified
+mt_h,old,verified
+mt_h,plus1,verified
+mt_h,minus1,verified
+v=58101 block=512 smem=2048 active=4 mean=1.10652 file=1.10652 max_error=1.47761e-06
+mt_i,new,verified
+mt_i,half,verified
+mt_i,off,verified
+mt_i,matched,verified
+mt_i,swap,verified
+mt_i,old,verified
+mt_i,plus1,verified
+mt_i,minus1,verified
+v=58101 block=512 smem=2048 active=4 mean=1.10652 file=1.10652 max_error=1.47761e-06
+mt_j,new,verified
+mt_j,half,verified
+mt_j,off,verified
+mt_j,matched,verified
+mt_j,swap,verified
+mt_j,old,verified
+mt_j,minus1,verified

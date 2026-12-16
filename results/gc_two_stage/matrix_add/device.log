@@ -1,0 +1,9 @@
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 grid=512 threads=256 resident=8
+verified both outputs for side=1024 passes=1 all four settings
+verified both outputs for side=1024 passes=32 all four settings
+verified both outputs for side=1536 passes=1 all four settings
+verified both outputs for side=1536 passes=32 all four settings
+verified both outputs for side=2048 passes=1 all four settings
+verified both outputs for side=2048 passes=32 all four settings
+verified both outputs for side=3072 passes=1 all four settings
+verified both outputs for side=3072 passes=32 all four settings

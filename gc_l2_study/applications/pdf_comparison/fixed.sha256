@@ -1,0 +1,16 @@
+6b451cf7895cb24e39b037eedff9f2001fad28771ceeac9b0c4cdafef625499b  fixed.csv
+05cd48d22af75b2fc2b8779d2c3d2a7a9c84ae1bf5c5d632796d73f55ad5a77b  inputs.sha256
+c431fcac228b5c57a6ea99931cbb558d0521ff056e79024320d33a7bf9a3ec6a  build.py
+af04f9f52b1d33f14d4d7404a4caa6ab4cd5027915ad3292e06ac64587b3dcc5  bench.cuh
+659a933e8bacfecf973e02e01ae52fdbe93278dd7615f01b4d91eba824cee960  measure.py
+d36496d759774c2f063bf0445e3bf4e52be860518775e857fb5542452cf5a0df  ../app_half.cu
+ad495df71dbe333f622ceb59f12c52a9093f3f545eadd95add266ee7697b4b40  ../results.csv
+00a36e4ec56e484f1d4154bcb8be828de0fb842382b3cc0886c710bafe05dfd9  ../inputs.log
+1f6d0b0c15ad22e3ce0b0649178da2b76ea678355d07f27ccba5164525425793  ../../methods/policy.hpp
+b63a33a7066f9caf6d1f6c0d471ae0a6a47b91fcc1a8fdebbc14daa8d43c03d8  ../../joint/runner.cuh
+86fe3a08cf1debca8000d83aae7d52088a9288a840941893561de39481a6bae8  ../../joint/joint.hpp
+6832f74256e95e56873cd17cfff8f403b17a5906ca5772316e34e9eb758be297  ../dag_share/policy.hpp
+a66d8af98caaf0a90ec5fbf55151dd01d3a5dd159642e2f8037e5f04d1c93662  ../sm_select/policy.hpp
+4c23aaed929136bfb25761494acdcef7ba2e119f9e54782e3d66319aca294b78  ../sm_select/selected.hpp
+ee6a5d2d589dba3e5d92a3aade14524a1034837397f8261a05acf316830e13ad  ../hybrid/streams.cuh
+14f9304399e1a98925dacc2439d74b13f1e6d08b1a4c59a63e74674d53feb6ca  ../../../paper/gc_applications_report.pdf

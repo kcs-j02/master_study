@@ -1,0 +1,78 @@
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=32 B=82
+verified A=32 reps=1 size=16 both modes
+verified A=32 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=88 B=26
+verified A=88 reps=1 size=16 both modes
+verified A=88 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=80 B=34
+verified A=80 reps=1 size=16 both modes
+verified A=80 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=8 B=106
+verified A=8 reps=1 size=16 both modes
+verified A=8 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=64 B=50
+verified A=64 reps=1 size=16 both modes
+verified A=64 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=104 B=10
+verified A=104 reps=1 size=16 both modes
+verified A=104 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=16 B=98
+verified A=16 reps=1 size=16 both modes
+verified A=16 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=24 B=90
+verified A=24 reps=1 size=16 both modes
+verified A=24 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=96 B=18
+verified A=96 reps=1 size=16 both modes
+verified A=96 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=56 B=58
+verified A=56 reps=1 size=16 both modes
+verified A=56 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=48 B=66
+verified A=48 reps=1 size=16 both modes
+verified A=48 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=72 B=42
+verified A=72 reps=1 size=16 both modes
+verified A=72 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=40 B=74
+verified A=40 reps=1 size=16 both modes
+verified A=40 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=32 B=82
+verified A=32 reps=1 size=16 both modes
+verified A=32 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=88 B=26
+verified A=88 reps=1 size=16 both modes
+verified A=88 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=80 B=34
+verified A=80 reps=1 size=16 both modes
+verified A=80 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=8 B=106
+verified A=8 reps=1 size=16 both modes
+verified A=8 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=64 B=50
+verified A=64 reps=1 size=16 both modes
+verified A=64 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=104 B=10
+verified A=104 reps=1 size=16 both modes
+verified A=104 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=16 B=98
+verified A=16 reps=1 size=16 both modes
+verified A=16 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=24 B=90
+verified A=24 reps=1 size=16 both modes
+verified A=24 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=96 B=18
+verified A=96 reps=1 size=16 both modes
+verified A=96 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=56 B=58
+verified A=56 reps=1 size=16 both modes
+verified A=56 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=48 B=66
+verified A=48 reps=1 size=16 both modes
+verified A=48 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=72 B=42
+verified A=72 reps=1 size=16 both modes
+verified A=72 reps=32 size=16 both modes
+device=NVIDIA H100 PCIe sm=114 l2_bytes=52428800 alignment=8 A=40 B=74
+verified A=40 reps=1 size=16 both modes
+verified A=40 reps=32 size=16 both modes

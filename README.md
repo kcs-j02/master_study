@@ -1,5 +1,49 @@
 # 単一GPU向けタスクスケジューリング手法の評価
 
+[発表スライド・全74枚（PowerPoint）](paper/gc_summary_slides.pptx) ／ [スライドPDF](paper/gc_summary_slides.pdf) ／ [目次](paper/gc_summary_slides.pdf#page=2) ／ [ブラウザで発表](paper/gc_summary_slides.html)
+
+[課題1の既存手法 P7](paper/gc_summary_slides.pdf#page=7) ／ [提案手法と評価例 P6〜14](paper/gc_sm_overview.pdf) ／ [提案手法とSM配分の評価 P6〜23](paper/gc_sm_frontier.pdf) ／ [実測最速との差と4方式の比較](results/gc_two_stage/frontier/comparison.csv) ／ [全14配分の計測手順](experiments/gc_two_stage/frontier/README.md)
+
+[手法別のグラフと表・P54〜74](paper/gc_method_cases.pdf) ／ [ブラウザ版の一覧](paper/gc_summary_slides.html#54) ／ [追加実験の条件と再現手順](experiments/gc_two_stage/method_cases/README.md)
+
+[アプリケーション別のSpeedup（P25）](paper/gc_summary_slides.pdf#page=25) ／ [グラフ画像](paper/gc_application_times.png) ／ [同じ7例のメモリ指標と時間（P26）](paper/gc_summary_slides.pdf#page=26) ／ [全63条件の総合比較](results/gc_two_stage/adopted/scheduler_pairs.csv)
+
+**通常実行では[ブロック数を使う修正版](gc_l2_study/applications/shared_gc/revised.cuh)を使用する。** 補助側のGCを56 SMから64 SMに広げて推定回数が減る場合だけ64 SMを選ぶ。H100 PCIeでは63条件中53件が56 SM、10件が64 SMとなった。提案配置ではGCなし比でGPU時間が8.43%短縮し、L2ヒット率は平均4.06ポイント上昇した。56 SM固定比の追加短縮は0.79%。実行前の時間計測は使わない。 [再測定結果](results/gc_two_stage/adopted/summary.csv)
+
+[旧56 SM固定の統合報告書・全8ページ](paper/gc_summary.pdf) ／ [ブラウザ版](paper/gc_summary.html) ／ [63条件の比較表](results/gc_two_stage/summary/all63.csv) ／ [診断と再現手順](experiments/gc_two_stage/summary/README.md)
+
+[再帰ガウシアンの時間内訳](paper/gc_gaussian.pdf) ／ [転置のSM別分析](paper/gc_transpose.pdf)
+
+[GCの高速化と既存スケジューラの比較・全63条件](paper/gc_two_stage.pdf) ／ [ブラウザ版](paper/gc_two_stage.html) ／ [計測方法と実装](experiments/gc_two_stage/README.md)
+
+## 関連実験の記録
+
+[付録・再現実験（P42〜53）](paper/gc_summary_slides.pdf#page=42) ／ [ブラウザ版](paper/gc_summary_slides.html#42)
+
+[付録・最後の2ブロックとL2の再利用（P51〜53）](paper/gc_summary_slides.pdf#page=51) ／ [全9サイズの診断結果](results/copy_interference/reuse/summary.csv)
+
+[114・112ブロックの比較と各112ブロックの3条件（スライド45〜48）](paper/gc_summary_slides.pdf#page=45) ／ [実験記録](experiments/copy_interference/README.md) ／ [起動数変更の効果](results/copy_interference/block_compare/block_effect.csv)
+
+[事前計測を使わない配分と検証結果](gc_l2_study/applications/static_pair/README.md)
+
+[旧個別配分と全112条件の比較](gc_l2_study/applications/wave_validation/README.md)
+
+[全16方式の測定記録](gc_l2_study/applications/pdf_comparison/README.md)
+
+[固定配分の選別と再検証](gc_l2_study/applications/sm_select/README.md) ／ [56 SM共有の予備検証](gc_l2_study/applications/shared_gc/README.md)
+
+[個別GCと122条件の測定結果](gc_l2_study/applications/dag_share/README.md)
+
+[個別配分と全112条件の実測](gc_l2_study/applications/cache_wave/README.md)
+
+[1配分の決定・GCの再利用と実測結果](gc_l2_study/applications/paired/README.md)
+
+[実装と計測結果](gc_l2_study/applications/hybrid/README.md) ／ [両側GCの全配分比較](gc_l2_study/applications/sm_sweep/README.md)
+
+音声認識・英独翻訳・言語モデルの出力処理について、[追加実験の報告書](paper/gc_applications_report.pdf)と[全56条件の測定記録・再現手順](gc_l2_study/applications/README.md)を掲載しています。
+
+前回のGPT-2評価は[実験報告書（PDF・11ページ）](paper/gc_scheduling_report.pdf)と[測定記録・再現手順](gc_l2_study/methods/README.md)にまとめています。以下はSTGベンチマークによる別の評価です。
+
 ## 研究背景
 
 生成AIをはじめとするGPU利用アプリケーションの普及に伴い、単一GPU上の計算資源を効率的に利用することが求められています。依存関係を持つタスクグラフでは、独立したタスクを複数のCUDA Streamへ配置することで並列実行でき、タスクグラフ全体の実行時間（makespan）を短縮できます。
@@ -20,7 +64,7 @@
 
 ## 結果
 
-以下は、本リポジトリに保存されている最新の測定結果です。実行時間は各ベンチマークと手法の組合せを33回実行し、先頭3回のウォームアップを除いた30回の平均を示します。エラーバーは平均の95%信頼区間です。
+以下は、STGベンチマークの測定結果です。実行時間は各ベンチマークと手法の組合せを33回実行し、先頭3回のウォームアップを除いた30回の平均を示します。エラーバーは平均の95%信頼区間です。
 
 ### 実行時間
 

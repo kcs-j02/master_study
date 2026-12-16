@@ -1,0 +1,10 @@
+91cc175be5e03bf1547b18f2a0146eab8b2c13f138cf6d02e3a9e58e0022ec68  device.log
+bcb8d064271bcceb6951154fdad855ca14fda667f29be88566458ed8862d2648  ncu.log
+6b1c09c217fd42d1690a03c2723e05873f6ac7c7bdd6e71e9e3a721e6d08745d  profile.log
+20f8c5c64606d9242d85c1e0c17e3870f25c35bac1f3a308a6a7243c50c77268  counters.csv
+8fd2bae75ad15eee84abdfa7d6a59ffa20fd30394d7efdb85db124b0beb65d77  summary.csv
+6425b8c1872cfcbf7ea0c88754d5f4cd2cd35b28238494f10a98492ecd24e3b9  timing.csv
+737108899a8f00a3863f3de5d7e0e08800881d57535e5ba70ab3ca23094c974f  ../../../experiments/copy_interference/grid112.cu
+dfd18db5db5d5ff3d0ecfbc32a5cf388ce68bdfcf1f4b59268f307878307f387  ../../../experiments/copy_interference/grid112_summary.py
+5fe78cfd81f3713b6566cfafddc07ed5bf192a6f831cb63e84f0062d2e3dbd56  ../../../experiments/copy_interference/copy.cu
+8eaed1dcab71878a987cc9b1b970c3236d84646cbdd5bcf72877aa780063efca  ../../../gc_l2_study/gc_streams.cuh

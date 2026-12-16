@@ -1,0 +1,82 @@
+v=58101 block=1024 smem=4096 active=2 mean=1.10652 file=1.10652 max_error=1.01166e-06
+mx_e,new,verified
+mx_e,half,verified
+mx_e,off,verified
+mx_e,matched,verified
+mx_e,swap,verified
+mx_e,pool,verified
+mx_e,old,verified
+mx_e,plus1,verified
+mx_e,minus1,verified
+mx_e,plus2,verified
+mx_e,minus2,verified
+mx_e,plus3,verified
+mx_e,minus3,verified
+mx_e,plus4,verified
+v=58101 block=1024 smem=4096 active=2 mean=1.10652 file=1.10652 max_error=1.01166e-06
+mx_f,new,verified
+mx_f,half,verified
+mx_f,off,verified
+mx_f,plus1,verified
+mx_f,minus1,verified
+mx_f,plus2,verified
+mx_f,minus2,verified
+mx_f,plus3,verified
+mx_f,minus3,verified
+v=58101 block=1024 smem=4096 active=2 mean=1.10652 file=1.10652 max_error=1.01166e-06
+mx_n,new,verified
+mx_n,half,verified
+mx_n,off,verified
+mx_n,matched,verified
+mx_n,swap,verified
+mx_n,pool,verified
+mx_n,old,verified
+mx_n,plus1,verified
+mx_n,minus1,verified
+mx_n,plus2,verified
+mx_n,minus2,verified
+mx_n,plus3,verified
+mx_n,minus3,verified
+v=58101 block=1024 smem=4096 active=2 mean=1.10652 file=1.10652 max_error=1.01166e-06
+mx_p,new,verified
+mx_p,half,verified
+mx_p,off,verified
+mx_p,matched,verified
+mx_p,swap,verified
+mx_p,pool,verified
+mx_p,old,verified
+mx_p,plus1,verified
+mx_p,minus1,verified
+mx_p,plus2,verified
+mx_p,minus2,verified
+mx_p,plus3,verified
+mx_p,minus3,verified
+mx_p,plus4,verified
+v=151936 block=1024 smem=128 active=2 mean=2.84807 file=2.84807 max_error=9.73772e-07
+qw_a,new,verified
+qw_a,half,verified
+qw_a,off,verified
+qw_a,old,verified
+qw_a,plus1,verified
+v=151936 block=1024 smem=128 active=2 mean=2.84807 file=2.84807 max_error=9.73772e-07
+qw_c,new,verified
+qw_c,half,verified
+qw_c,off,verified
+qw_c,pool,verified
+qw_c,old,verified
+qw_c,plus1,verified
+qw_c,minus1,verified
+qw_c,plus2,verified
+qw_c,minus2,verified
+v=151936 block=1024 smem=128 active=2 mean=2.84807 file=2.84807 max_error=9.73772e-07
+qw_d,new,verified
+qw_d,half,verified
+qw_d,off,verified
+qw_d,pool,verified
+qw_d,old,verified
+qw_d,plus1,verified
+qw_d,minus1,verified
+qw_d,plus2,verified
+qw_d,minus2,verified
+qw_d,plus3,verified
+qw_d,minus3,verified

@@ -1,0 +1,5 @@
+mean=5.27001 file=5.27001 max_loss_error=6.56758e-07
+verified,llm3_1024,serial0
+verified,llm3_1024,nimble0
+verified,llm3_1024,nimble56
+verified,llm3_1024,nimble48

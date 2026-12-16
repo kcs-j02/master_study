@@ -1,0 +1,15 @@
+910ea90a581f4114ed1dd8fd4c435aba08751b5d4b38fc593ee86f8387dc964d  plans.csv
+e679ff26c719209428a7895c21ed72ddb4f33b93a3df5682efeec425ad3c0b6c  binaries.sha256
+ded15246b3e80173f95853ec4541bdd650c9600d1d2580df0a6bfa7b6d53860b  build.py
+5f2524c3aacaed080fd6a6b1ac13067e8fdaf9350e11a0650339eac9bc199f3c  bench.cuh
+bb13f6b505af1a2f752cf0d24334e2c31e8758dcab5176305c64532d267911a7  policy.hpp
+e4a50a63f26985be47650e2d6912d2270da16d4b61787bc967964d8e7b2df5fc  kesco.cu
+01952c3d87ae2b7ffd16e32f7d00c5f3a40c72248554e8234bab65c332bb2f59  ../app_pre_revised.cu
+ee6a5d2d589dba3e5d92a3aade14524a1034837397f8261a05acf316830e13ad  ../hybrid/streams.cuh
+0c08c12be6503e096aae6b27ea936e7ef442e10856e84864455d7496af304535  ../shared_gc/policy.hpp
+a6738490d918e7bd8b4d22f048e82b5cebab3b336a4a80ca16e270ad3b191538  ../../public_apps/flow.cu
+da078bfae339df13181977a297acd430efb2a3634d5405d04050b9eb10522ddb  ../../public_apps/inputs.sha256
+0c5f954ab6c6bb3dae92f752c66c9c0f8ee49b20a127f3a0c2e65bc5418327c7  ../../../existing_method/task_assignment.hpp
+bf0ebc7311ef8f3dfd930ee32b605dc0c84a4ad18090371d7c6307c30e6e95e0  ../../../benchmarks/common/kesco_benchmark_kernels.cuh
+f307ec3d55b68a7d893288dd1c6a369ab2ad8b67a622bdaa0d371d6fb4f0d3d6  ../../../benchmarks/KESCO/BENCHMARK_image_processing/image_processing.stg
+344d78745e84499adc13613c59f55fa29e6374db3b6f54d257ac82badf2d1e8c  ../../../benchmarks/KESCO/BENCHMARK_machine_learning/machine_learning.stg

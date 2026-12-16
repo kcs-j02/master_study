@@ -1,5 +1,35 @@
 # GCによるSM配分がL2キャッシュの再利用とDAG実行時間に与える影響
 
+**通常実行では[ブロック数を使う修正版](../gc_l2_study/applications/shared_gc/revised.cuh)を使用する。** 補助側のGCを56 SMから64 SMに広げて推定回数が減る場合だけ64 SMを選ぶ。H100 PCIeでは63条件中53件が56 SM、10件が64 SMとなった。提案配置ではGCなし比でGPU時間が8.43%短縮し、L2ヒット率は平均4.06ポイント上昇した。56 SM固定比の追加短縮は0.79%。実行前の時間計測は使わない。
+
+[修正版のスライド](../paper/gc_summary_slides.pdf#page=11) ／ [全63条件の集計](../results/gc_two_stage/adopted/summary.csv) ／ [実行方法と配置比較](../experiments/gc_two_stage/README.md)
+
+[旧56 SM固定の統合報告書・全8ページ](../paper/gc_summary.pdf) ／ [ブラウザ版](../paper/gc_summary.html) ／ [63条件の比較表](../results/gc_two_stage/summary/all63.csv) ／ [診断と再現手順](../experiments/gc_two_stage/summary/README.md)
+
+[再帰ガウシアンの時間内訳](../paper/gc_gaussian.pdf) ／ [転置のSM別分析](../paper/gc_transpose.pdf)
+
+[GCの高速化と既存スケジューラの比較・全63条件](../paper/gc_two_stage.pdf) ／ [ブラウザ版](../paper/gc_two_stage.html) ／ [計測方法と実装](../experiments/gc_two_stage/README.md)
+
+## 関連実験の記録
+
+[事前計測を使わない配分と検証結果](applications/static_pair/README.md)
+
+[旧個別配分と全112条件の比較](applications/wave_validation/README.md)
+
+[全16方式の測定記録](applications/pdf_comparison/README.md)
+
+[固定配分の選別と再検証](applications/sm_select/README.md) ／ [56 SM共有の予備検証](applications/shared_gc/README.md)
+
+[個別GCと122条件の測定結果](applications/dag_share/README.md)
+
+[個別配分と全112条件の実測](applications/cache_wave/README.md)
+
+[1配分の決定・GCの再利用と実測結果](applications/paired/README.md)
+
+[実装と計測結果](applications/hybrid/README.md) ／ [両側GCの全配分比較](applications/sm_sweep/README.md)
+
+[音声認識・英独翻訳・言語モデルの追加評価](applications/README.md) ／ [報告書（PDF）](../paper/gc_applications_report.pdf)
+
 **同時に処理する画像の量をGCで抑えると、再利用する画素がL2に残りやすくなり、DRAMからの読み直しを減らせるか。** この仮説を検証するため、同一の画像処理DAGについて、GCの有無とSM配分だけを変えた。基準はGCなしの2ストリーム実行。逐次実行も別に測定した。
 
 ![L2ヒット率・DRAM読み出し量・DAG実行時間と画像サイズごとの速度比](gc_l2.png)

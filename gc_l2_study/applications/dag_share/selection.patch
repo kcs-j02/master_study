@@ -1,0 +1,66 @@
+--- a/policy.hpp
++++ b/policy.hpp
+@@ -12,7 +12,7 @@
+ 
+ // Only dependency edges (in submission order), SM count and group size enter.
+ // Session has no inter-stream waits, so reject graphs requiring them.
+-inline Plan choose(const std::vector<Vec>& preds,int total,int unit){
++inline Plan choose(const std::vector<Vec>& preds,int total,int unit,bool compare=false){
+     std::vector<TaskSpec> tasks(preds.size());
+     for(int t=0;t<int(preds.size());++t){
+         tasks[t].id=t;
+@@ -30,9 +30,8 @@
+     Placement p;
+     // Session only uses peak.size() for the number of streams.
+     p.peak.assign(n,0);
+-    Vec depth(tasks.size());
+-    for(int t=int(tasks.size())-1;t>=0;--t){
+-        depth[t]=1;
++    Vec depth(tasks.size(),1);
++    if(compare)for(int t=int(tasks.size())-1;t>=0;--t){
+         for(int child:graph.nodes.at(t).succs)depth[t]=std::max(depth[t],1+depth[child]);
+     }
+     for(int t=0;t<int(tasks.size());++t){
+@@ -45,6 +44,14 @@
+     }
+     if(*std::min_element(p.peak.begin(),p.peak.end())==0)
+         throw std::invalid_argument("unused stream");
++    // The ordinary stream participates in the arithmetic only. It can
++    // still use all SMs. Give extra whole groups to the lowest GC indices.
++    int groups=total/unit;
++    Vec sm;
++    for(int j=0;j<n-1;++j)sm.push_back(unit*(groups/n+int(j<groups%n)));
++    if(!compare)return {p,p,sm,0};
++
++    // Additional placement for the experiment only.
+     // Prefer protecting longer chains with GC. On ties use submission order.
+     Vec rank(n),physical(n);
+     std::iota(rank.begin(),rank.end(),0);
+@@ -56,11 +63,6 @@
+         q.peak[slot]=p.peak[rank[i]];
+     }
+     for(int &lane:q.lane)lane=physical[lane];
+-    // The ordinary stream participates in the arithmetic only. It can
+-    // still use all SMs. Give extra whole groups to the first ranked lanes.
+-    int groups=total/unit;
+-    Vec sm;
+-    for(int j=0;j<n-1;++j)sm.push_back(unit*(groups/n+int(j<groups%n)));
+     return {p,q,sm,rank.back()};
+ }
+ }
+--- a/bench.cuh
++++ b/bench.cuh
+@@ -13,10 +13,11 @@
+     const int total=resource.sm.smCount,unit=resource.sm.smCoscheduledAlignment;
+     std::vector<Vec> preds;
+     for(const auto& task:tasks)preds.push_back(task.pred);
+-    const auto plan=choose(preds,total,unit);
++    bool production=mode=="hybrid-plan"||mode=="hybrid-run";
++    const auto plan=choose(preds,total,unit,!production);
+     using persistent::Session;
+     std::cout<<std::setprecision(10);
+-    if(mode=="hybrid-plan"||mode=="hybrid-run"){
++    if(production){
+         std::cout<<job<<",lanes="<<format(plan.physical.lane)<<",main=shared,workers="
+                  <<format(plan.sm)<<",rule=dag-share,shared_chain="<<plan.shared;
+         if(mode=="hybrid-run"){

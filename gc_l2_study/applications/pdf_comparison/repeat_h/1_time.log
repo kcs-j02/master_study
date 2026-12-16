@@ -1,0 +1,7 @@
+v=51864 block=1024 smem=4096 active=2 mean=0.679474 file=0.679475 max_error=9.35318e-07
+v=58101 block=1024 smem=4096 active=2 mean=1.10652 file=1.10652 max_error=1.01568e-06
+v=49152 block=1024 smem=4096 active=2 mean=3.20167 file=3.20167 max_error=1.12437e-06
+v=58101 block=512 smem=2048 active=4 mean=1.10652 file=1.10652 max_error=1.47761e-06
+v=58101 block=1024 smem=4096 active=2 mean=1.10652 file=1.10652 max_error=1.01166e-06
+v=49152 block=1024 smem=196736 active=1 mean=3.20167 file=3.20167 max_error=1.12437e-06
+v=151936 block=1024 smem=128 active=2 mean=2.84807 file=2.84807 max_error=9.73772e-07
